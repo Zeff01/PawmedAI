@@ -17,6 +17,7 @@ import { Route as LifecycleIndexRouteImport } from './routes/lifecycle/index'
 import { Route as ClassifyIndexRouteImport } from './routes/classify/index'
 import { Route as ClassifyBreedIndexRouteImport } from './routes/classify-breed/index'
 import { Route as CbcAnalyzerIndexRouteImport } from './routes/cbc-analyzer/index'
+import { Route as AnimalsIndexRouteImport } from './routes/animals/index'
 import { Route as MedicalLogRecordIdRouteImport } from './routes/medical-log/$recordId'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AcademySlugRouteImport } from './routes/academy/$slug'
@@ -64,6 +65,11 @@ const CbcAnalyzerIndexRoute = CbcAnalyzerIndexRouteImport.update({
   path: '/cbc-analyzer/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnimalsIndexRoute = AnimalsIndexRouteImport.update({
+  id: '/animals/',
+  path: '/animals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MedicalLogRecordIdRoute = MedicalLogRecordIdRouteImport.update({
   id: '/medical-log/$recordId',
   path: '/medical-log/$recordId',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/academy/$slug': typeof AcademySlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/medical-log/$recordId': typeof MedicalLogRecordIdRoute
+  '/animals/': typeof AnimalsIndexRoute
   '/cbc-analyzer/': typeof CbcAnalyzerIndexRoute
   '/classify-breed/': typeof ClassifyBreedIndexRoute
   '/classify/': typeof ClassifyIndexRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/academy/$slug': typeof AcademySlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/medical-log/$recordId': typeof MedicalLogRecordIdRoute
+  '/animals': typeof AnimalsIndexRoute
   '/cbc-analyzer': typeof CbcAnalyzerIndexRoute
   '/classify-breed': typeof ClassifyBreedIndexRoute
   '/classify': typeof ClassifyIndexRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/academy/$slug': typeof AcademySlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/medical-log/$recordId': typeof MedicalLogRecordIdRoute
+  '/animals/': typeof AnimalsIndexRoute
   '/cbc-analyzer/': typeof CbcAnalyzerIndexRoute
   '/classify-breed/': typeof ClassifyBreedIndexRoute
   '/classify/': typeof ClassifyIndexRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/academy/$slug'
     | '/auth/callback'
     | '/medical-log/$recordId'
+    | '/animals/'
     | '/cbc-analyzer/'
     | '/classify-breed/'
     | '/classify/'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
     | '/academy/$slug'
     | '/auth/callback'
     | '/medical-log/$recordId'
+    | '/animals'
     | '/cbc-analyzer'
     | '/classify-breed'
     | '/classify'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/academy/$slug'
     | '/auth/callback'
     | '/medical-log/$recordId'
+    | '/animals/'
     | '/cbc-analyzer/'
     | '/classify-breed/'
     | '/classify/'
@@ -201,6 +213,7 @@ export interface RootRouteChildren {
   AcademySlugRoute: typeof AcademySlugRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   MedicalLogRecordIdRoute: typeof MedicalLogRecordIdRoute
+  AnimalsIndexRoute: typeof AnimalsIndexRoute
   CbcAnalyzerIndexRoute: typeof CbcAnalyzerIndexRoute
   ClassifyBreedIndexRoute: typeof ClassifyBreedIndexRoute
   ClassifyIndexRoute: typeof ClassifyIndexRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CbcAnalyzerIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/animals/': {
+      id: '/animals/'
+      path: '/animals'
+      fullPath: '/animals/'
+      preLoaderRoute: typeof AnimalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/medical-log/$recordId': {
       id: '/medical-log/$recordId'
       path: '/medical-log/$recordId'
@@ -321,6 +341,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademySlugRoute: AcademySlugRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   MedicalLogRecordIdRoute: MedicalLogRecordIdRoute,
+  AnimalsIndexRoute: AnimalsIndexRoute,
   CbcAnalyzerIndexRoute: CbcAnalyzerIndexRoute,
   ClassifyBreedIndexRoute: ClassifyBreedIndexRoute,
   ClassifyIndexRoute: ClassifyIndexRoute,

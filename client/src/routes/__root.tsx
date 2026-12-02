@@ -11,7 +11,6 @@ import { FurParentShell } from '@/components/FurParentShell'
 import { StudentShell } from '@/components/StudentShell'
 import { NotificationPermissionPrompt } from '@/components/NotificationPermissionPrompt'
 import { Toaster } from '@/components/ui/sonner'
-import { SiteStructuredData } from '@/components/SiteStructuredData'
 import { BugReportWidget } from '@/features/bug-report/components/BugReportWidget'
 import { useUserType } from '@/hooks/useUserType'
 import { usePushAccountLink } from '@/pwa/usePushAccountLink'
@@ -26,7 +25,6 @@ function RootComponent() {
 
   return (
     <>
-      <SiteStructuredData />
       <AnalyticsTracker />
       <a
         href="#main-content"

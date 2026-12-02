@@ -30,7 +30,12 @@ declare module '@tanstack/react-router' {
 function AuthSync() {
   useEffect(() => {
     const { data: subscription } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+      (event, session) => {
+        // Re-run route guards so a page that depends on the session (the
+        // public /classify landing vs the tool) switches without a reload.
+        if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+          void router.invalidate()
+        }
         if (!session) {
           queryClient.setQueryData(authKeys.me, null)
           queryClient.removeQueries({ queryKey: authKeys.me })
@@ -51,7 +56,11 @@ function AuthSync() {
 
 const rootElement = document.getElementById('app')!
 
-if (!rootElement.innerHTML) {
+// The prerendered HTML puts a static copy of the page inside #app, for
+// crawlers and first paint; createRoot replaces it. So "already mounted" is
+// tracked with a flag rather than by #app being empty.
+if (!rootElement.hasAttribute('data-mounted')) {
+  rootElement.setAttribute('data-mounted', '')
   registerSW({ immediate: true })
   const root = ReactDOM.createRoot(rootElement)
   root.render(

@@ -20,7 +20,7 @@
       "Diet": "Myrmecophage",
       "Activity": "Nocturnal",
       "Lifespan": "15 years",
-      "Weight": "82 lbs",
+      "Weight": "88–181 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -114,7 +114,7 @@
     ],
     "measurements": {
       "Length": "(12 in – 1 ft 8 in)",
-      "Weight": "(0 lbs – 1 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -327,7 +327,7 @@
     "image": "https://a-z-animals.com/media/2026/02/shutterstock-2542212607-huge-licensed-scaled-768x576.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -335,13 +335,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "12 years",
-      "Weight": "36 lbs",
+      "Weight": "51–79 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -377,11 +377,7 @@
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "10–14 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "10–14 years"
         }
       ],
@@ -423,7 +419,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "5 years",
-      "Weight": "7.5 lbs",
+      "Weight": "13–15 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -517,7 +513,7 @@
     ],
     "measurements": {
       "Length": "(0 in – 2 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -572,7 +568,7 @@
     "image": "https://a-z-animals.com/media/2021/09/Blue-Picardy-Spaniel-header-768x329.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -580,13 +576,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "13 years",
-      "Weight": "27 lbs",
+      "Weight": "44–55 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -620,11 +616,7 @@
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "12–14 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "10–15 years"
         }
       ],
@@ -666,7 +658,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "12 years",
-      "Weight": "16 lbs",
+      "Weight": "20–40 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -734,7 +726,7 @@
     "image": "https://a-z-animals.com/media/2026/02/shutterstock-457500061-huge-licensed-scaled-768x512.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -742,13 +734,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "5 years",
-      "Weight": "4 lbs",
+      "Lifespan": "10–16 years",
+      "Weight": "6–9 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -781,15 +773,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "3 pups",
-        "Lifespan": "5 years"
+        "Lifespan": "10–16 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "3–7 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "10–16 years"
         }
       ],
@@ -817,7 +805,7 @@
     "image": "https://a-z-animals.com/media/2025/11/shutterstock-2386325725-huge-licensed-scaled-768x512.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -825,13 +813,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "4 years",
-      "Weight": "32 lbs",
+      "Lifespan": "8–13 years",
+      "Weight": "66–79 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -863,15 +851,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "6 pups",
-        "Lifespan": "4 years"
+        "Lifespan": "8–13 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "1–8 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "8–13 years"
         }
       ],
@@ -995,7 +979,7 @@
       "Diet": "Carnivore",
       "Activity": "Cathemeral",
       "Lifespan": "15 years",
-      "Weight": "15 lbs",
+      "Weight": "3–11 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -1007,7 +991,7 @@
     "measurements": {
       "Length": "(4 ft 11 in – 9 ft 10 in)",
       "Weight": "(3 lbs – 11 lbs)",
-      "Tail Length": "(0 in – 0 in)",
+      "Tail Length": "",
       "Top Speed": ""
     },
     "facts": [
@@ -1305,7 +1289,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "20 years",
-      "Weight": "9 lbs",
+      "Weight": "10–18 lbs",
       "Status": "Endangered"
     },
     "features": [
@@ -1386,7 +1370,7 @@
       "Diet": "Carnivore",
       "Activity": "Nocturnal+",
       "Lifespan": "15 years",
-      "Weight": "20 lbs",
+      "Weight": "3–18 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -1465,7 +1449,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "60 years",
-      "Weight": "7 lbs",
+      "Weight": "8–15 lbs",
       "Status": "Vulnerable"
     },
     "features": [
@@ -1652,7 +1636,7 @@
     ],
     "measurements": {
       "Length": "(6 in – 7 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -1716,7 +1700,7 @@
     "quick_stats": {
       "Diet": "Herbivore",
       "Activity": "Diurnal",
-      "Weight": "650 lbs",
+      "Weight": "882–1,433 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -1788,7 +1772,7 @@
     "measurements": {
       "Height": "(1 in – 2 in)",
       "Length": "(2 in – 4 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(0 in – 1 in)",
       "Top Speed": ""
     },
@@ -1869,7 +1853,7 @@
     ],
     "measurements": {
       "Length": "(6 in – 8 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(3 in – 3 in)",
       "Top Speed": ""
     },
@@ -2254,7 +2238,7 @@
       "Diet": "Carnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "7 years",
-      "Weight": "55 lbs",
+      "Weight": "68–110 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -2428,7 +2412,7 @@
     ],
     "measurements": {
       "Length": "(1 in – 5 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -2719,7 +2703,7 @@
     "image": "https://a-z-animals.com/media/2025/08/shutterstock-2491407025-huge-licensed-scaled-768x576.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -2727,13 +2711,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "5 years",
-      "Weight": "9 lbs",
+      "Lifespan": "12–15 years",
+      "Weight": "15–20 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -2765,15 +2749,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "5 pups",
-        "Lifespan": "5 years"
+        "Lifespan": "12–15 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "3–12 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "12–15 years"
         }
       ],
@@ -2982,7 +2962,7 @@
     ],
     "measurements": {
       "Length": "(3 in – 4 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -3051,7 +3031,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "50 years",
-      "Weight": "6.5 lbs",
+      "Weight": "8–15 lbs",
       "Status": "Vulnerable"
     },
     "features": [
@@ -3117,7 +3097,7 @@
     "image": "https://a-z-animals.com/media/2018/09/Greater-Swiss-Mountain-Dog-close-up-768x401.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -3125,13 +3105,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "4 years",
-      "Weight": "64 lbs",
+      "Lifespan": "6–12 years",
+      "Weight": "110–141 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -3163,15 +3143,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "8 pups",
-        "Lifespan": "4 years"
+        "Lifespan": "6–12 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "2–7 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "6–12 years"
         }
       ],
@@ -3223,7 +3199,7 @@
     ],
     "measurements": {
       "Length": "(4 in – 6 in)",
-      "Weight": "(0 lbs – 0 lbs)"
+      "Weight": ""
     },
     "facts": [
       "Adults come fully out of the water to spawn at night during spring tides, typically 3-4 nights after the new and full moons (classic description: Walker 1952; also used in CA Dept. Fish & Wildlife run forecasts).",
@@ -3370,7 +3346,7 @@
       "Diet": "Carnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "27 years",
-      "Weight": "270 lbs",
+      "Weight": "375–450 lbs",
       "Status": "Endangered"
     },
     "features": [
@@ -3618,7 +3594,7 @@
     ],
     "measurements": {
       "Length": "(2 in – 8 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(1 in – 3 in)",
       "Top Speed": ""
     },
@@ -3913,8 +3889,8 @@
       "Belongs to family Oceaniidae within Anthomedusae (Hydrozoa)"
     ],
     "measurements": {
-      "Height": "(0 in – 0 in)",
-      "Length": "(0 in – 0 in)",
+      "Height": "",
+      "Length": "",
       "Top Speed": ""
     },
     "facts": [
@@ -3982,7 +3958,7 @@
       "Diet": "Carnivore",
       "Activity": "Nocturnal+",
       "Lifespan": "12 years",
-      "Weight": "195 lbs",
+      "Weight": "331–430 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -3991,10 +3967,10 @@
       "Striping pattern can be relatively narrow and numerous compared with some populations (not diagnostic alone)"
     ],
     "measurements": {
-      "Height": "(0 in – 0 in)",
+      "Height": "",
       "Length": "(1 in – 1 in)",
       "Weight": "(331 lbs – 430 lbs)",
-      "Tail Length": "(0 in – 0 in)",
+      "Tail Length": "",
       "Top Speed": ""
     },
     "facts": [
@@ -4071,7 +4047,7 @@
     ],
     "measurements": {
       "Length": "(0 in – 1 ft 10 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -4140,7 +4116,7 @@
       "Diet": "Herbivore",
       "Activity": "Crepuscular+",
       "Lifespan": "12 years",
-      "Weight": "700 lbs",
+      "Weight": "1,190–1,543 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -4219,7 +4195,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "5 years",
-      "Weight": "8 lbs",
+      "Weight": "9–20 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -4447,7 +4423,7 @@
     "image": "https://a-z-animals.com/media/2022/10/iStock-1328900246-768x512.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -4455,13 +4431,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "6 years",
-      "Weight": "90 lbs",
+      "Lifespan": "10–17 years",
+      "Weight": "18–22 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -4492,15 +4468,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "5 pups",
-        "Lifespan": "6 years"
+        "Lifespan": "10–17 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "3–10 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "10–17 years"
         }
       ],
@@ -4686,7 +4658,7 @@
     "image": "https://a-z-animals.com/media/2021/09/Kai-Ken-Header-768x329.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -4694,13 +4666,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "6 years",
-      "Weight": "20 lbs",
+      "Lifespan": "12–15 years",
+      "Weight": "29–40 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -4731,15 +4703,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "4 pups",
-        "Lifespan": "6 years"
+        "Lifespan": "12–15 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "3–13 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "12–15 years"
         }
       ],
@@ -4792,7 +4760,7 @@
     ],
     "measurements": {
       "Length": "(2 in – 5 in)",
-      "Weight": "(0 lbs – 0 lbs)"
+      "Weight": ""
     },
     "facts": [
       "Scientific name: Cleithracara maronii (Steindachner, 1881); long known in aquaria as its synonym Aequidens maronii.",
@@ -4860,7 +4828,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "7 years",
-      "Weight": "2.2 lbs",
+      "Weight": "3–5 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -4926,7 +4894,7 @@
     "image": "https://a-z-animals.com/media/2021/10/King-Shepherd-header-768x329.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -4934,13 +4902,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "4 years",
-      "Weight": "68 lbs",
+      "Lifespan": "8–12 years",
+      "Weight": "110–150 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -4972,15 +4940,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "8 pups",
-        "Lifespan": "4 years"
+        "Lifespan": "8–12 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "2–7 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "8–12 years"
         }
       ],
@@ -5103,7 +5067,7 @@
       "Diet": "Carnivore",
       "Activity": "Nocturnal+",
       "Lifespan": "7 years",
-      "Weight": "3 lbs",
+      "Weight": "4–7 lbs",
       "Status": "Vulnerable"
     },
     "features": [
@@ -5171,7 +5135,7 @@
     "image": "https://a-z-animals.com/media/2025/08/shutterstock-2278727045-huge-licensed-1-scaled-768x512.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -5179,13 +5143,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Cathemeral+",
-      "Lifespan": "5 years",
-      "Weight": "40 lbs",
+      "Lifespan": "8–15 years",
+      "Weight": "66–90 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -5217,15 +5181,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "6 pups",
-        "Lifespan": "5 years"
+        "Lifespan": "8–15 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "2–10 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "8–15 years"
         }
       ],
@@ -5253,7 +5213,7 @@
     "image": "https://a-z-animals.com/media/2022/10/Labrabull-2-768x490.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -5261,13 +5221,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Cathemeral+",
-      "Lifespan": "5 years",
-      "Weight": "36 lbs",
+      "Lifespan": "8–15 years",
+      "Weight": "55–88 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -5298,15 +5258,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "6 pups",
-        "Lifespan": "5 years"
+        "Lifespan": "8–15 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "2–10 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "8–15 years"
         }
       ],
@@ -5348,7 +5304,7 @@
       "Diet": "Scavenger",
       "Activity": "Diurnal+",
       "Lifespan": "25 years",
-      "Weight": "9.4 lbs",
+      "Weight": "10–21 lbs",
       "Status": "Endangered"
     },
     "features": [
@@ -5438,7 +5394,7 @@
     ],
     "measurements": {
       "Length": "(3 in – 1 ft 1 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(1 in – 7 in)",
       "Top Speed": ""
     },
@@ -5508,7 +5464,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "4 years",
-      "Weight": "3.6 lbs",
+      "Weight": "6–8 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -5671,7 +5627,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "20 years",
-      "Weight": "4000 lbs",
+      "Weight": "2.8–4.4 tons",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -5747,7 +5703,7 @@
       "Diet": "Carnivore",
       "Activity": "Nocturnal+",
       "Lifespan": "10 years",
-      "Weight": "4 lbs",
+      "Weight": "7–9 lbs",
       "Status": "Near Threatened"
     },
     "features": [
@@ -6069,7 +6025,7 @@
     ],
     "measurements": {
       "Length": "(9 in – 11 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(4 in – 5 in)",
       "Top Speed": ""
     },
@@ -6150,7 +6106,7 @@
     ],
     "measurements": {
       "Length": "(1 in – 2 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -6219,7 +6175,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "8 years",
-      "Weight": "45 lbs",
+      "Weight": "60–90 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -6388,7 +6344,7 @@
     ],
     "measurements": {
       "Length": "(8 in – 2 ft 11 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(2 in – 8 in)",
       "Top Speed": ""
     },
@@ -6538,7 +6494,7 @@
       "Diet": "Omnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "3 years",
-      "Weight": "1.36 lbs",
+      "Weight": "2–3 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -6781,7 +6737,7 @@
     ],
     "measurements": {
       "Length": "(2 in – 4 in)",
-      "Weight": "(0 lbs – 0 lbs)"
+      "Weight": ""
     },
     "facts": [
       "Adult size is strongly sex-biased: males ~51-76 mm SVL, females ~64-102 mm SVL (USFWS species accounts/recovery materials).",
@@ -6834,7 +6790,7 @@
     "image": "https://a-z-animals.com/media/2022/11/Ori-Pei1.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -6842,7 +6798,7 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
@@ -6883,11 +6839,7 @@
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "8–15 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "8–15 years"
         }
       ],
@@ -6928,7 +6880,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "10 years",
-      "Weight": "22 lbs",
+      "Weight": "26–40 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -7022,7 +6974,7 @@
       "Height": "(4 ft 3 in – 5 ft 3 in)",
       "Length": "(10 ft 6 in – 12 ft 6 in)",
       "Weight": "(1,102 lbs – 1.2 tons)",
-      "Tail Length": "(0 in – 0 in)",
+      "Tail Length": "",
       "Top Speed": ""
     },
     "facts": [
@@ -7327,7 +7279,7 @@
       "Strong association with small, vegetated water bodies"
     ],
     "measurements": {
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -7548,7 +7500,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "23 years",
-      "Weight": "350 lbs",
+      "Weight": "441–772 lbs",
       "Status": "Extinct"
     },
     "features": [
@@ -7720,7 +7672,7 @@
     ],
     "measurements": {
       "Length": "(1 ft 3 in – 2 ft)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(3 in – 6 in)"
     },
     "facts": [
@@ -7946,7 +7898,7 @@
       "Diet": "Herbivore",
       "Activity": "Nocturnal+",
       "Lifespan": "8 years",
-      "Weight": "4.2 lbs",
+      "Weight": "6–9 lbs",
       "Status": "Vulnerable"
     },
     "features": [
@@ -8187,7 +8139,7 @@
       "Diet": "Herbivore",
       "Activity": "Cathemeral+",
       "Lifespan": "10 years",
-      "Weight": "318 lbs",
+      "Weight": "353–661 lbs",
       "Status": "Vulnerable"
     },
     "features": [
@@ -8498,7 +8450,7 @@
     "image": "https://a-z-animals.com/media/2021/09/Schipperke-header-768x329.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -8506,13 +8458,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "14 years",
-      "Weight": "8 lbs",
+      "Weight": "11–18 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -8548,11 +8500,7 @@
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "13–15 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "12–16 years"
         }
       ],
@@ -8593,7 +8541,7 @@
       "Diet": "Omnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "5 years",
-      "Weight": "45 lbs",
+      "Weight": "55–90 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -8675,7 +8623,7 @@
       "Diet": "Omnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "11 years",
-      "Weight": "50 lbs",
+      "Weight": "75–119 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -8766,7 +8714,7 @@
       "Often found on cucurbit foliage; larvae and adults feed on leaves"
     ],
     "measurements": {
-      "Length": "(0 in – 0 in)"
+      "Length": ""
     },
     "facts": [
       "Unlike most Coccinellidae (lady beetles) that eat aphids, this species is plant-feeding (herbivorous) and damages cucurbits.",
@@ -8903,7 +8851,7 @@
       "Diet": "Carnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "9 years",
-      "Weight": "650 lbs",
+      "Weight": "33–331 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -8980,7 +8928,7 @@
       "Diet": "Insectivore",
       "Activity": "Nocturnal+",
       "Lifespan": "10 years",
-      "Weight": "0.65 lbs",
+      "Weight": "1–1 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -9061,7 +9009,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "4 years",
-      "Weight": "11 lbs",
+      "Weight": "13–25 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -9141,7 +9089,7 @@
     "quick_stats": {
       "Diet": "Carnivore",
       "Activity": "Cathemeral+",
-      "Weight": "4000 lbs",
+      "Weight": "2.8–6.6 tons",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -9211,7 +9159,7 @@
       "Forewing patterning with contrasting hindwings"
     ],
     "measurements": {
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -9441,7 +9389,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal",
       "Lifespan": "18 years",
-      "Weight": "4.8 lbs",
+      "Weight": "6–10 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -9613,7 +9561,7 @@
     ],
     "measurements": {
       "Length": "(6 in – 6 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(2 in – 3 in)",
       "Top Speed": ""
     },
@@ -9683,7 +9631,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "3 years",
-      "Weight": "0.5 lbs",
+      "Weight": "1–1 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -9778,7 +9726,7 @@
       "Height": "(4 ft 7 in – 6 ft 7 in)",
       "Length": "(9 ft 10 in – 13 ft 9 in)",
       "Weight": "(1,984 lbs – 3.3 tons)",
-      "Tail Length": "(0 in – 0 in)",
+      "Tail Length": "",
       "Top Speed": ""
     },
     "facts": [
@@ -9843,7 +9791,7 @@
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
       "Lifespan": "10 years",
-      "Weight": "0.67 lbs",
+      "Weight": "1–2 lbs",
       "Status": "Vulnerable"
     },
     "features": [
@@ -10017,7 +9965,7 @@
     ],
     "measurements": {
       "Length": "(1 ft 8 in – 2 ft 6 in)",
-      "Weight": "(0 lbs – 1 lbs)",
+      "Weight": "",
       "Tail Length": "(2 in – 3 in)",
       "Top Speed": ""
     },
@@ -10230,7 +10178,7 @@
     "image": "https://a-z-animals.com/media/2021/10/volpino-italiano-header-768x329.jpg",
     "status": "Not Evaluated",
     "category": "Mammals",
-    "scientific_name": "Canis lupus",
+    "scientific_name": "Canis lupus familiaris",
     "classification": {
       "Kingdom": "Animalia",
       "Phylum": "Chordata",
@@ -10238,13 +10186,13 @@
       "Order": "Carnivora",
       "Family": "Canidae",
       "Genus": "Canis",
-      "Species": "Canis lupus"
+      "Species": "Canis lupus familiaris"
     },
     "quick_stats": {
       "Diet": "Omnivore",
       "Activity": "Diurnal+",
-      "Lifespan": "6 years",
-      "Weight": "6 lbs",
+      "Lifespan": "12–16 years",
+      "Weight": "9–13 lbs",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -10276,15 +10224,11 @@
     "lifecycle": {
       "stages": {
         "Birth": "3 pups",
-        "Lifespan": "6 years"
+        "Lifespan": "12–16 years"
       },
       "lifespans": [
         {
-          "label": "In the Wild",
-          "value": "3–10 years"
-        },
-        {
-          "label": "In Captivity",
+          "label": "Typical lifespan",
           "value": "12–16 years"
         }
       ],
@@ -10497,7 +10441,7 @@
     ],
     "measurements": {
       "Length": "(4 in – 6 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(1 in – 3 in)",
       "Top Speed": ""
     },
@@ -10882,7 +10826,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal",
       "Lifespan": "18 years",
-      "Weight": "3000 lbs",
+      "Weight": "1.7–3.3 tons",
       "Status": "Not Evaluated"
     },
     "features": [
@@ -11406,7 +11350,7 @@
       "Diet": "Carnivore",
       "Activity": "Cathemeral+",
       "Lifespan": "15 years",
-      "Weight": "55 lbs",
+      "Weight": "7–33 lbs",
       "Status": "Least Concern"
     },
     "features": [
@@ -11577,7 +11521,7 @@
     ],
     "measurements": {
       "Length": "(6 in – 7 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(2 in – 3 in)",
       "Top Speed": ""
     },
@@ -11737,7 +11681,7 @@
     ],
     "measurements": {
       "Length": "(2 in – 6 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -11818,7 +11762,7 @@
     ],
     "measurements": {
       "Length": "(4 in – 4 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Tail Length": "(2 in – 2 in)",
       "Top Speed": ""
     },
@@ -11901,7 +11845,7 @@
     "measurements": {
       "Height": "(0 in – 1 in)",
       "Length": "(0 in – 2 in)",
-      "Weight": "(0 lbs – 0 lbs)",
+      "Weight": "",
       "Top Speed": ""
     },
     "facts": [
@@ -11970,7 +11914,7 @@
       "Diet": "Carnivore",
       "Activity": "Nocturnal+",
       "Lifespan": "25 years",
-      "Weight": "35 lbs",
+      "Weight": "40–77 lbs",
       "Status": "Endangered"
     },
     "features": [
@@ -12131,7 +12075,7 @@
       "Diet": "Herbivore",
       "Activity": "Diurnal+",
       "Lifespan": "15 years",
-      "Weight": "900 lbs",
+      "Weight": "992–1,984 lbs",
       "Status": "Not Evaluated"
     },
     "features": [

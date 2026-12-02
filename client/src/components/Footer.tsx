@@ -14,9 +14,10 @@ import '../styles.css'
 const navLinks = [
   { to: '/classify', label: 'Classify Disease' },
   { to: '/classify-breed', label: 'Classify Breed' },
-  { to: '/cbc-analyzer', label: 'CBC Analyzer' },
   { to: '/nearby-vets', label: 'Nearby Vets' },
-]
+  { to: '/animals', label: 'Animal Profiles' },
+  { to: '/lifecycle', label: 'Release Notes' },
+] as const
 
 const contactInfo = {
   email: 'pawmed.ai27@gmail.com',
@@ -150,6 +151,17 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Shown on every public page: the product gives health guidance, so
+            what it is (and isn't) belongs next to every route to it. */}
+        <p className="mt-12 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500">
+          <span className="font-semibold text-slate-700">
+            Pawmed AI provides AI-generated decision support for educational
+            purposes. It is not a veterinary diagnosis.
+          </span>{' '}
+          Always consult a licensed veterinarian, and seek emergency care for
+          urgent symptoms.
+        </p>
       </div>
     </footer>
   )

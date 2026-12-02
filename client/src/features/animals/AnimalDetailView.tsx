@@ -11,7 +11,12 @@ import {
 } from '@heroicons/react/24/solid'
 import { FadeIn } from '@/components/motion/FadeIn'
 import { Seo } from '@/components/Seo'
-import { buildBreadcrumbSchema } from '@/utils/seo-schema'
+import {
+  animalDescription,
+  animalJsonLd,
+  animalTitle,
+  slugify,
+} from '@/utils/seo-core'
 
 interface Lifespan {
   label: string
@@ -226,13 +231,7 @@ export function AnimalDetailView({ slug }: { slug: string }) {
     fetch('/animals.json')
       .then((r) => r.json())
       .then((data: Animal[]) => {
-        const found = data.find(
-          (a) =>
-            a.name
-              .toLowerCase()
-              .replace(/\s+/g, '-')
-              .replace(/[^a-z0-9-]/g, '') === slug,
-        )
+        const found = data.find((a) => slugify(a.name) === slug)
         if (found) setAnimal(found)
         else setNotFound(true)
       })
@@ -250,10 +249,10 @@ export function AnimalDetailView({ slug }: { slug: string }) {
         />
         <p className="text-[14px] text-slate-500">Animal not found.</p>
         <Link
-          to="/classify-breed"
+          to="/animals"
           className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-600 hover:underline"
         >
-          <ArrowLeftIcon className="h-3.5 w-3.5" /> Back
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> All animal profiles
         </Link>
       </section>
     )
@@ -268,43 +267,18 @@ export function AnimalDetailView({ slug }: { slug: string }) {
     )
   }
 
-  const seoDescriptionBase = animal.description.trim()
-  const seoDescription = seoDescriptionBase
-    ? `${animal.name} — ${seoDescriptionBase}. Explore classification, lifespan, behavior, conservation status, and key facts on Pawmed AI.`
-    : `${animal.name} profile on Pawmed AI: scientific classification, lifespan, lifecycle, behavior, conservation status, and key facts.`
-  const seoTitle = animal.scientific_name
-    ? `${animal.name} (${animal.scientific_name}) — Profile, Lifespan & Facts | Pawmed AI`
-    : `${animal.name} — Profile, Lifespan & Facts | Pawmed AI`
+  // Same title, description and JSON-LD the prerender bakes into this page.
+  const seoTitle = animalTitle(animal)
+  const seoDescription = animalDescription(animal)
   const seoKeywords = [
     animal.name,
     animal.scientific_name,
     animal.category,
     `${animal.name} facts`,
     `${animal.name} lifespan`,
-    `${animal.name} habitat`,
-    'pawmed ai animal profile',
   ]
     .filter(Boolean)
     .join(', ')
-  const articleSchema: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: `${animal.name} — Profile & Facts`,
-    description: seoDescription,
-    mainEntityOfPage: `https://pawmedai.com/animals/${slug}`,
-    image: animal.image
-      ? [animal.image]
-      : ['https://pawmedai.com/images/hero_image.jpg'],
-    author: { '@type': 'Organization', name: 'Pawmed AI' },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Pawmed AI',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://pawmedai.com/icons/paw.png',
-      },
-    },
-  }
 
   const classificationRows = Object.entries(animal.classification).filter(
     ([k]) => k !== 'Species',
@@ -330,24 +304,17 @@ export function AnimalDetailView({ slug }: { slug: string }) {
         ogImage={animal.image}
         ogImageAlt={`${animal.name}${animal.scientific_name ? ` (${animal.scientific_name})` : ''} — Pawmed AI animal profile`}
         ogType="article"
-        structuredData={[
-          articleSchema,
-          buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Classify Breed', path: '/classify-breed' },
-            { name: animal.name, path: `/animals/${slug}` },
-          ]),
-        ]}
+        structuredData={animalJsonLd(animal)}
       />
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         {/* Back link */}
         <FadeIn trigger="mount">
           <Link
-            to="/classify-breed"
+            to="/animals"
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-blue-100 bg-white px-3 text-[13px] font-bold text-blue-600 transition hover:border-blue-200 hover:bg-blue-50"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
-            Back to Classify Breed
+            All animal profiles
           </Link>
         </FadeIn>
 

@@ -5,14 +5,10 @@ import HomeView from '@/features/home/HomeView'
 import { DashboardView } from '@/features/dashboard/DashboardView'
 import { FurParentDashboard } from '@/features/fur-parent/FurParentDashboard'
 import { StudentDashboard } from '@/features/student/StudentDashboard'
-import { Seo } from '@/components/Seo'
+import { PageSeo, Seo } from '@/components/Seo'
+import { HOME_META, homeJsonLd } from '@/utils/seo-core'
 import { AuthModal } from '@/components/AuthModal'
 import { useUserType } from '@/hooks/useUserType'
-import {
-  buildSoftwareApplicationSchema,
-  buildBreadcrumbSchema,
-  buildSiteSchemas,
-} from '@/utils/seo-schema'
 
 type HomeSearch = { signin?: 'required' }
 
@@ -84,29 +80,17 @@ function LandingPage() {
     }
   }
 
-  const description =
-    'Pawmed AI turns clinical pet photos into structured diagnostic briefs in under 5 minutes. AI-powered veterinary diagnostics for vets, students, and pet owners.'
-
   return (
     <>
-      <Seo
-        title="Pawmed AI | Veterinary Diagnostics"
-        description={description}
-        keywords="veterinary diagnostics, AI vet tool, animal disease classification, clinical diagnostic brief, veterinary AI, pet diagnostics, vet decision support, pawmed ai"
-        canonicalPath="/"
-        ogImage="/images/hero_image.jpg"
-        ogImageAlt="Pawmed AI — AI-powered veterinary diagnostics platform"
-        structuredData={[
-          buildSoftwareApplicationSchema({ pageUrl: '/', description }),
-          buildBreadcrumbSchema([{ name: 'Home', path: '/' }]),
-          ...buildSiteSchemas(),
-        ]}
-      />
+      <PageSeo meta={HOME_META} structuredData={homeJsonLd()} />
       <AuthModal
         open={gateOpen}
         onOpenChange={closeGate}
-        notice="Classify Disease requires an account. Sign in to continue."
-        onAuthenticated={() => navigate({ to: '/classify' })}
+        // Pages that still need an account (the CBC Analyzer, Medical Log)
+        // send signed-out visitors here; signing in lands them on their
+        // dashboard, which links back to those tools.
+        notice="That page requires an account. Sign in to continue."
+        onAuthenticated={() => navigate({ to: '/', search: {}, replace: true })}
       />
       <HomeView />
     </>

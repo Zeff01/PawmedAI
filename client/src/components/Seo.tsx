@@ -1,5 +1,18 @@
 import { useEffect } from 'react'
 
+import {
+  DEFAULT_OG_IMAGE,
+  HOME_META,
+  SITE_NAME,
+  absoluteUrl,
+} from '@/utils/seo-core'
+import type { JsonLdGraph, PageMeta } from '@/utils/seo-core'
+
+type StructuredData =
+  | JsonLdGraph
+  | Record<string, unknown>
+  | Array<Record<string, unknown>>
+
 type SeoProps = {
   title?: string
   description?: string
@@ -9,24 +22,21 @@ type SeoProps = {
   ogImageAlt?: string
   ogType?: 'website' | 'article'
   noIndex?: boolean
-  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>
+  structuredData?: StructuredData
 }
 
-const DEFAULT_TITLE = 'Pawmed AI | Veterinary Diagnostics'
-const DEFAULT_DESCRIPTION =
-  'Pawmed AI turns clinical pet photos into structured diagnostic briefs in under 5 minutes. AI-powered veterinary diagnostics for vets, students, and pet owners.'
-const DEFAULT_SITE_NAME = 'Pawmed AI'
-const DEFAULT_OG_IMAGE = '/images/hero_image.jpg'
-const DEFAULT_SITE_URL = import.meta.env.VITE_SITE_URL
 const TWITTER_HANDLE = '@pawmedai'
-const ALLOW_NOINDEX =
-  import.meta.env.MODE !== 'production' ||
-  import.meta.env.VITE_ALLOW_NOINDEX === 'true'
+
+/**
+ * The prerendered HTML ships its JSON-LD in `<script id="seo-jsonld">`, so the
+ * app replaces that block instead of adding a second one beside it.
+ */
+const JSON_LD_ID = 'seo-jsonld'
 
 function upsertMeta(
   selector: string,
   attributes: Record<string, string>,
-  content?: string
+  content?: string,
 ) {
   if (!content) return
   let element = document.head.querySelector(selector)
@@ -34,35 +44,43 @@ function upsertMeta(
     element = document.createElement('meta')
     document.head.appendChild(element)
   }
-  Object.entries(attributes).forEach(([key, value]) => {
-    element!.setAttribute(key, value)
-  })
+  for (const [key, value] of Object.entries(attributes)) {
+    element.setAttribute(key, value)
+  }
   element.setAttribute('content', content)
 }
 
-function upsertLink(rel: string, href?: string) {
-  if (!href) return
-  let element = document.head.querySelector(`link[rel="${rel}"]`)
-  if (!element) {
-    element = document.createElement('link')
-    element.setAttribute('rel', rel)
-    document.head.appendChild(element)
+function setCanonical(href: string | null) {
+  const existing = document.head.querySelector('link[rel="canonical"]')
+  if (!href) {
+    existing?.remove()
+    return
   }
+  const element = existing ?? document.createElement('link')
+  element.setAttribute('rel', 'canonical')
   element.setAttribute('href', href)
+  if (!existing) document.head.appendChild(element)
 }
 
-function upsertJsonLd(data?: Record<string, unknown> | Array<Record<string, unknown>>) {
-  if (!data) return
-  const id = 'seo-jsonld'
-  let element = document.head.querySelector(`script#${id}`)
-  if (!element) {
-    element = document.createElement('script')
-    element.setAttribute('type', 'application/ld+json')
-    element.setAttribute('id', id)
-    document.head.appendChild(element)
+function setJsonLd(data?: StructuredData) {
+  const existing = document.head.querySelector(`script#${JSON_LD_ID}`)
+  if (!data) {
+    existing?.remove()
+    return
   }
+  const element = existing ?? document.createElement('script')
+  element.setAttribute('type', 'application/ld+json')
+  element.setAttribute('id', JSON_LD_ID)
   element.textContent = JSON.stringify(data)
+  if (!existing) document.head.appendChild(element)
 }
+
+const imageType = (url: string) =>
+  /\.png($|\?)/i.test(url)
+    ? 'image/png'
+    : /\.webp($|\?)/i.test(url)
+      ? 'image/webp'
+      : 'image/jpeg'
 
 export function Seo({
   title,
@@ -76,53 +94,148 @@ export function Seo({
   structuredData,
 }: SeoProps) {
   useEffect(() => {
-    const resolvedTitle = title ?? DEFAULT_TITLE
-    const resolvedDescription = description ?? DEFAULT_DESCRIPTION
-    const resolvedSiteUrl = DEFAULT_SITE_URL || window.location.origin
-    const resolvedImage = ogImage ?? DEFAULT_OG_IMAGE
-    const resolvedImageUrl = resolvedImage.startsWith('http')
-      ? resolvedImage
-      : new URL(resolvedImage, resolvedSiteUrl).toString()
+    const resolvedTitle = title ?? HOME_META.title
+    const resolvedDescription = description ?? HOME_META.description
+    const resolvedImageUrl = absoluteUrl(ogImage ?? DEFAULT_OG_IMAGE)
     const resolvedImageAlt = ogImageAlt ?? resolvedTitle
     const resolvedUrl = canonicalPath
-      ? new URL(canonicalPath, resolvedSiteUrl).toString()
-      : window.location.href
+      ? absoluteUrl(canonicalPath)
+      : absoluteUrl(window.location.pathname)
 
     document.title = resolvedTitle
 
-    upsertMeta('meta[name="description"]', { name: 'description' }, resolvedDescription)
+    upsertMeta(
+      'meta[name="description"]',
+      { name: 'description' },
+      resolvedDescription,
+    )
     upsertMeta('meta[name="keywords"]', { name: 'keywords' }, keywords)
-    const resolvedNoIndex = Boolean(noIndex && ALLOW_NOINDEX)
+    // Honoured in every environment: a noindex page (404, signed-in
+    // dashboards) must never tell a crawler to index it.
     upsertMeta(
       'meta[name="robots"]',
       { name: 'robots' },
-      resolvedNoIndex ? 'noindex, nofollow' : 'index, follow'
+      noIndex ? 'noindex, follow' : 'index, follow',
     )
 
     // Open Graph
-    upsertMeta('meta[property="og:title"]', { property: 'og:title' }, resolvedTitle)
-    upsertMeta('meta[property="og:description"]', { property: 'og:description' }, resolvedDescription)
+    upsertMeta(
+      'meta[property="og:title"]',
+      { property: 'og:title' },
+      resolvedTitle,
+    )
+    upsertMeta(
+      'meta[property="og:description"]',
+      { property: 'og:description' },
+      resolvedDescription,
+    )
     upsertMeta('meta[property="og:type"]', { property: 'og:type' }, ogType)
-    upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name' }, DEFAULT_SITE_NAME)
+    upsertMeta(
+      'meta[property="og:site_name"]',
+      { property: 'og:site_name' },
+      SITE_NAME,
+    )
     upsertMeta('meta[property="og:url"]', { property: 'og:url' }, resolvedUrl)
-    upsertMeta('meta[property="og:image"]', { property: 'og:image' }, resolvedImageUrl)
-    upsertMeta('meta[property="og:image:width"]', { property: 'og:image:width' }, '1200')
-    upsertMeta('meta[property="og:image:height"]', { property: 'og:image:height' }, '630')
-    upsertMeta('meta[property="og:image:alt"]', { property: 'og:image:alt' }, resolvedImageAlt)
-    upsertMeta('meta[property="og:image:type"]', { property: 'og:image:type' }, 'image/jpeg')
+    upsertMeta(
+      'meta[property="og:image"]',
+      { property: 'og:image' },
+      resolvedImageUrl,
+    )
+    upsertMeta(
+      'meta[property="og:image:width"]',
+      { property: 'og:image:width' },
+      '1200',
+    )
+    upsertMeta(
+      'meta[property="og:image:height"]',
+      { property: 'og:image:height' },
+      '630',
+    )
+    upsertMeta(
+      'meta[property="og:image:alt"]',
+      { property: 'og:image:alt' },
+      resolvedImageAlt,
+    )
+    upsertMeta(
+      'meta[property="og:image:type"]',
+      { property: 'og:image:type' },
+      imageType(resolvedImageUrl),
+    )
 
     // Twitter / X
-    upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image')
-    upsertMeta('meta[name="twitter:site"]', { name: 'twitter:site' }, TWITTER_HANDLE)
-    upsertMeta('meta[name="twitter:creator"]', { name: 'twitter:creator' }, TWITTER_HANDLE)
-    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title' }, resolvedTitle)
-    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, resolvedDescription)
-    upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, resolvedImageUrl)
-    upsertMeta('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt' }, resolvedImageAlt)
+    upsertMeta(
+      'meta[name="twitter:card"]',
+      { name: 'twitter:card' },
+      'summary_large_image',
+    )
+    upsertMeta(
+      'meta[name="twitter:site"]',
+      { name: 'twitter:site' },
+      TWITTER_HANDLE,
+    )
+    upsertMeta(
+      'meta[name="twitter:creator"]',
+      { name: 'twitter:creator' },
+      TWITTER_HANDLE,
+    )
+    upsertMeta(
+      'meta[name="twitter:title"]',
+      { name: 'twitter:title' },
+      resolvedTitle,
+    )
+    upsertMeta(
+      'meta[name="twitter:description"]',
+      { name: 'twitter:description' },
+      resolvedDescription,
+    )
+    upsertMeta(
+      'meta[name="twitter:image"]',
+      { name: 'twitter:image' },
+      resolvedImageUrl,
+    )
+    upsertMeta(
+      'meta[name="twitter:image:alt"]',
+      { name: 'twitter:image:alt' },
+      resolvedImageAlt,
+    )
 
-    upsertLink('canonical', resolvedUrl)
-    upsertJsonLd(structuredData)
-  }, [title, description, keywords, canonicalPath, ogImage, ogImageAlt, ogType, noIndex, structuredData])
+    // A noindex page names no canonical and carries no structured data.
+    setCanonical(noIndex ? null : resolvedUrl)
+    setJsonLd(noIndex ? undefined : structuredData)
+  }, [
+    title,
+    description,
+    keywords,
+    canonicalPath,
+    ogImage,
+    ogImageAlt,
+    ogType,
+    noIndex,
+    structuredData,
+  ])
 
   return null
+}
+
+/** `<Seo>` for a page whose metadata lives in `seo-core` (the same values the prerender uses). */
+export function PageSeo({
+  meta,
+  structuredData,
+  ogType,
+}: {
+  meta: PageMeta
+  structuredData?: StructuredData
+  ogType?: 'website' | 'article'
+}) {
+  return (
+    <Seo
+      title={meta.title}
+      description={meta.description}
+      canonicalPath={meta.path}
+      ogImage={meta.ogImage}
+      ogImageAlt={meta.ogImageAlt}
+      ogType={ogType}
+      structuredData={structuredData}
+    />
+  )
 }

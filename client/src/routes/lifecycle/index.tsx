@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Seo } from '@/components/Seo'
-import { buildBreadcrumbSchema } from '@/utils/seo-schema'
+import { PageSeo } from '@/components/Seo'
+import { PAGE_META, pageJsonLd } from '@/utils/seo-core'
 
 export const Route = createFileRoute('/lifecycle/')({
   component: LifeCycleNotesPage,
@@ -35,40 +35,11 @@ const currentStateItems = [
 ]
 
 function LifeCycleNotesPage() {
-  const description =
-    'Pawmed AI release notes: current beta status, supported features, known limitations, accuracy disclaimers, and how to share feedback with the team.'
-
   return (
     <section className="px-6 py-16 sm:py-20">
-      <Seo
-        title="Lifecycle Notes & Release Updates | Pawmed AI"
-        description={description}
-        keywords="pawmed ai release notes, pawmed changelog, veterinary AI updates, pawmed beta status, pawmed lifecycle, pawmed ai roadmap"
-        canonicalPath="/lifecycle"
-        ogImage="/images/feature-notes.jpg"
-        ogImageAlt="Pawmed AI lifecycle notes and release updates"
-        structuredData={[
-          buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Lifecycle Notes', path: '/lifecycle' },
-          ]),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'TechArticle',
-            headline: 'Pawmed AI — Lifecycle Notes & Release Updates',
-            description,
-            mainEntityOfPage: 'https://pawmedai.com/lifecycle',
-            author: { '@type': 'Organization', name: 'Pawmed AI' },
-            publisher: {
-              '@type': 'Organization',
-              name: 'Pawmed AI',
-              logo: {
-                '@type': 'ImageObject',
-                url: 'https://pawmedai.com/icons/paw.png',
-              },
-            },
-          },
-        ]}
+      <PageSeo
+        meta={PAGE_META.lifecycle}
+        structuredData={pageJsonLd(PAGE_META.lifecycle)}
       />
 
       <div className="mx-auto w-full max-w-3xl space-y-5">

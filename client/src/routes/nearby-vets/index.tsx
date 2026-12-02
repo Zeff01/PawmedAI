@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import NearbyVetsGeoMap from '@/components/custom/NearbyVetsGeoMap'
-import { Seo } from '@/components/Seo'
+import { PageSeo } from '@/components/Seo'
+import { PAGE_META, pageJsonLd } from '@/utils/seo-core'
 import {
   MapPinIcon,
   PhoneIcon,
@@ -16,7 +17,6 @@ import {
   ClipboardListIcon,
   FlaskConicalIcon,
 } from 'lucide-react'
-import { buildBreadcrumbSchema } from '@/utils/seo-schema'
 
 export const Route = createFileRoute('/nearby-vets/')({
   component: RouteComponent,
@@ -149,24 +149,11 @@ function ProfessionalFooter() {
 function RouteComponent() {
   const { isProfessional } = useUserType()
 
-  const description =
-    'Locate the nearest veterinary clinics on a live map, or search any city or address. Get directions, phone numbers, and distances — powered by Pawmed AI.'
-
   return (
     <section className="bg-white text-slate-900 antialiased">
-      <Seo
-        title="Find a Vet Near You | Pawmed AI"
-        description={description}
-        keywords="find vet near me, nearest veterinary clinic, vet locator map, animal hospital near me, emergency vet, search vet by city, vet clinics by address, pawmed ai nearby vets"
-        canonicalPath="/nearby-vets"
-        ogImage="/images/hero-vet.jpg"
-        ogImageAlt="Find a veterinary clinic near you with Pawmed AI's live vet locator map"
-        structuredData={[
-          buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Find a Vet Near You', path: '/nearby-vets' },
-          ]),
-        ]}
+      <PageSeo
+        meta={PAGE_META.nearbyVets}
+        structuredData={pageJsonLd(PAGE_META.nearbyVets)}
       />
 
       {/* ── HERO ──

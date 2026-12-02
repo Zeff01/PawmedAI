@@ -1,0 +1,17 @@
+# Pawmed AI
+
+> Pawmed AI (also written PawmedAI) is a web application that turns clinical pet photos into structured diagnostic briefs for veterinary students, veterinary professionals and pet owners. The site also hosts 156 animal profile pages. The product is in beta and provides decision support, not a veterinary diagnosis.
+
+Pawmed AI is a beta release. Features may change, not all conditions, breeds or species are supported, and results should not be relied on for urgent decisions. Always consult a licensed veterinarian; seek emergency care for urgent symptoms.
+
+## Tools
+- [Classify Disease](https://pawmedai.com/classify): Upload a clinical photo of a pet and get a structured brief with differential diagnoses, observations and next steps. Requires a free account.
+- [Classify Breed](https://pawmedai.com/classify-breed): Identify a dog, cat or other animal breed from one photo, or from a written description, with its scientific classification and an at-a-glance profile.
+- [Nearby Vets](https://pawmedai.com/nearby-vets): Find veterinary clinics near you on a live map, with directions and phone numbers.
+- [Release Notes](https://pawmedai.com/lifecycle): Current beta status, known limitations and accuracy disclaimer.
+
+## Animal profiles
+- [All animal profiles](https://pawmedai.com/animals): 156 profiles at /animals/<slug>, grouped into dog breeds, mammals, birds, reptiles, fish and more, each with size, lifespan, diet, behavior and key facts. Examples: [Boxer Dog](https://pawmedai.com/animals/boxer-dog), [Dwarf Hamster](https://pawmedai.com/animals/dwarf-hamster).
+
+## Optional
+- [Sitemap](https://pawmedai.com/sitemap.xml)

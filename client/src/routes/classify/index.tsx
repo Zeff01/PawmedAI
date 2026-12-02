@@ -1,25 +1,43 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { ClassifyDiseaseView } from '@/features/classify-dss/ClassifyDiseaseView'
-import { Seo } from '@/components/Seo'
+import { PageSeo } from '@/components/Seo'
+import { PAGE_META, pageJsonLd } from '@/utils/seo-core'
 import { useUserType } from '@/hooks/useUserType'
-import { requireAuth } from '@/lib/authGuard'
-import {
-  buildSoftwareApplicationSchema,
-  buildMedicalWebPageSchema,
-  buildBreadcrumbSchema,
-} from '@/utils/seo-schema'
+import { supabase } from '@/lib/supabase'
+import { ClassifyLanding } from '@/features/classify-dss/ClassifyLanding'
 
 export const Route = createFileRoute('/classify/')({
-  beforeLoad: requireAuth,
+  // Public: visitors without a session get the landing page (which search
+  // engines index); only the upload itself needs an account. Sign-in and
+  // sign-out invalidate the router, which re-runs this check.
+  beforeLoad: async () => {
+    const { data } = await supabase.auth.getSession()
+    return { signedIn: Boolean(data.session) }
+  },
   component: ClassifyDiseasePage,
 })
 
 function ClassifyDiseasePage() {
-  const { isProfessional } = useUserType()
+  const { signedIn } = Route.useRouteContext()
 
-  const description =
-    'Upload a clinical pet photo and get an AI-generated veterinary diagnostic brief with differential diagnoses, observations, and next steps — in under 5 minutes.'
+  if (!signedIn) {
+    return (
+      <>
+        <PageSeo
+          meta={PAGE_META.classify}
+          structuredData={pageJsonLd(PAGE_META.classify)}
+        />
+        <ClassifyLanding />
+      </>
+    )
+  }
+
+  return <ClassifyTool />
+}
+
+function ClassifyTool() {
+  const { isProfessional } = useUserType()
 
   return (
     <section
@@ -30,21 +48,9 @@ function ClassifyDiseasePage() {
       aria-labelledby={isProfessional ? undefined : 'classify-title'}
       aria-label={isProfessional ? 'Classify Disease' : undefined}
     >
-      <Seo
-        title="Classify Disease | Pawmed AI"
-        description={description}
-        keywords="classify animal disease, veterinary disease classification, AI diagnostic brief, pet disease AI, differential diagnosis vet, clinical photo upload, pawmed ai classify"
-        canonicalPath="/classify"
-        ogImage="/images/feature-brief.jpg"
-        ogImageAlt="Pawmed AI disease classification — upload a clinical pet photo to get a diagnostic brief"
-        structuredData={[
-          buildSoftwareApplicationSchema({ pageUrl: '/classify', description }),
-          buildMedicalWebPageSchema({ pageUrl: '/classify', description }),
-          buildBreadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Classify Disease', path: '/classify' },
-          ]),
-        ]}
+      <PageSeo
+        meta={PAGE_META.classify}
+        structuredData={pageJsonLd(PAGE_META.classify)}
       />
       {!isProfessional && (
         <header className="bg-blue-600 px-5 py-3 md:px-30 text-white">

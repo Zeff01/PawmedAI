@@ -22,13 +22,10 @@ import { FadeIn } from '@/components/motion/FadeIn'
 
 const IMG: Record<string, string> = {
   hero: '/images/hero_image.jpg',
-  brief:
-    '/images/Rapid Diagnostic Brief.jpg', 
+  brief: '/images/Rapid Diagnostic Brief.jpg',
   notes: '/images/Evident-guided notes.jpg',
-  security:
-    '/images/Veterinary-grade security.jpg',
-  analytics:
-    '/images/Actionable analytics.jpg',
+  security: '/images/Veterinary-grade security.jpg',
+  analytics: '/images/Actionable analytics.jpg',
   capture:
     'https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=600&q=80',
   analyze:
@@ -335,9 +332,18 @@ function HomeView() {
           >
             <div className="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-blue-100 to-blue-50 opacity-70 blur-3xl" />
             <div className="relative overflow-hidden rounded-[28px] border border-blue-100 shadow-xl shadow-blue-100/40">
+              {/* The LCP element: WebP at two widths, fetched first (the
+                  prerendered <head> also preloads it), with intrinsic size so
+                  the layout doesn't shift while it loads. */}
               <img
                 src={IMG.hero}
-                alt="Veterinarian examining a dog"
+                srcSet="/images/hero_image-720.webp 720w, /images/hero_image.webp 1200w"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                width={1200}
+                height={900}
+                fetchPriority="high"
+                decoding="async"
+                alt="A dog, a kitten, a rabbit, a guinea pig, a hedgehog and a parrot together on a pet bed"
                 className="h-[400px] w-full object-cover md:h-[480px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
