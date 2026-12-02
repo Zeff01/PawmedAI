@@ -105,6 +105,7 @@ export function FurParentDashboard() {
             firstName={firstName}
             petCount={pets.length}
             highlights={highlights}
+            attached={Boolean(activePet)}
             onEditProfile={editProfile}
             onShareRecords={shareRecords}
           />

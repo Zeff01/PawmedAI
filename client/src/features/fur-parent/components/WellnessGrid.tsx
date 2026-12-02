@@ -35,7 +35,7 @@ export function WellnessGrid({
     <section className="flex flex-col gap-6" id="wellness">
       <header className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>
-          <h2 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="mt-0.5 font-fp-display text-2xl font-semibold tracking-tight text-slate-900">
             <span className="text-emerald-500">{petName}’s</span> health &amp;
             daily care
           </h2>

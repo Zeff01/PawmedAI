@@ -21,13 +21,13 @@ export function CareTimeline({
 
   return (
     <Card
-      className="gap-0 rounded-xl border border-fp-border bg-white p-5 shadow-fp-card"
+      className="gap-0 rounded-2xl border border-fp-border bg-white p-5"
       id="timeline"
     >
       <header className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Clock className="size-4 text-fp-brand-700" />
-          <h2 className="text-sm font-bold text-slate-900">
+          <h2 className="font-fp-display text-base font-semibold text-slate-900">
             Recent care history
           </h2>
         </div>
@@ -64,9 +64,7 @@ export function CareTimeline({
                 aria-hidden
                 className={cn(
                   'relative mt-0.5 size-3 shrink-0 rounded-full',
-                  index === 0
-                    ? 'bg-fp-brand-600 shadow-fp-subtle'
-                    : DOT_TONES[event.tone],
+                  index === 0 ? 'bg-fp-brand-600' : DOT_TONES[event.tone],
                 )}
               />
 

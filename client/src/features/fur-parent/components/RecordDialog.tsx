@@ -37,7 +37,7 @@ export function RecordDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl border-fp-border bg-white font-fp-sans shadow-fp-elevated">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl border-fp-border bg-white font-fp-sans">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold tracking-tight text-slate-900">
             {title}
@@ -74,7 +74,7 @@ export function RecordDialog({
             <Button
               type="submit"
               disabled={pending}
-              className="h-auto w-full bg-fp-brand-800 px-4 py-2.5 text-xs font-semibold text-white shadow-fp-subtle transition hover:bg-fp-brand-700 focus-visible:ring-2 focus-visible:ring-fp-brand-500/40 sm:w-auto"
+              className="h-auto w-full bg-fp-brand-800 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-fp-brand-700 focus-visible:ring-2 focus-visible:ring-fp-brand-500/40 sm:w-auto"
             >
               {pending ? pendingLabel : submitLabel}
             </Button>
@@ -87,7 +87,7 @@ export function RecordDialog({
 
 export const controlStyles =
   'h-10 border-slate-200 bg-white font-fp-sans text-xs text-slate-800 ' +
-  'shadow-inner placeholder:text-slate-400 ' +
+  ' placeholder:text-slate-400 ' +
   'focus-visible:border-fp-brand-500 focus-visible:ring-1 focus-visible:ring-fp-brand-500/40'
 
 export const labelStyles = 'font-fp-sans text-xs font-semibold text-slate-700'

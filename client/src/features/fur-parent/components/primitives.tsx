@@ -47,7 +47,7 @@ export function IconTile({
     <span
       className={cn(
         'flex shrink-0 items-center justify-center',
-        size === 'md' ? 'size-10 rounded-lg' : 'size-8 rounded-lg',
+        size === 'md' ? 'size-10 rounded-xl' : 'size-8 rounded-lg',
         ICON_TONES[tone],
         className,
       )}
@@ -79,8 +79,8 @@ export function CareCard({
   return (
     <Card
       className={cn(
-        'flex flex-col gap-0 rounded-xl border border-fp-border bg-white p-5',
-        'shadow-fp-card transition-shadow hover:shadow-fp-elevated',
+        'flex flex-col gap-0 rounded-2xl border border-fp-border bg-white p-5',
+        'transition-colors hover:border-fp-brand-200',
         className,
       )}
     >
@@ -88,7 +88,7 @@ export function CareCard({
         <div className="flex min-w-0 items-center gap-3">
           <IconTile icon={icon} tone={iconTone} />
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-bold text-slate-900">
+            <h3 className="truncate font-fp-display text-base font-semibold text-slate-900">
               {title}
             </h3>
             <p className="truncate text-xs text-slate-500">{subtitle}</p>
@@ -249,7 +249,7 @@ export function SectionHeading({
             <Icon className="size-4" />
           </span>
         ) : null}
-        <h2 className="text-lg font-bold tracking-tight text-slate-900">
+        <h2 className="font-fp-display text-xl font-semibold tracking-tight text-slate-900">
           {title}
         </h2>
         {count ? <Pill>{count}</Pill> : null}
@@ -272,7 +272,7 @@ export function PrimaryButton({
 }) {
   const styles = cn(
     'h-auto items-center justify-center gap-1.5 rounded-lg bg-fp-brand-500 px-3.5 py-2',
-    'font-fp-sans text-xs font-semibold text-white no-underline shadow-fp-subtle',
+    'font-fp-sans text-xs font-semibold text-white no-underline',
     'transition-colors hover:bg-fp-brand-700',
     'focus-visible:ring-2 focus-visible:ring-fp-brand-500/40',
     className,

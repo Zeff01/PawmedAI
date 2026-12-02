@@ -5,6 +5,8 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/fredoka';
 @import '@uploadcare/react-uploader/core.css';
 
 @custom-variant dark (&:is(.dark *));
@@ -312,8 +314,10 @@ body {
 /* ── Fur Parent view — "Caregiver Health OS" ─────── */
 @theme {
   --font-fp-sans:
-    'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, sans-serif;
+    'Nunito Variable', 'Nunito', ui-rounded, ui-sans-serif, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-fp-display:
+    'Fredoka Variable', 'Fredoka', 'Nunito Variable', ui-rounded, sans-serif;
 
   --color-fp-brand-50: #f0f7f4;
   --color-fp-brand-100: #e1efe8;

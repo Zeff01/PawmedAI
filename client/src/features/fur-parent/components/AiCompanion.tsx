@@ -29,7 +29,7 @@ const PROMPT_ICONS: Record<
 
 const PROMPT_ROW =
   'group h-auto w-full items-center justify-between gap-2 border border-slate-200/80 bg-white p-3 ' +
-  'text-left text-xs font-semibold whitespace-normal text-slate-800 shadow-fp-subtle transition ' +
+  'text-left text-xs font-semibold whitespace-normal text-slate-800 transition ' +
   'hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-fp-brand-500/30'
 
 export function AiCompanion({
@@ -56,7 +56,7 @@ export function AiCompanion({
       <header className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="min-w-0">
-            <h2 className="text-sm font-bold text-slate-900">
+            <h2 className="font-fp-display text-base font-semibold text-slate-900">
               Pawmed AI Companion
             </h2>
             <p className="text-[11px] font-medium text-fp-brand-700">
@@ -70,7 +70,7 @@ export function AiCompanion({
         </span>
       </header>
 
-      <div className="mt-4 rounded-lg border border-slate-200/70 bg-white p-3 shadow-fp-subtle">
+      <div className="mt-4 rounded-lg border border-slate-200/70 bg-white p-3">
         <div className="mb-1.5 flex justify-between gap-2 text-xs font-semibold">
           <span className="text-slate-600">Analyses left</span>
           <span className="text-fp-brand-800">
@@ -105,7 +105,7 @@ export function AiCompanion({
       </div>
 
       {lastQuery ? (
-        <div className="mt-3 rounded-xl border border-slate-200/70 bg-white p-3 shadow-fp-subtle">
+        <div className="mt-3 rounded-xl border border-slate-200/70 bg-white p-3">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[10px] font-bold text-fp-brand-700 uppercase">
               <History className="size-3" />
@@ -128,7 +128,7 @@ export function AiCompanion({
       <div className="mt-4 flex flex-col gap-2">
         <Button
           asChild
-          className="h-auto w-full items-center justify-between gap-2 bg-fp-brand-500 p-3 text-xs font-semibold text-white shadow-fp-subtle transition hover:bg-fp-brand-700 focus-visible:ring-2 focus-visible:ring-fp-brand-500/40"
+          className="h-auto w-full items-center justify-between gap-2 bg-fp-brand-500 p-3 text-xs font-semibold text-white transition hover:bg-fp-brand-700 focus-visible:ring-2 focus-visible:ring-fp-brand-500/40"
         >
           <Link to="/classify" className="group">
             <span className="flex items-center gap-2">

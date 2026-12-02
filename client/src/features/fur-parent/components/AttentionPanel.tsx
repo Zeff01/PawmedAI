@@ -42,8 +42,7 @@ const byUrgency = (a: PetCareSummary, b: PetCareSummary) =>
   (a.top ? URGENCY[a.top.tone] : Infinity) -
   (b.top ? URGENCY[b.top.tone] : Infinity)
 
-const PANEL =
-  'rounded-b-xl border border-t-0 border-fp-border bg-fp-subtle p-4 shadow-fp-subtle'
+const PANEL = 'rounded-b-xl border border-t-0 border-fp-border bg-fp-subtle p-4'
 
 const HEADER_GLYPH: Record<'settled' | 'coming' | 'urgent', string> = {
   settled: 'bg-emerald-100 text-emerald-700',
@@ -78,7 +77,7 @@ export function AttentionPanel({
             <CircleCheck className="size-5" />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="font-fp-display text-base font-semibold text-slate-900">
               Everyone is up to date
             </h2>
             <p className="text-xs text-slate-600">
@@ -108,7 +107,7 @@ export function AttentionPanel({
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3.5">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="font-fp-display text-base font-semibold text-slate-900">
               {urgent ? 'Needs you soon' : 'Coming up'}
             </h2>
             <p className="text-xs text-slate-600">

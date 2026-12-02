@@ -95,7 +95,7 @@ export function ShareRecordsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl border-fp-border bg-white font-fp-sans shadow-fp-elevated">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl border-fp-border bg-white font-fp-sans">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold tracking-tight text-slate-900">
             Share records
@@ -168,7 +168,7 @@ export function ShareRecordsDialog({
             variant="ghost"
             onClick={() => void shareSummary()}
             disabled={pets.length === 0}
-            className="h-auto justify-center gap-2 rounded-lg bg-fp-brand-800 px-4 py-2.5 text-xs font-semibold text-white shadow-fp-subtle transition hover:bg-fp-brand-700 hover:text-white focus-visible:ring-2 focus-visible:ring-fp-brand-500/40"
+            className="h-auto justify-center gap-2 rounded-lg bg-fp-brand-800 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-fp-brand-700 hover:text-white focus-visible:ring-2 focus-visible:ring-fp-brand-500/40"
           >
             {canShare ? (
               <Share2 className="size-3.5" />

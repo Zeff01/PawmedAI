@@ -60,7 +60,7 @@ export function QuickActions({
   return (
     <section
       aria-label="Quick actions"
-      className="flex flex-col gap-3 rounded-xl border border-fp-border bg-white p-4 shadow-fp-subtle sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-3 rounded-2xl border border-fp-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         <span className="flex items-center gap-1.5 pr-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
@@ -74,7 +74,7 @@ export function QuickActions({
             onClick={() => logDose(dose)}
             disabled={pendingId === dose.medicationId}
             title={`${dose.medicationName} for ${dose.petName} · ${dose.note}`}
-            className="h-auto gap-1.5 rounded-lg bg-fp-brand-800 px-3 py-2 font-fp-sans text-xs font-semibold text-white shadow-fp-subtle transition hover:bg-fp-brand-700 focus-visible:ring-2 focus-visible:ring-fp-brand-500/40"
+            className="h-auto gap-1.5 rounded-lg bg-fp-brand-800 px-3 py-2 font-fp-sans text-xs font-semibold text-white transition hover:bg-fp-brand-700 focus-visible:ring-2 focus-visible:ring-fp-brand-500/40"
           >
             <Check className="size-3.5 text-emerald-300" />
             <span className="max-w-40 truncate">

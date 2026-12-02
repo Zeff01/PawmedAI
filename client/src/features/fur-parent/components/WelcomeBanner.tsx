@@ -1,8 +1,17 @@
-import { PawPrint, Pencil, Share2 } from 'lucide-react'
+import {
+  Moon,
+  PawPrint,
+  Pencil,
+  Share2,
+  Sun,
+  Sunrise,
+  Sunset,
+} from 'lucide-react'
 import type { ComponentType } from 'react'
 
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import type { HouseholdHighlights } from '../care-priorities'
 
 function today() {
@@ -13,97 +22,118 @@ function today() {
   }).format(new Date())
 }
 
+function dayPart(): {
+  greeting: string
+  icon: ComponentType<{ className?: string }>
+} {
+  const hour = new Date().getHours()
+  if (hour < 5) return { greeting: 'Good evening', icon: Moon }
+  if (hour < 12) return { greeting: 'Good morning', icon: Sunrise }
+  if (hour < 17) return { greeting: 'Good afternoon', icon: Sun }
+  if (hour < 21) return { greeting: 'Good evening', icon: Sunset }
+  return { greeting: 'Good evening', icon: Moon }
+}
+
 export function WelcomeBanner({
   firstName,
   petCount,
+  attached = false,
   onEditProfile,
   onShareRecords,
 }: {
   firstName: string
   petCount: number
   highlights: HouseholdHighlights
+  /** True when the attention panel docks underneath, so the bottom corners square off. */
+  attached?: boolean
   onEditProfile: () => void
   onShareRecords: () => void
 }) {
-  const household =
-    petCount === 0
-      ? 'No pets registered yet'
-      : `${petCount} ${petCount === 1 ? 'pet' : 'pets'} in your care`
+  const { greeting, icon: DayIcon } = dayPart()
 
   return (
-    <Card className="relative overflow-hidden rounded-t-2xl rounded-b-none border border-fp-border bg-emerald-700 p-0 text-white sm:p-8">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-0 -left-10 size-64 rounded-full bg-emerald-300/50 blur-3xl"
-      />
-      <img
-        src="/images/pawmed-character/mascot-vet-dog.png"
-        alt=""
-        aria-hidden
-        loading="lazy"
-        className="pointer-events-none absolute bottom-0 left-5 z-0 hidden h-25 w-auto -scale-x-100 select-none drop-shadow-2xl lg:block xl:h-38"
-      />
+    <Card
+      className={cn(
+        'relative overflow-hidden border border-fp-brand-100 bg-fp-brand-50 p-0 shadow-none',
+        attached ? 'rounded-t-3xl rounded-b-none' : 'rounded-3xl',
+      )}
+    >
+      <div className="flex items-stretch justify-between gap-6">
+        <div className="min-w-0 flex-1 p-6 sm:p-8 lg:p-10">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-fp-brand-600">
+            <DayIcon className="size-4" />
+            {today()}
+          </p>
 
-      <div className="relative z-10 flex flex-col gap-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex min-w-0 items-center lg:pl-56 xl:pl-55">
-            <img
-              src="/images/pawmed-character/mascot-vet-dog.png"
-              alt=""
-              aria-hidden
-              loading="lazy"
-              className="h-30 w-auto shrink-0 pt-3 pl-3 -scale-x-100 select-none drop-shadow-2xl sm:h-32 lg:hidden"
+          <h1 className="mt-2 font-fp-display text-[1.9rem] leading-tight font-semibold tracking-tight text-balance text-fp-brand-900 sm:text-[2.6rem]">
+            {greeting}, <span className="text-fp-brand-500">{firstName}</span>
+          </h1>
+
+          <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-slate-600">
+            Records, reminders and AI checkups for your pets — all in one calm
+            place.
+          </p>
+
+          {/* With no pets, the card below is the one place to start, so the
+              banner only carries the account actions (from `md`; on a phone
+              the account drawer holds those). */}
+          <div
+            className={cn(
+              'mt-6 flex-wrap items-center gap-2.5',
+              petCount > 0 ? 'flex' : 'hidden md:flex',
+            )}
+          >
+            {petCount > 0 ? (
+              <>
+                <HouseholdChip petCount={petCount} />
+                <span
+                  aria-hidden
+                  className="mx-1 hidden h-6 w-px bg-fp-brand-200 md:block"
+                />
+              </>
+            ) : null}
+            <HeroAction
+              icon={Pencil}
+              label="Edit profile"
+              onClick={onEditProfile}
             />
-
-            <div className="min-w-0 pr-4 sm:pr-0">
-              <p className="text-[11px] font-semibold tracking-wider text-emerald-200/80 uppercase">
-                {today()}
-              </p>
-
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Hello, {firstName}
-              </h1>
-
-              {/* Two subtitles, one per width. The phone has room for a fact
-                  — how many pets — beside a mascot that takes half the row;
-                  from `md` the banner is wide enough for the sentence, and the
-                  count moves to the column on the right. */}
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-100/90 md:hidden">
-                <PawPrint className="size-3.5 text-emerald-300" />
-                {household}
-              </p>
-
-              <p className="mt-1 hidden max-w-xl text-sm text-emerald-100/80 md:block">
-                Keep your furry companions healthy, calm, and deeply cared for
-                with AI-augmented clinical monitoring.
-              </p>
-            </div>
+            <HeroAction
+              icon={Share2}
+              label="Share records"
+              onClick={onShareRecords}
+              primary
+            />
           </div>
+        </div>
 
-          {/* Hidden on a phone: the greeting is the whole point of the banner
-              at that width, and the household count is restated by "My furry
-              family" immediately below it. */}
-          <div className="hidden shrink-0 flex-col items-start gap-2.5 md:flex md:items-end">
-            <span className="text-xs font-bold text-emerald-100">
-              {household}
-            </span>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <HeroAction
-                icon={Pencil}
-                label="Edit Profile"
-                onClick={onEditProfile}
-              />
-              <HeroAction
-                icon={Share2}
-                label="Share Records"
-                onClick={onShareRecords}
-              />
-            </div>
-          </div>
+        {/* The mascot framed in a flat arch, sitting on the bottom edge. The
+            photo is 4:3, wider than the arch, so it is allowed to overflow it
+            evenly (`max-w-none`) instead of being squeezed to the arch width. */}
+        <div
+          aria-hidden
+          className="relative mt-8 mr-10 hidden w-52 shrink-0 justify-center self-end sm:flex lg:mr-14 lg:w-60"
+        >
+          <div className="absolute inset-x-0 bottom-0 h-[85%] rounded-t-full bg-fp-brand-600" />
+          <img
+            src="/images/pawmed-character/mascot-vet-dog.png"
+            alt=""
+            width={900}
+            height={675}
+            loading="lazy"
+            className="relative aspect-[4/3] h-48 w-auto max-w-none -scale-x-100 object-contain select-none lg:h-56"
+          />
         </div>
       </div>
     </Card>
+  )
+}
+
+function HouseholdChip({ petCount }: { petCount: number }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-fp-brand-700 ring-1 ring-fp-brand-100 ring-inset">
+      <PawPrint className="size-4" />
+      {petCount} {petCount === 1 ? 'pet' : 'pets'} in your care
+    </span>
   )
 }
 
@@ -111,18 +141,25 @@ function HeroAction({
   icon: Icon,
   label,
   onClick,
+  primary = false,
 }: {
   icon: ComponentType<{ className?: string }>
   label: string
   onClick: () => void
+  primary?: boolean
 }) {
   return (
     <Button
       variant="ghost"
       onClick={onClick}
-      className="h-auto gap-1.5 border border-white/10 bg-white/10 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/15 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40"
+      className={cn(
+        'hidden h-auto gap-1.5 rounded-full px-4 py-2 text-xs font-semibold shadow-none transition-colors focus-visible:ring-2 focus-visible:ring-fp-brand-500/40 md:inline-flex',
+        primary
+          ? 'bg-fp-brand-600 text-white hover:bg-fp-brand-700 hover:text-white'
+          : 'border border-fp-brand-200 bg-white text-fp-brand-700 hover:border-fp-brand-500 hover:bg-white hover:text-fp-brand-800',
+      )}
     >
-      <Icon className="size-4 text-emerald-300" />
+      <Icon className="size-4" />
       {label}
     </Button>
   )

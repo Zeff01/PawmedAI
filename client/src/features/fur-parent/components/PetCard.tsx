@@ -54,10 +54,10 @@ export function PetCard({
   return (
     <Card
       className={cn(
-        'group relative flex flex-col justify-between gap-0 rounded-xl bg-white p-5 transition',
+        'group relative flex flex-col justify-between gap-0 rounded-2xl bg-white p-5 transition-colors',
         active
-          ? 'border border-emerald-500'
-          : 'border border-fp-border hover:border-slate-300',
+          ? 'border-2 border-fp-brand-500 bg-fp-brand-50/40'
+          : 'border-2 border-fp-border hover:border-fp-brand-200',
         className,
       )}
     >
@@ -89,7 +89,7 @@ export function PetCard({
                     : `Add ${pet.name} to favourites`
                 }
                 className={cn(
-                  'absolute -right-1 -bottom-1 size-5 rounded-full border border-slate-100 bg-white shadow-fp-subtle transition hover:bg-white',
+                  'absolute -right-1 -bottom-1 size-5 rounded-full border border-slate-100 bg-white transition hover:bg-white',
                   favourite
                     ? 'text-rose-500 hover:text-rose-600'
                     : 'text-slate-300 hover:text-rose-500',
@@ -103,7 +103,7 @@ export function PetCard({
               <span className="inline-block rounded bg-fp-brand-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-fp-brand-700 uppercase">
                 {SPECIES_LABELS[pet.species]} • {pet.breed}
               </span>
-              <h3 className="mt-0.5 truncate text-base font-bold text-slate-900">
+              <h3 className="mt-0.5 truncate font-fp-display text-lg font-semibold text-slate-900">
                 {pet.name}
               </h3>
               <p className="truncate text-xs text-slate-500">{pet.ageLabel}</p>

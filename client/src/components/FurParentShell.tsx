@@ -2,16 +2,22 @@ import * as React from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import {
   ChevronDown,
-  House,
+  Heart,
   LogOut,
-  MapPin,
   Menu,
   PawPrint,
   Pencil,
-  ScanEye,
   Share2,
+  ShieldAlert,
+  Siren,
   Zap,
 } from 'lucide-react'
+import { CameraIcon, HomeIcon, MapPinIcon } from '@heroicons/react/24/outline'
+import {
+  HomeIcon as HomeSolidIcon,
+  MapPinIcon as MapPinSolidIcon,
+  CameraIcon as CameraSolidIcon,
+} from '@heroicons/react/24/solid'
 import type { ComponentType } from 'react'
 
 import { HelplineButton } from '@/features/fur-parent/components/EmergencyHelplineDialog'
@@ -44,13 +50,48 @@ type NavItem = {
   label: string
   short: string
   icon: ComponentType<{ className?: string }>
+  /** The filled twin, shown while this link is the current page. */
+  activeIcon: ComponentType<{ className?: string }>
 }
 
+/* Heroicons has no paw, so Lucide's is drawn at Heroicons' stroke weight and
+   filled for its solid state. */
+const PawOutlineIcon = ({ className }: { className?: string }) => (
+  <PawPrint className={className} strokeWidth={1.5} />
+)
+const PawSolidIcon = ({ className }: { className?: string }) => (
+  <PawPrint className={className} strokeWidth={1.5} fill="currentColor" />
+)
+
 const NAV: Array<NavItem> = [
-  { to: '/', label: 'Home', short: 'Home', icon: House },
-  { to: '/classify', label: 'AI Checkup', short: 'Checkup', icon: ScanEye },
-  { to: '/classify-breed', label: 'Breed ID', short: 'Breed', icon: PawPrint },
-  { to: '/nearby-vets', label: 'Nearby Vets', short: 'Vets', icon: MapPin },
+  {
+    to: '/',
+    label: 'Home',
+    short: 'Home',
+    icon: HomeIcon,
+    activeIcon: HomeSolidIcon,
+  },
+  {
+    to: '/classify',
+    label: 'AI Checkup',
+    short: 'Checkup',
+    icon: CameraIcon,
+    activeIcon: CameraSolidIcon,
+  },
+  {
+    to: '/classify-breed',
+    label: 'Breed ID',
+    short: 'Breed',
+    icon: PawOutlineIcon,
+    activeIcon: PawSolidIcon,
+  },
+  {
+    to: '/nearby-vets',
+    label: 'Nearby Vets',
+    short: 'Vets',
+    icon: MapPinIcon,
+    activeIcon: MapPinSolidIcon,
+  },
 ]
 
 export const FP_CONTAINER = 'mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8'
@@ -117,6 +158,7 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
   const { mutate: logout, isPending: logoutPending } = useLogout()
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
+  const scrolled = useScrolled()
   const [editingProfile, setEditingProfile] = React.useState(false)
   const [sharing, setSharing] = React.useState(false)
 
@@ -150,14 +192,20 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
   return (
     <FurParentActionsContext.Provider value={actions}>
       <div className="flex min-h-screen flex-col bg-fp-canvas font-fp-sans text-slate-800 antialiased">
-        <header className="sticky top-0 z-40 border-b border-fp-border bg-white/95 backdrop-blur-md">
+        {/* The border only appears once the page scrolls under the header. */}
+        <header
+          className={cn(
+            'sticky top-0 z-40 border-b bg-white/95 backdrop-blur-md transition-colors duration-200',
+            scrolled ? 'border-fp-border' : 'border-transparent',
+          )}
+        >
           <div
             className={cn(
               FP_CONTAINER,
-              'flex items-center justify-between gap-4 py-3',
+              'flex items-center justify-between gap-4 py-3.5',
             )}
           >
-            <div className="flex min-w-0 items-center gap-6">
+            <div className="flex min-w-0 items-center gap-10 self-stretch">
               <Link
                 to="/"
                 className="group flex shrink-0 items-center gap-2.5"
@@ -172,44 +220,50 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
                 />
               </Link>
 
+              {/* Stretches through the header's padding so each link's underline
+                lands on the header's bottom border. */}
               <nav
-                className="hidden items-center rounded-full border border-slate-200/70 bg-slate-100/90 p-1 lg:flex"
+                className="-my-3.5 hidden items-stretch gap-2 self-stretch lg:flex"
                 aria-label="Primary"
               >
                 {NAV.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
+                    aria-current={isActive(item.to) ? 'page' : undefined}
                     className={cn(
-                      'rounded-full px-4 py-1.5 text-xs transition',
+                      "relative flex items-center gap-2 px-3 font-fp-display text-sm font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:transition-colors after:content-['']",
                       isActive(item.to)
-                        ? 'bg-white font-semibold text-fp-brand-800 shadow-fp-subtle'
-                        : 'font-medium text-slate-600 hover:text-slate-900',
+                        ? 'text-fp-brand-700 after:bg-fp-brand-600'
+                        : 'text-slate-500 after:bg-transparent hover:text-fp-brand-700 hover:after:bg-fp-brand-200',
                     )}
                   >
+                    {isActive(item.to) ? (
+                      <item.activeIcon className="size-[18px] text-fp-brand-600" />
+                    ) : (
+                      <item.icon className="size-[18px]" />
+                    )}
                     {item.label}
                   </Link>
                 ))}
               </nav>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2.5">
               <AllowanceChip />
-
-              <HelplineButton variant="header" label="Emergency help" />
 
               {/* A real menu anchored to the avatar, rather than a panel that
                 pushed the page down the moment it opened. The phone gets the
                 drawer below instead. */}
-              <div className="hidden items-center pl-1 md:flex">
+              <div className="hidden items-center md:flex">
                 <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
                       aria-label="Account menu"
-                      className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 p-0.5 pr-2.5 transition hover:bg-slate-100"
+                      className="flex items-center gap-1 rounded-full p-1 pr-2 transition-colors hover:bg-fp-subtle focus-visible:ring-2 focus-visible:ring-fp-brand-500/40 focus-visible:outline-none"
                     >
-                      <span className="flex size-8 items-center justify-center rounded-full bg-fp-brand-100 text-xs font-bold text-fp-brand-800 ring-2 ring-white">
+                      <span className="flex size-8 items-center justify-center rounded-full bg-fp-brand-100 font-fp-display text-sm font-semibold text-fp-brand-700">
                         {firstName.slice(0, 1).toUpperCase()}
                       </span>
                       <ChevronDown
@@ -230,6 +284,8 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
                         {me?.email ?? firstName} · Fur Parent
                       </span>
                     </DropdownMenuLabel>
+
+                    <QuotaMenuRow />
 
                     <DropdownMenuSeparator />
 
@@ -313,53 +369,43 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
           </DrawerContent>
         </Drawer>
 
-        <main id="main-content" className="flex-1 pb-10 lg:pb-0">
+        <main
+          id="main-content"
+          className="relative isolate flex-1 pb-10 lg:pb-0"
+        >
           {children}
         </main>
 
+        {/* Mirrors the header: plain white bar, a hairline border, and the
+            current page marked by a solid icon and a line — on the top edge
+            here, where the header has it on the bottom. */}
         <nav
-          className="fixed right-3 bottom-3 left-3 z-40 flex items-center justify-around gap-1 rounded-full border border-fp-border bg-white/95 p-1.5 shadow-fp-elevated backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-fp-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
           aria-label="Primary"
         >
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
+              aria-current={isActive(item.to) ? 'page' : undefined}
               className={cn(
-                'flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full px-1.5 py-2 text-[10px] font-semibold transition',
+                "relative flex min-w-0 flex-1 flex-col items-center gap-1 pt-2.5 pb-2 font-fp-display text-[11px] font-medium transition-colors before:absolute before:inset-x-5 before:-top-px before:h-0.5 before:rounded-full before:transition-colors before:content-['']",
                 isActive(item.to)
-                  ? 'bg-fp-brand-50 text-fp-brand-800'
-                  : 'text-slate-500 hover:text-slate-800',
+                  ? 'text-fp-brand-700 before:bg-fp-brand-600'
+                  : 'text-slate-500 before:bg-transparent hover:text-fp-brand-700',
               )}
             >
-              <item.icon className="size-5" />
+              {isActive(item.to) ? (
+                <item.activeIcon className="size-[22px] text-fp-brand-600" />
+              ) : (
+                <item.icon className="size-[22px]" />
+              )}
               {item.short}
             </Link>
           ))}
         </nav>
 
-        <footer className="mt-16 border-t border-fp-border bg-white pt-8 pb-28 lg:pb-8">
-          <div
-            className={cn(
-              FP_CONTAINER,
-              'flex flex-col items-center justify-between gap-4 text-xs text-slate-500 md:flex-row',
-            )}
-          >
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-700">Pawmed.ai</span>
-              <span>
-                © {new Date().getFullYear()} Fur Parent Health OS · Built for
-                loving caregivers
-              </span>
-            </div>
-            <p className="max-w-xl text-center text-[11px] text-slate-400 md:text-right">
-              Disclaimer: Pawmed AI guidance supports your care decisions — it
-              does not constitute a veterinary diagnosis. If your pet exhibits
-              respiratory distress, severe trauma, or toxin ingestion,
-              immediately seek an accredited veterinary clinic.
-            </p>
-          </div>
-        </footer>
+        <FurParentFooter />
 
         <EditProfileDialog
           open={editingProfile}
@@ -377,6 +423,155 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
   )
 }
 
+const FOOTER_LINKS: Array<{ to: NavItem['to']; label: string }> = [
+  { to: '/classify', label: 'AI Checkup' },
+  { to: '/classify-breed', label: 'Breed ID' },
+  { to: '/nearby-vets', label: 'Nearby Vets' },
+]
+
+function FurParentFooter() {
+  const { editProfile, shareRecords } = useFurParentActions()
+
+  const linkClass =
+    'text-[15px] text-emerald-100/80 transition-colors hover:text-lime-200 focus-visible:text-lime-200 focus-visible:outline-none'
+
+  return (
+    <footer className="relative mt-24 bg-fp-brand-700 pb-24 text-emerald-50 lg:pb-5">
+      {/* A gentle wave where the page meets the footer. */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 -top-[47px] h-12 w-full"
+      >
+        <path
+          fill="var(--color-fp-brand-700)"
+          d="M0 48h1440V20c-120 16-240 24-360 20S840 16 720 16 480 36 360 40 120 32 0 20z"
+        />
+      </svg>
+
+      <div className={cn(FP_CONTAINER, 'flex flex-col gap-10 pt-8')}>
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.5fr]">
+          <div className="flex flex-col gap-3">
+            <Link to="/" className="w-fit" aria-label="Pawmed AI home">
+              {/* The brand logo, turned white for the dark footer; the paw is
+                  cut out of the "P", so the green shows through it. */}
+              <img
+                src="/images/pawmed-logo-green.png"
+                alt="PawMed AI"
+                width={1344}
+                height={257}
+                className="h-7 w-auto brightness-0 invert"
+              />
+            </Link>
+            <p className="max-w-xs text-base leading-relaxed text-emerald-100/80">
+              Health records, reminders and AI checkups — built for loving fur
+              parents.
+            </p>
+          </div>
+
+          <nav aria-label="Explore" className="flex flex-col gap-3">
+            <p className="font-fp-display text-base font-semibold text-white">
+              Explore
+            </p>
+            <ul className="flex flex-col gap-3">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex flex-col gap-3">
+            <p className="font-fp-display text-base font-semibold text-white">
+              Your account
+            </p>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <button
+                  type="button"
+                  onClick={editProfile}
+                  className={linkClass}
+                >
+                  Edit profile
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={shareRecords}
+                  className={linkClass}
+                >
+                  Share records
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-3 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10 ring-inset">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lime-200">
+                <Siren className="size-5" />
+              </span>
+              <div>
+                <p className="font-fp-display text-lg font-semibold text-white">
+                  Pet emergency?
+                </p>
+                <p className="text-sm text-emerald-100/80">
+                  Reach a vet helpline right now.
+                </p>
+              </div>
+            </div>
+            <HelplineButton variant="footer" label="Get emergency help" />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10 ring-inset sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lime-200">
+            <ShieldAlert className="size-5" />
+          </span>
+          <p className="text-sm leading-relaxed text-emerald-100/75">
+            <span className="font-semibold text-white">
+              Pawmed AI supports your care — it isn’t a vet diagnosis.
+            </span>{' '}
+            If your pet has trouble breathing, a severe injury or may have
+            swallowed something toxic, go to a vet clinic right away.
+          </p>
+        </div>
+
+        <div className="-mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 text-sm text-emerald-100/70 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()}{' '}
+            <span className="font-semibold text-emerald-50">Pawmed.ai</span>
+          </p>
+          <p className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 font-medium text-emerald-50">
+            Made with
+            <Heart className="size-4 fill-lime-300 text-lime-300" />
+            for every paw
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+/** True once the window has scrolled away from the very top. */
+function useScrolled(threshold = 4) {
+  const [scrolled, setScrolled] = React.useState(false)
+
+  React.useEffect(() => {
+    const update = () => setScrolled(window.scrollY > threshold)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [threshold])
+
+  return scrolled
+}
+
 function AllowanceChip() {
   const { data: quota, isError } = useQuota()
   if (!quota || isError) return null
@@ -387,20 +582,51 @@ function AllowanceChip() {
     <span
       title={`${quota.remaining} of ${quota.limit} analyses left · shared across every AI feature`}
       aria-live="polite"
+      aria-label={`${quota.remaining} of ${quota.limit} analyses left`}
       className={cn(
-        'hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium sm:inline-flex',
-        low
-          ? 'border-rose-200/70 bg-rose-50 text-rose-700'
-          : 'border-fp-brand-200/70 bg-fp-brand-50 text-fp-brand-800',
+        'hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold sm:inline-flex',
+        low ? 'bg-rose-50 text-rose-700' : 'bg-fp-subtle text-slate-700',
       )}
     >
       <Zap
-        className={cn(
-          'size-3.5',
-          low ? 'text-rose-500' : 'animate-pulse text-fp-brand-600',
-        )}
+        className={cn('size-3.5', low ? 'text-rose-500' : 'text-fp-brand-500')}
       />
-      {quota.remaining}/{quota.limit} analyses
+      {quota.remaining} left
     </span>
+  )
+}
+
+/** The allowance in full, with a meter — the header chip only says how many are left. */
+function QuotaMenuRow() {
+  const { data: quota, isError } = useQuota()
+  if (!quota || isError) return null
+
+  const low = quota.remaining <= 1
+  const share = quota.limit > 0 ? quota.remaining / quota.limit : 0
+
+  return (
+    <>
+      <DropdownMenuSeparator />
+      <div className="px-2 py-2">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-slate-700">AI analyses</span>
+          <span className="text-slate-500">
+            {quota.remaining} of {quota.limit} left
+          </span>
+        </div>
+        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-fp-subtle">
+          <div
+            className={cn(
+              'h-full rounded-full',
+              low ? 'bg-rose-400' : 'bg-fp-brand-500',
+            )}
+            style={{ width: `${Math.round(share * 100)}%` }}
+          />
+        </div>
+        <p className="mt-1.5 text-[10px] text-slate-400">
+          Shared across every AI feature
+        </p>
+      </div>
+    </>
   )
 }

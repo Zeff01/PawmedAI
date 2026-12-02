@@ -63,10 +63,7 @@ export function FeatureNotice({
   return (
     <Alert
       role={notice.kind === 'error' ? 'alert' : 'status'}
-      className={cn(
-        'items-start rounded-xl border px-4 py-3 shadow-fp-subtle',
-        tone.surface,
-      )}
+      className={cn('items-start rounded-xl border px-4 py-3', tone.surface)}
     >
       <Icon className={cn('mt-0.5', tone.icon)} />
       <AlertDescription className={cn('text-xs', tone.text)}>
