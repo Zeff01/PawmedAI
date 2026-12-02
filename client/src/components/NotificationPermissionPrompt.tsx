@@ -41,7 +41,7 @@ export function NotificationPermissionPrompt() {
   if (!visible) return null
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-2xl border border-slate-200/70 bg-white/95 p-4 shadow-[0_18px_40px_rgba(15,28,63,0.16)] backdrop-blur">
+    <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-2xl border border-slate-200/70 bg-white p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <p className="text-sm font-semibold text-slate-900">

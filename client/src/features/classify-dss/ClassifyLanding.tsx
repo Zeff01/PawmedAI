@@ -57,7 +57,7 @@ export function ClassifyLanding() {
   return (
     <div className="bg-white text-slate-900">
       {/* ── Hero ── */}
-      <section className="border-b border-slate-100 bg-gradient-to-b from-blue-50/60 to-white">
+      <section className="border-b border-slate-100 bg-blue-50/40">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr]">
           <div className="flex flex-col gap-5">
             <nav aria-label="Breadcrumb" className="text-[13px] text-slate-500">

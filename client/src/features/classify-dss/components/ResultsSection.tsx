@@ -16,9 +16,7 @@ import { useUserTypeStore } from '@/stores/userTypeStore'
 import { FurParentResults } from './FurParentResults'
 
 function Divider() {
-  return (
-    <hr className="h-px border-0 bg-linear-to-r from-transparent via-slate-200 to-transparent" />
-  )
+  return <hr className="h-px border-0 bg-slate-200" />
 }
 
 export function ResultsSection({
@@ -39,7 +37,7 @@ export function ResultsSection({
 
   if (isNonAnimalResult(result)) {
     return (
-      <div className="overflow-hidden rounded-2xl border border-blue-200 bg-blue-50/80 shadow-[0_10px_30px_rgba(37,99,235,0.12)]">
+      <div className="overflow-hidden rounded-2xl border border-blue-200 bg-blue-50/80">
         <div className="flex items-start gap-3 border-b border-blue-200/60 bg-blue-600/95 px-6 py-5 text-white">
           <ExclamationCircleIcon className="mt-0.5 h-6 w-6" />
           <div>
@@ -109,8 +107,8 @@ function StudentResults({
       : null
 
   return (
-    <div className="animate-rise-in overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-[0_4px_30px_rgba(15,28,63,0.09)]">
-      <div className="relative flex flex-col md:flex-row space-y-5 md:space-y-0 justify-between overflow-hidden bg-linear-to-br from-blue-800 via-blue-700 to-blue-600 px-7 py-8">
+    <div className="animate-rise-in overflow-hidden rounded-2xl border border-slate-200/70 bg-white">
+      <div className="relative flex flex-col md:flex-row space-y-5 md:space-y-0 justify-between overflow-hidden bg-blue-700 px-7 py-8">
         <div className="relative z-10">
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
             <CheckCircleIcon className="h-2.5 w-2.5" />
@@ -220,7 +218,7 @@ function StudentResults({
             <Divider />
             <div>
               <SectionLabel>Additional Notes</SectionLabel>
-              <div className="rounded-xl border border-blue-100 bg-linear-to-br from-blue-50/80 to-indigo-50/40 px-5 py-4">
+              <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-5 py-4">
                 <p className="leading-relaxed text-slate-600">
                   {result.additional_notes}
                 </p>
@@ -247,7 +245,7 @@ function ProfessionalResults({
       : null
 
   return (
-    <div className="animate-rise-in overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_6px_28px_rgba(15,23,42,0.08)]">
+    <div className="animate-rise-in overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
       <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-900 px-6 py-4 text-white sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">

@@ -79,7 +79,7 @@ export function UploadProgress({
                   ? 'bg-red-400'
                   : status === 'done'
                     ? 'bg-blue-500'
-                    : 'bg-linear-to-r from-blue-500 to-blue-600'
+                    : 'bg-blue-600'
               }`}
               style={{ width: `${status === 'done' ? 100 : progress}%` }}
             />

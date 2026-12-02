@@ -1,10 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&family=Nunito:wght@500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/inter';
 @import '@fontsource-variable/nunito';
 @import '@fontsource-variable/fredoka';
 @import '@uploadcare/react-uploader/core.css';
@@ -12,8 +8,28 @@
 @custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 
+/* ── Site-wide design foundation ─────────────────────────────────
+   One type system for every profile: Nunito for text, Fredoka for
+   headings. Surfaces are flat — borders and tints instead of drop
+   shadows — so every shadow token resolves to nothing. Each profile
+   keeps its own colours (fur parents remap the blue scale below). */
 @theme {
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+  --inset-shadow-2xs: 0 0 #0000;
+  --inset-shadow-xs: 0 0 #0000;
+  --inset-shadow-sm: 0 0 #0000;
+  --drop-shadow-xs: 0 0 #0000;
+  --drop-shadow-sm: 0 0 #0000;
+  --drop-shadow-md: 0 0 #0000;
+  --drop-shadow-lg: 0 0 #0000;
+  --drop-shadow-xl: 0 0 #0000;
+  --drop-shadow-2xl: 0 0 #0000;
 }
 
 /* :where([uc-simple-btn]):not(#\#) button {} */
@@ -254,7 +270,11 @@ body {
 }
 
 @theme inline {
-  --font-sans: 'Inter Variable', sans-serif;
+  --font-sans:
+    'Nunito Variable', 'Nunito', ui-rounded, ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display:
+    'Fredoka Variable', 'Fredoka', 'Nunito Variable', ui-rounded, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -296,6 +316,15 @@ body {
 }
 
 @layer base {
+  /* Headings use the rounded display face everywhere; a utility class on
+     the element still wins, since base styles sit below utilities. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -333,12 +362,10 @@ body {
   --color-fp-border: #e6ece9;
   --color-fp-subtle: #f2f6f4;
 
-  --shadow-fp-subtle: 0 1px 2px 0 rgb(16 24 40 / 0.04);
-  --shadow-fp-card:
-    0 1px 3px 0 rgb(15 23 42 / 0.04), 0 4px 8px -2px rgb(15 23 42 / 0.02);
-  --shadow-fp-elevated:
-    0 10px 25px -3px rgb(15 23 42 / 0.06), 0 4px 6px -4px rgb(15 23 42 / 0.03);
-  --shadow-fp-urgent: 0 4px 14px 0 rgb(190 18 60 / 0.25);
+  --shadow-fp-subtle: 0 0 #0000;
+  --shadow-fp-card: 0 0 #0000;
+  --shadow-fp-elevated: 0 0 #0000;
+  --shadow-fp-urgent: 0 0 #0000;
 }
 
 @utility fp-figure {
@@ -388,4 +415,14 @@ body {
   --color-sky-800: #0e4331;
   --color-sky-900: #0a3224;
   --color-sky-950: #051f16;
+}
+
+/* Fredoka is a heavy, rounded face: its 600 reads like most fonts' 700, and
+   tight tracking makes its letters touch. Unlayered, so these win over the
+   bold/tight utilities that headings across the app were written with. */
+:is(h1, h2, h3):is(.font-bold, .font-extrabold, .font-black) {
+  font-weight: 600;
+}
+:is(h1, h2, h3):is(.tracking-tight, .tracking-tighter) {
+  letter-spacing: 0;
 }

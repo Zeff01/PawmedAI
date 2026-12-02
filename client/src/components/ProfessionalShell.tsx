@@ -53,10 +53,10 @@ export function ProfessionalShell({ children }: { children: React.ReactNode }) {
       />
 
       <SidebarInset id="main-content" className="min-w-0 bg-white">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-slate-100 bg-white/80 px-4 backdrop-blur-lg">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-slate-100 bg-white/95 px-4 backdrop-blur-md">
           <SidebarTrigger className="-ml-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900" />
           <Separator orientation="vertical" className="mr-1 h-4 bg-slate-200" />
-          <h1 className="truncate text-[14px] font-semibold tracking-tight text-slate-900">
+          <h1 className="truncate font-display text-base font-semibold tracking-tight text-slate-900">
             {resolveTitle(location.pathname)}
           </h1>
 
@@ -70,8 +70,8 @@ export function ProfessionalShell({ children }: { children: React.ReactNode }) {
 
       {signingOut && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" />
-          <div className="relative flex w-full max-w-xs flex-col items-center gap-3 rounded-2xl border border-white/60 bg-white/90 px-6 py-6 text-center shadow-[0_20px_60px_rgba(15,23,42,0.2)]">
+          <div className="absolute inset-0 bg-slate-900/30" />
+          <div className="relative flex w-full max-w-xs flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-6 py-6 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
               <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
             </div>

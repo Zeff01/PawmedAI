@@ -1,9 +1,16 @@
 import * as React from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid'
-import { ChevronDown, GraduationCap } from 'lucide-react'
+import {
+  AcademicCapIcon as AcademicCapOutlineIcon,
+  Bars3Icon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline'
+import { AcademicCapIcon as AcademicCapSolidIcon } from '@heroicons/react/24/solid'
+import { ChevronDown } from 'lucide-react'
 
 import { QuotaBadge } from './QuotaBadge'
+import { NAV_ICONS } from './nav-icons'
+import { useScrolled } from './use-scrolled'
 import { Footer } from './Footer'
 import {
   DropdownMenu,
@@ -39,10 +46,16 @@ export const STUDENT_CONTAINER = 'mx-auto w-full max-w-272 px-5 sm:px-6 lg:px-8'
  * account can actually reach today.
  */
 const NAV_LINKS = [
-  { to: '/', label: 'Dashboard' },
-  { to: '/classify', label: 'Classify Disease' },
-  { to: '/classify-breed', label: 'Classify Breed' },
-  { to: '/nearby-vets', label: 'Nearby Vets' },
+  {
+    to: '/',
+    label: 'Dashboard',
+    icon: AcademicCapOutlineIcon,
+    activeIcon: AcademicCapSolidIcon,
+  },
+  { to: '/classify', label: 'Classify Disease', ...NAV_ICONS.checkup },
+  { to: '/classify-breed', label: 'Classify Breed', ...NAV_ICONS.breed },
+  { to: '/nearby-vets', label: 'Nearby Vets', ...NAV_ICONS.vets },
+  { to: '/animals', label: 'Animals', ...NAV_ICONS.animals },
 ] as const
 
 function initials(name: string) {
@@ -59,6 +72,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
   const { mutate: logout, isPending: logoutPending } = useLogout()
   const [mobileOpen, setMobileOpen] = React.useState(false)
   const [signingOut, setSigningOut] = React.useState(false)
+  const scrolled = useScrolled()
 
   React.useEffect(() => {
     setMobileOpen(false)
@@ -92,14 +106,19 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur-xl">
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b bg-white/95 backdrop-blur-md transition-colors duration-200',
+          scrolled ? 'border-slate-200' : 'border-transparent',
+        )}
+      >
         <div
           className={cn(
             STUDENT_CONTAINER,
             'flex h-16 items-center justify-between gap-6',
           )}
         >
-          <div className="flex min-w-0 items-center gap-8">
+          <div className="flex min-w-0 items-center gap-10 self-stretch">
             <Link
               to="/"
               className="flex shrink-0 items-center gap-3"
@@ -110,27 +129,39 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
                 alt="PawMed AI"
                 width={1344}
                 height={257}
-                className="h-6 w-auto"
+                className="h-5 w-auto"
               />
             </Link>
 
             <nav
-              className="hidden items-center gap-1 rounded-full bg-slate-100 p-1 xl:flex"
+              className="hidden items-stretch gap-2 self-stretch xl:flex"
               aria-label="Primary"
             >
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={
-                    isActive(item.to)
-                      ? 'rounded-full bg-blue-600 px-4 py-1.5 text-[13px] font-bold text-white'
-                      : 'rounded-full px-4 py-1.5 text-[13px] font-semibold text-slate-500 transition-colors hover:text-slate-900'
-                  }
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const active = isActive(item.to)
+                const Icon = active ? item.activeIcon : item.icon
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      "relative flex items-center gap-2 px-3 font-display text-sm font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:transition-colors after:content-['']",
+                      active
+                        ? 'text-blue-700 after:bg-blue-600'
+                        : 'text-slate-500 after:bg-transparent hover:text-blue-700 hover:after:bg-blue-200',
+                    )}
+                  >
+                    <Icon
+                      className={cn(
+                        'h-[18px] w-[18px]',
+                        active && 'text-blue-600',
+                      )}
+                    />
+                    {item.label}
+                  </Link>
+                )
+              })}
             </nav>
           </div>
 
@@ -139,11 +170,11 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 transition-colors hover:bg-slate-100">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[11px] font-bold text-blue-700">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 font-display text-xs font-semibold text-blue-700">
                   {initials(fullName)}
                 </span>
                 <span className="hidden flex-col text-left leading-tight sm:flex">
-                  <span className="text-[12.5px] font-semibold text-slate-900">
+                  <span className="font-display text-[13px] font-semibold text-slate-900">
                     {displayName}
                   </span>
                   <span className="text-[10.5px] font-medium text-slate-400">
@@ -154,7 +185,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel className="flex items-center gap-2 text-[12.5px]">
-                  <GraduationCap className="size-4 text-blue-600" />
+                  <AcademicCapSolidIcon className="size-4 text-blue-600" />
                   <span className="min-w-0 flex-1 truncate">{fullName}</span>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -172,9 +203,9 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 xl:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 xl:hidden"
             >
-              <Bars3Icon className="h-5 w-5" />
+              <Bars3Icon className="h-6 w-6" />
             </button>
           </div>
         </div>
@@ -189,44 +220,58 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
       {/* Mobile navigation */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-sm xl:hidden"
+          className="fixed inset-0 z-50 bg-slate-900/30 xl:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
       )}
       <aside
-        className={`fixed top-0 right-0 z-50 flex h-full w-72 flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out xl:hidden ${
+        className={`fixed top-0 right-0 z-50 flex h-full w-80 max-w-[85vw] flex-col border-l border-slate-200 bg-white transition-transform duration-300 ease-out xl:hidden ${
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-label="Student navigation"
       >
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <div className="flex items-center justify-between px-5 py-4">
+          <img
+            src="/images/pawmed-logo-blue.png"
+            alt="PawMed AI"
+            width={1344}
+            height={257}
+            className="h-5 w-auto"
+          />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100"
           >
             <XMarkIcon className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-4 py-5">
+        <nav className="flex-1 overflow-y-auto px-3 py-2">
           <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className={
-                    isActive(item.to)
-                      ? 'flex w-full items-center rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-[14px] font-semibold text-blue-600'
-                      : 'flex w-full items-center rounded-xl px-4 py-3 text-[14px] font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900'
-                  }
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.to)
+              const Icon = active ? item.activeIcon : item.icon
+              return (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'flex items-center gap-3 rounded-xl px-3 py-3 font-display text-base font-medium transition-colors',
+                      active
+                        ? 'bg-blue-50 text-blue-700'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900',
+                    )}
+                  >
+                    <Icon className="h-5 w-5" />
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </nav>
 
@@ -239,8 +284,8 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
 
       {signingOut && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" />
-          <div className="relative flex w-full max-w-xs flex-col items-center gap-3 rounded-2xl border border-white/60 bg-white/90 px-6 py-6 text-center shadow-[0_20px_60px_rgba(15,23,42,0.2)]">
+          <div className="absolute inset-0 bg-slate-900/30" />
+          <div className="relative flex w-full max-w-xs flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-6 py-6 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
               <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
             </div>

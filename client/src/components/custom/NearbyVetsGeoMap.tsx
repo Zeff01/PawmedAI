@@ -87,7 +87,7 @@ function SkeletonCard() {
 function MapSkeleton() {
   return (
     <div className="absolute inset-0 z-20 overflow-hidden rounded-2xl border border-slate-100 bg-slate-100">
-      <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200" />
+      <div className="absolute inset-0 animate-pulse bg-slate-100" />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
         <Loader2 className="size-6 animate-spin text-blue-500" />
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">

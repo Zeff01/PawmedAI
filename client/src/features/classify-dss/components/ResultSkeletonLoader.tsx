@@ -94,10 +94,8 @@ function PawMedLoader() {
         }
       `}</style>
 
-      <div className="relative overflow-hidden w-full rounded-3xl border border-blue-100 bg-linear-to-br from-blue-50 via-sky-100 to-blue-50 px-10 py-12 flex flex-col items-center shadow-[0_8px_32px_color-mix(in_oklab,var(--color-blue-500)_8%,transparent),0_2px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]">
+      <div className="relative overflow-hidden w-full rounded-3xl border border-blue-100 bg-blue-50 px-10 py-12 flex flex-col items-center">
         {/* Background blobs */}
-        <div className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-blue-300/20 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-8 -left-8 w-36 h-36 rounded-full bg-sky-300/20 blur-2xl" />
 
         {/* Cat with glow ring */}
         <div className="relative mb-5">
@@ -133,7 +131,7 @@ function PawMedLoader() {
 
         <div className="h-0.75 w-40 overflow-hidden rounded-full bg-blue-100">
           <div
-            className="h-full rounded-full bg-linear-to-r from-blue-500 to-sky-300 transition-[width] duration-500 ease-in-out"
+            className="h-full rounded-full bg-blue-500 transition-[width] duration-500 ease-in-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>

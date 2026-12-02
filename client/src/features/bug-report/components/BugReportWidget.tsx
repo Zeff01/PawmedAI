@@ -103,7 +103,11 @@ export function BugReportWidget() {
       form.reset(initialForm)
     } catch (error) {
       setStatus('error')
-      setMessage(error instanceof Error ? error.message : 'Unable to send your bug report.')
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : 'Unable to send your bug report.',
+      )
     } finally {
       setIsSubmitting(false)
     }
@@ -127,7 +131,7 @@ export function BugReportWidget() {
                 <Button
                   type="button"
                   size="icon"
-                  className="bug-report-button-pulse size-12 rounded-full bg-blue-600 text-white shadow-[0_12px_28px_rgba(37,99,235,0.24)] hover:bg-blue-700 focus-visible:ring-blue-300"
+                  className="bug-report-button-pulse size-12 rounded-full bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-300"
                   aria-label="Report a bug"
                 >
                   <Flag className="size-4 stroke-[2.25]" aria-hidden="true" />
@@ -135,7 +139,11 @@ export function BugReportWidget() {
               </TooltipTrigger>
             </DialogTrigger>
           </div>
-          <TooltipContent side="top" align="center" className="px-3 py-2 text-sm">
+          <TooltipContent
+            side="top"
+            align="center"
+            className="px-3 py-2 text-sm"
+          >
             Report a bug
           </TooltipContent>
         </Tooltip>
@@ -217,7 +225,9 @@ export function BugReportWidget() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-slate-800">Description</FormLabel>
+                    <FormLabel className="text-slate-800">
+                      Description
+                    </FormLabel>
                     <FormControl>
                       <Textarea
                         className="min-h-32 resize-y rounded-lg bg-white focus-visible:border-blue-500 focus-visible:ring-blue-100"

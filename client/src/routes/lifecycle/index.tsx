@@ -56,7 +56,7 @@ function LifeCycleNotesPage() {
           </p>
         </div>
 
-        <div className="rounded-lg border border-blue-200 bg-linear-to-br from-blue-50 to-indigo-50/50 p-6">
+        <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-6">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-100 text-sm">
               ⚠️

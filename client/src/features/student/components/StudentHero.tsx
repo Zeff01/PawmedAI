@@ -24,7 +24,7 @@ export function StudentHero() {
   const firstName = me ? me.first_name.trim() || me.username : null
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-blue-100 bg-linear-to-r from-blue-50 via-slate-50 p-6 md:p-8">
+    <section className="relative overflow-hidden rounded-2xl border border-blue-100 bg-blue-50/60 p-6 md:p-8">
       <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-3xl space-y-3">
           <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-slate-900 md:text-[32px]">
