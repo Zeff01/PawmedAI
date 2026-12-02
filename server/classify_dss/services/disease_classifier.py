@@ -17,7 +17,7 @@ VALID_MODES = {"student", "professional", "fur_parent"}
 
 # Saved with every classification record, so feedback can be compared across
 # prompt changes. Bump it whenever `build_prompt` changes what the model sees.
-PROMPT_VERSION = "2026-10-03"
+PROMPT_VERSION = "2026-11-27"
 
 
 class DiseaseClassifier:
@@ -204,7 +204,9 @@ def build_prompt(
   "what_you_can_do_right_now": [string],
   "see_a_vet_because": string,
   "urgency": "routine checkup" | "schedule soon (within a few days)" | "go today" | "emergency — go now",
-  "reassurance_note": string
+  "reassurance_note": string,
+  "emergency_signs": [string],
+  "questions_for_vet": [string]
 }"""
 
     animal_type_instruction = (
@@ -232,6 +234,8 @@ def build_prompt(
         "If the animal appears healthy with no visible issue, you MUST:\n"
         '- Set possible_condition_name to "Healthy Animal"\n'
         '- Set urgency to "routine checkup"\n'
+        "- Use emergency_signs for general red flags and questions_for_vet for "
+        "wellness-visit questions.\n"
         "- Use what_we_noticed and what_this_might_mean to reassure the owner that "
         "the animal looks healthy based on what is visible.\n\n"
     )
@@ -254,6 +258,27 @@ def build_prompt(
             "- The 'what_you_can_do_right_now' field should only include safe, supportive actions "
             "  (e.g. keep the pet calm, make sure they have water, prevent scratching) — "
             "  never include anything that could cause harm if done incorrectly."
+            "\n\n"
+            "HOW TO CHOOSE 'urgency' (pick the single best fit, err on the side of caution):\n"
+            "- 'emergency — go now': signs that could be life-threatening within hours "
+            "(deep or bleeding wounds, swelling of the face or throat, a large area of raw "
+            "or rotting skin, the pet seems weak, in severe pain, or not breathing normally).\n"
+            "- 'go today': painful, spreading quickly, infected-looking (pus, bad smell), "
+            "near the eyes, or the owner describes not eating, vomiting, or lethargy.\n"
+            "- 'schedule soon (within a few days)': a visible problem that is uncomfortable "
+            "but stable (itching, hair loss, mild redness, a small lump).\n"
+            "- 'routine checkup': cosmetic or very minor, or nothing concerning is visible.\n\n"
+            "FIELD RULES:\n"
+            "- 'what_we_noticed': 2 to 4 short sentences, each describing one thing visible "
+            "in the photo or shared by the owner.\n"
+            "- 'what_you_can_do_right_now': 2 to 4 safe steps, each one short sentence "
+            "starting with a verb.\n"
+            "- 'signs_to_watch_for': 2 to 5 signs that mean the problem is getting worse.\n"
+            "- 'emergency_signs': 2 to 4 specific signs that mean the owner should go to an "
+            "emergency vet immediately, even if the current urgency is lower.\n"
+            "- 'questions_for_vet': 3 to 5 short questions the owner can ask at the visit, "
+            "written in the owner's voice (e.g. 'Could this be an allergy?').\n"
+            "- 'how_serious_does_it_look': one or two calm sentences."
         )
 
         extra_context = ""

@@ -2,6 +2,7 @@ import * as React from 'react'
 import type { DiseaseClassificationResult } from '@/features/classify-dss/types'
 import { isFurParentResult } from '@/features/classify-dss/types'
 import { splitIntoItems, cleanText } from '@/features/classify-dss/utils/text'
+import { saveBlob } from '@/features/classify-dss/utils/vetReportPdf'
 
 export function useDownloadPdf(
   result: DiseaseClassificationResult,
@@ -181,7 +182,8 @@ export function useDownloadPdf(
       }
     }
 
-    const blobUrl = pdf.output('bloburl')
-    window.open(blobUrl, '_blank', 'noopener,noreferrer')
+    // A download, not window.open: after the awaits above the click is no
+    // longer a user gesture, so mobile browsers block the new tab.
+    saveBlob(pdf.output('blob'), 'pawmed-ai-report.pdf')
   }, [result, previewUrl])
 }

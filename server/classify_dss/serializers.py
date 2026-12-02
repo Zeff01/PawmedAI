@@ -154,6 +154,15 @@ class FurParentClassificationResponseSerializer(serializers.Serializer):
         )
     )
     reassurance_note = serializers.CharField()
+    # Added in prompt 2026-11-27. Optional so an older-shaped answer still
+    # validates; the client hides the section when the list is empty.
+    emergency_signs = serializers.ListField(
+        child=serializers.CharField(), required=False, allow_empty=True, default=list
+    )
+    questions_for_vet = serializers.ListField(
+        child=serializers.CharField(), required=False, allow_empty=True, default=list
+    )
+
 
 class ClassificationFeedbackSerializer(serializers.Serializer):
     verdict = serializers.ChoiceField(choices=ClassificationRecord.Verdict.choices)

@@ -222,3 +222,38 @@ class FeedbackReminderTests(TestCase):
             send_to_user.call_args.kwargs["url"], f"/classify/feedback/{self.record.pk}"
         )
         self.assertIsNotNone(FeedbackReminder.objects.get().notified_at)
+
+
+FUR_PARENT_RESULT = {
+    "animal_type": "dog",
+    "possible_condition_name": "Hot spot",
+    "what_we_noticed": "A red, moist patch on the neck.",
+    "what_this_might_mean": "This could be a skin infection.",
+    "signs_to_watch_for": ["The patch grows"],
+    "how_serious_does_it_look": "Uncomfortable but stable.",
+    "what_you_can_do_right_now": ["Stop your dog scratching it."],
+    "see_a_vet_because": "It may need cleaning and medicine.",
+    "urgency": "schedule soon (within a few days)",
+    "reassurance_note": "You noticed early — that helps.",
+}
+
+
+class FurParentResponseTests(TestCase):
+    def test_vet_questions_and_emergency_signs_come_back(self):
+        result = {
+            **FUR_PARENT_RESULT,
+            "emergency_signs": ["Bleeding that will not stop"],
+            "questions_for_vet": ["Could this be an allergy?"],
+        }
+        response = _serialize_and_respond(result, "fur_parent")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["emergency_signs"], ["Bleeding that will not stop"])
+        self.assertEqual(response.data["questions_for_vet"], ["Could this be an allergy?"])
+
+    def test_an_answer_without_the_new_fields_still_validates(self):
+        response = _serialize_and_respond(dict(FUR_PARENT_RESULT), "fur_parent")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["emergency_signs"], [])
+        self.assertEqual(response.data["questions_for_vet"], [])

@@ -75,7 +75,7 @@ function InputStep({
             </h3>
             <span
               className={`text-[10.5px] font-bold uppercase tracking-wider ${
-                filled ? 'text-emerald-600' : 'text-slate-400'
+                filled ? 'text-blue-600' : 'text-slate-400'
               }`}
             >
               {status}
@@ -114,6 +114,7 @@ export function ClassifyDiseaseView() {
   // Professionals get a denser, single-card layout: the owner-facing rail
   // explains a clinical brief to people who write them for a living.
   const { isProfessional } = useUserType()
+  const isFurParent = userType === 'fur_parent'
 
   const classifyMutation = useClassifyDisease()
 
@@ -231,12 +232,14 @@ export function ClassifyDiseaseView() {
                     id="upload-card-title"
                     className="text-[13.5px] font-extrabold text-slate-900"
                   >
-                    New analysis
+                    {isFurParent ? 'Check your pet' : 'New analysis'}
                   </h2>
                   <p className="text-[11.5px] text-slate-500">
                     {isProfessional
                       ? 'Attach an image, dictate the presenting signs, or both'
-                      : 'A photo, clinical notes, or both — either one is enough'}
+                      : isFurParent
+                        ? 'A photo, a description, or both. Either one is enough'
+                        : 'A photo, clinical notes, or both — either one is enough'}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -283,11 +286,19 @@ export function ClassifyDiseaseView() {
                     className={
                       isProfessional ? 'py-5 lg:pr-6' : 'px-5 py-5 sm:px-6'
                     }
-                    title={isProfessional ? 'Patient image' : 'Patient photo'}
+                    title={
+                      isProfessional
+                        ? 'Patient image'
+                        : isFurParent
+                          ? 'Photo of the problem area'
+                          : 'Patient photo'
+                    }
                     hint={
                       isProfessional
                         ? 'Lesion, site, or dermatoscopic view — even lighting, in focus.'
-                        : 'A clear, well-lit shot of the affected area works best.'
+                        : isFurParent
+                          ? 'Get close, use daylight, and hold still. Part the fur if you can.'
+                          : 'A clear, well-lit shot of the affected area works best.'
                     }
                     status={
                       imageFile
@@ -332,12 +343,16 @@ export function ClassifyDiseaseView() {
                     title={
                       isProfessional
                         ? 'History and signalment'
-                        : 'Clinical notes'
+                        : isFurParent
+                          ? 'What have you noticed?'
+                          : 'Clinical notes'
                     }
                     hint={
                       isProfessional
                         ? 'Presenting signs, onset and duration, prior treatment, species and age.'
-                        : 'Symptoms, duration and history — they sharpen the read.'
+                        : isFurParent
+                          ? 'How long it has been going on, and any changes in eating, energy or behaviour.'
+                          : 'Symptoms, duration and history — they sharpen the read.'
                     }
                     status={
                       trimmedText.length > 0
@@ -349,7 +364,7 @@ export function ClassifyDiseaseView() {
                     filled={trimmedText.length > 0}
                   >
                     <label htmlFor="clinical-notes" className="sr-only">
-                      Clinical notes
+                      {isFurParent ? 'What you have noticed' : 'Clinical notes'}
                     </label>
                     <textarea
                       id="clinical-notes"
@@ -361,7 +376,9 @@ export function ClassifyDiseaseView() {
                       placeholder={
                         isProfessional
                           ? 'Example: 3yo MN DSH, bilateral pinnal pruritus and alopecia, 3 weeks, no response to topical miconazole…'
-                          : 'Example: itchy, hair loss around ears, red patches on belly, 3 days duration…'
+                          : isFurParent
+                            ? 'Example: my 4-year-old dog keeps scratching his ears. Started 3 days ago, still eating normally…'
+                            : 'Example: itchy, hair loss around ears, red patches on belly, 3 days duration…'
                       }
                       className={`w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[12.5px] leading-relaxed text-slate-700 outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-100 ${
                         isProfessional ? 'h-full min-h-52' : ''
@@ -373,15 +390,15 @@ export function ClassifyDiseaseView() {
                 {/* Sign-in requirement surfaced before the user commits */}
                 {needsAuth && !errorMessage ? (
                   <div
-                    className={`flex flex-wrap items-center gap-3 border-t border-amber-200 bg-amber-50 text-[12.5px] ${
+                    className={`flex flex-wrap items-center gap-3 border-t border-slate-200 bg-slate-50 text-[12.5px] ${
                       isProfessional ? 'px-4 py-3' : 'px-5 py-3 sm:px-6'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-[12.5px] font-bold text-amber-900">
+                      <p className="text-[12.5px] font-bold text-slate-900">
                         Classifying needs an account
                       </p>
-                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-amber-800">
+                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
                         Every classification comes out of your allowance — 5
                         analyses every 5 hours, shared across every AI feature.
                         Sign in and your photo and notes are still here.
@@ -393,7 +410,7 @@ export function ClassifyDiseaseView() {
                         <Button
                           type="button"
                           size="sm"
-                          className="h-8 rounded-lg bg-amber-600 px-3 text-[11.5px] font-bold text-white hover:bg-amber-700"
+                          className="h-8 rounded-lg bg-blue-600 px-3 text-[11.5px] font-bold text-white hover:bg-blue-700"
                         >
                           Sign in
                         </Button>
@@ -486,9 +503,13 @@ export function ClassifyDiseaseView() {
                         ) : (
                           <span className="flex items-center justify-center gap-2">
                             <MagnifyingGlassIcon className="h-4 w-4" />
-                            {classifyMutation.data
-                              ? 'Classify again'
-                              : 'Classify'}
+                            {isFurParent
+                              ? classifyMutation.data
+                                ? 'Check again'
+                                : 'Check my pet'
+                              : classifyMutation.data
+                                ? 'Classify again'
+                                : 'Classify'}
                           </span>
                         )}
                       </Button>
@@ -496,10 +517,12 @@ export function ClassifyDiseaseView() {
 
                     <p className="text-[11.5px] leading-relaxed text-slate-500">
                       {canSubmit ? (
-                        <span className="inline-flex items-center gap-1.5 font-bold text-emerald-600">
+                        <span className="inline-flex items-center gap-1.5 font-bold text-blue-600">
                           <CheckCircleIcon className="h-3.5 w-3.5" />
-                          Ready to classify
+                          {isFurParent ? 'Ready to check' : 'Ready to classify'}
                         </span>
+                      ) : isFurParent ? (
+                        'Add a photo or describe what you noticed to continue.'
                       ) : (
                         'Add a photo or clinical notes to continue.'
                       )}
@@ -544,15 +567,25 @@ export function ClassifyDiseaseView() {
                       id="benefits-title"
                       className="text-[14.5px] font-bold text-slate-900"
                     >
-                      A structured clinical brief
+                      {isFurParent
+                        ? 'A clear next step for your pet'
+                        : 'A structured clinical brief'}
                     </h3>
                     <ul className="m-0 mt-3 list-none space-y-2 p-0">
-                      {[
-                        'Disease name and short summary',
-                        'Clinical diagnosis narrative',
-                        'Possible causes and symptoms',
-                        'Treatment guidance and notes',
-                      ].map((item) => (
+                      {(isFurParent
+                        ? [
+                            'How urgent it is, and how soon to see a vet',
+                            'What it might be, in plain words',
+                            'Safe things you can do right now',
+                            'A summary to share with your vet',
+                          ]
+                        : [
+                            'Disease name and short summary',
+                            'Clinical diagnosis narrative',
+                            'Possible causes and symptoms',
+                            'Treatment guidance and notes',
+                          ]
+                      ).map((item) => (
                         <li key={item} className="flex items-start gap-2">
                           {/* The icon is the marker — it does not need a tinted
                             chip around it as well. */}
@@ -566,13 +599,13 @@ export function ClassifyDiseaseView() {
                   </div>
 
                   {/* A tinted band, not a panel nested inside a panel. */}
-                  <div className="flex items-start gap-2.5 border-y border-amber-200 bg-amber-50 px-5 py-4">
-                    <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <div className="flex items-start gap-2.5 border-y border-slate-200 bg-slate-50 px-5 py-4">
+                    <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                         What this means
                       </p>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-amber-950">
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-slate-700">
                         This is an AI suggestion, not a final diagnosis.
                       </p>
                     </div>
@@ -583,7 +616,9 @@ export function ClassifyDiseaseView() {
                       When to see a vet
                     </p>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-slate-600">
-                      If your pet is in pain, not eating, or the skin worsens.
+                      {isFurParent
+                        ? 'Do not wait for a result if your pet is struggling to breathe, bleeding heavily, collapsed, or in severe pain. Go straight to a vet.'
+                        : 'If your pet is in pain, not eating, or the skin worsens.'}
                     </p>
                   </div>
                 </section>
@@ -600,7 +635,8 @@ export function ClassifyDiseaseView() {
             <div className="space-y-4">
               <ResultsSection
                 result={classifyMutation.data}
-                previewUrl={imageFile?.url ?? null}
+                previewUrl={classifyMutation.variables.imageUrl ?? null}
+                notes={classifyMutation.variables.textInput ?? ''}
               />
               {classifyMutation.data.feedback_id && (
                 <ClassificationFeedback
@@ -620,12 +656,16 @@ export function ClassifyDiseaseView() {
               <p className="text-[14px] font-bold text-slate-800">
                 {isProfessional
                   ? 'The clinical brief appears here'
-                  : 'Your diagnostic brief shows up here'}
+                  : isFurParent
+                    ? 'Your results will show up here'
+                    : 'Your diagnostic brief shows up here'}
               </p>
               <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-slate-500">
                 {isProfessional
                   ? 'Differentials, pathophysiology, treatment protocol, and escalation criteria.'
-                  : 'Upload a patient image or add clinical notes above, then run the classification.'}
+                  : isFurParent
+                    ? 'Add a photo or tell us what you noticed, then tap "Check my pet". It usually takes under 15 seconds.'
+                    : 'Upload a patient image or add clinical notes above, then run the classification.'}
               </p>
             </div>
           )}

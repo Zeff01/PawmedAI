@@ -38,6 +38,11 @@ export type FurParentClassificationResult = {
     | 'go today'
     | 'emergency — go now'
   reassurance_note: string
+  /** Signs that mean "go to an emergency vet now". Empty on older answers. */
+  emergency_signs?: string[]
+  /** Questions the owner can bring to the visit. Empty on older answers. */
+  questions_for_vet?: string[]
+  animal_type?: string
 }
 
 export type DiseaseClassificationResult = (

@@ -30,6 +30,9 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 
+/** One selected style for every answer: the label and icon already say which. */
+const SELECTED = 'border-blue-600 bg-blue-50 text-blue-800'
+
 const VERDICTS: Array<{
   value: FeedbackVerdict
   label: string
@@ -40,25 +43,25 @@ const VERDICTS: Array<{
     value: 'correct',
     label: 'Correct',
     icon: Smile,
-    active: 'border-emerald-500 bg-emerald-50 text-emerald-700',
+    active: SELECTED,
   },
   {
     value: 'partly',
     label: 'Partly',
     icon: Meh,
-    active: 'border-amber-500 bg-amber-50 text-amber-700',
+    active: SELECTED,
   },
   {
     value: 'incorrect',
     label: 'Incorrect',
     icon: Frown,
-    active: 'border-rose-500 bg-rose-50 text-rose-700',
+    active: SELECTED,
   },
   {
     value: 'unsure',
     label: 'Not sure yet',
     icon: CircleHelp,
-    active: 'border-slate-500 bg-slate-100 text-slate-700',
+    active: SELECTED,
   },
 ]
 
@@ -177,16 +180,16 @@ export function ClassificationFeedback({
 
   if (!editing) {
     return (
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4">
-        <p className="flex items-center gap-2 text-[13px] font-semibold text-emerald-800">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 px-5 py-4">
+        <p className="flex items-center gap-2 text-[13px] font-semibold text-blue-800">
           <CircleCheck className="size-4" />
           Thanks — your feedback was saved.
           {reminding ? (
-            <span className="font-normal text-emerald-700">
+            <span className="font-normal text-blue-700">
               We'll remind you in 3 days to tell us what the vet said.
             </span>
           ) : share ? (
-            <span className="font-normal text-emerald-700">
+            <span className="font-normal text-blue-700">
               {imageUrl && notes.trim()
                 ? 'The photo and notes were shared with it.'
                 : imageUrl
@@ -200,7 +203,7 @@ export function ClassificationFeedback({
           variant="ghost"
           size="sm"
           onClick={() => setEditing(true)}
-          className="text-emerald-800 hover:bg-emerald-100"
+          className="text-blue-800 hover:bg-blue-100"
         >
           <Pencil className="size-3.5" />
           Change answer
@@ -368,7 +371,7 @@ export function ClassificationFeedback({
           )}
 
           {mutation.isError && (
-            <p role="alert" className="text-[12.5px] text-rose-600">
+            <p role="alert" className="text-[12.5px] text-red-600">
               {mutation.error.message}
             </p>
           )}

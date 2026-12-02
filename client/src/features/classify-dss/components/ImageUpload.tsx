@@ -30,7 +30,7 @@ export function UploadProgress({
             status === 'error'
               ? 'bg-red-50 text-red-500'
               : status === 'done'
-                ? 'bg-emerald-50 text-emerald-600'
+                ? 'bg-blue-50 text-blue-600'
                 : 'bg-blue-50 text-blue-600'
           }`}
         >
@@ -48,7 +48,7 @@ export function UploadProgress({
 
             <div className="flex shrink-0 items-center gap-2">
               {status === 'done' && (
-                <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-600">
+                <span className="flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[10.5px] font-semibold text-blue-600">
                   <CheckCircleIcon className="h-4 w-4" />
                   Ready
                 </span>
@@ -78,7 +78,7 @@ export function UploadProgress({
                 status === 'error'
                   ? 'bg-red-400'
                   : status === 'done'
-                    ? 'bg-emerald-500'
+                    ? 'bg-blue-500'
                     : 'bg-linear-to-r from-blue-500 to-blue-600'
               }`}
               style={{ width: `${status === 'done' ? 100 : progress}%` }}

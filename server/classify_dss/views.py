@@ -54,6 +54,8 @@ def _build_not_animal_response(mode: str, animal_type: str = "", reason: str = "
             "reassurance_note": (
                 "You are doing the right thing by checking in and seeking help."
             ),
+            "emergency_signs": [],
+            "questions_for_vet": [],
         }
 
     details = (
@@ -111,6 +113,16 @@ def _build_healthy_response(mode: str, animal_type: str = "", reason: str = ""):
                 "You are doing a great job keeping an eye on your pet — "
                 "vets are always happy to help keep them healthy and thriving!"
             ),
+            "emergency_signs": [
+                "Trouble breathing, collapse, or seizures.",
+                "Repeated vomiting or not eating for more than a day.",
+                "Sudden swelling of the face or a wound that will not stop bleeding.",
+            ],
+            "questions_for_vet": [
+                "Is my pet at a healthy weight for their age and breed?",
+                "Are their vaccinations and parasite prevention up to date?",
+                "Is there anything I should watch for at this age?",
+            ],
         }
 
     return {

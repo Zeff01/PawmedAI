@@ -37,7 +37,7 @@ function ClassifyDiseasePage() {
 }
 
 function ClassifyTool() {
-  const { isProfessional } = useUserType()
+  const { isProfessional, isFurParent } = useUserType()
 
   return (
     <section
@@ -55,10 +55,12 @@ function ClassifyTool() {
       {!isProfessional && (
         <header className="bg-blue-600 px-5 py-3 md:px-30 text-white">
           <h1 id="classify-title" className="text-xl font-bold">
-            Classify Disease
+            {isFurParent ? 'AI Checkup' : 'Classify Disease'}
           </h1>
           <p className="text-sm text-blue-200">
-            Upload a clinical photo to generate a structured diagnostic brief.
+            {isFurParent
+              ? 'Share a photo of what worries you and get a clear next step in under a minute.'
+              : 'Upload a clinical photo to generate a structured diagnostic brief.'}
           </p>
         </header>
       )}
