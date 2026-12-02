@@ -19,6 +19,12 @@ const navLinks = [
   { to: '/lifecycle', label: 'Release Notes' },
 ] as const
 
+const legalLinks = [
+  { to: '/about', label: 'About' },
+  { to: '/privacy', label: 'Privacy' },
+  { to: '/terms', label: 'Terms' },
+] as const
+
 const contactInfo = {
   email: 'pawmed.ai27@gmail.com',
   phone: '0977 344 0291',
@@ -162,6 +168,21 @@ export function Footer() {
           Always consult a licensed veterinarian, and seek emergency care for
           urgent symptoms.
         </p>
+
+        <div className="mt-4 flex flex-col gap-3 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Pawmed AI</p>
+          <nav aria-label="Legal" className="flex gap-5">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="font-medium text-slate-600 hover:text-blue-600"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   )

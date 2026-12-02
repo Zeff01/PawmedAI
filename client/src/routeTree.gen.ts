@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TermsIndexRouteImport } from './routes/terms/index'
+import { Route as PrivacyIndexRouteImport } from './routes/privacy/index'
 import { Route as NearbyVetsIndexRouteImport } from './routes/nearby-vets/index'
 import { Route as MedicalLogIndexRouteImport } from './routes/medical-log/index'
 import { Route as LifecycleIndexRouteImport } from './routes/lifecycle/index'
@@ -18,6 +20,7 @@ import { Route as ClassifyIndexRouteImport } from './routes/classify/index'
 import { Route as ClassifyBreedIndexRouteImport } from './routes/classify-breed/index'
 import { Route as CbcAnalyzerIndexRouteImport } from './routes/cbc-analyzer/index'
 import { Route as AnimalsIndexRouteImport } from './routes/animals/index'
+import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as MedicalLogRecordIdRouteImport } from './routes/medical-log/$recordId'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AcademySlugRouteImport } from './routes/academy/$slug'
@@ -33,6 +36,16 @@ const SplatRoute = SplatRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsIndexRoute = TermsIndexRouteImport.update({
+  id: '/terms/',
+  path: '/terms/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyIndexRoute = PrivacyIndexRouteImport.update({
+  id: '/privacy/',
+  path: '/privacy/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NearbyVetsIndexRoute = NearbyVetsIndexRouteImport.update({
@@ -68,6 +81,11 @@ const CbcAnalyzerIndexRoute = CbcAnalyzerIndexRouteImport.update({
 const AnimalsIndexRoute = AnimalsIndexRouteImport.update({
   id: '/animals/',
   path: '/animals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/about/',
+  path: '/about/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MedicalLogRecordIdRoute = MedicalLogRecordIdRouteImport.update({
@@ -107,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/academy/$slug': typeof AcademySlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/medical-log/$recordId': typeof MedicalLogRecordIdRoute
+  '/about/': typeof AboutIndexRoute
   '/animals/': typeof AnimalsIndexRoute
   '/cbc-analyzer/': typeof CbcAnalyzerIndexRoute
   '/classify-breed/': typeof ClassifyBreedIndexRoute
@@ -114,6 +133,8 @@ export interface FileRoutesByFullPath {
   '/lifecycle/': typeof LifecycleIndexRoute
   '/medical-log/': typeof MedicalLogIndexRoute
   '/nearby-vets/': typeof NearbyVetsIndexRoute
+  '/privacy/': typeof PrivacyIndexRoute
+  '/terms/': typeof TermsIndexRoute
   '/auth/google/callback': typeof AuthGoogleCallbackRoute
   '/classify/feedback/$id': typeof ClassifyFeedbackIdRoute
   '/animals/$slug/': typeof AnimalsSlugIndexRoute
@@ -124,6 +145,7 @@ export interface FileRoutesByTo {
   '/academy/$slug': typeof AcademySlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/medical-log/$recordId': typeof MedicalLogRecordIdRoute
+  '/about': typeof AboutIndexRoute
   '/animals': typeof AnimalsIndexRoute
   '/cbc-analyzer': typeof CbcAnalyzerIndexRoute
   '/classify-breed': typeof ClassifyBreedIndexRoute
@@ -131,6 +153,8 @@ export interface FileRoutesByTo {
   '/lifecycle': typeof LifecycleIndexRoute
   '/medical-log': typeof MedicalLogIndexRoute
   '/nearby-vets': typeof NearbyVetsIndexRoute
+  '/privacy': typeof PrivacyIndexRoute
+  '/terms': typeof TermsIndexRoute
   '/auth/google/callback': typeof AuthGoogleCallbackRoute
   '/classify/feedback/$id': typeof ClassifyFeedbackIdRoute
   '/animals/$slug': typeof AnimalsSlugIndexRoute
@@ -142,6 +166,7 @@ export interface FileRoutesById {
   '/academy/$slug': typeof AcademySlugRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/medical-log/$recordId': typeof MedicalLogRecordIdRoute
+  '/about/': typeof AboutIndexRoute
   '/animals/': typeof AnimalsIndexRoute
   '/cbc-analyzer/': typeof CbcAnalyzerIndexRoute
   '/classify-breed/': typeof ClassifyBreedIndexRoute
@@ -149,6 +174,8 @@ export interface FileRoutesById {
   '/lifecycle/': typeof LifecycleIndexRoute
   '/medical-log/': typeof MedicalLogIndexRoute
   '/nearby-vets/': typeof NearbyVetsIndexRoute
+  '/privacy/': typeof PrivacyIndexRoute
+  '/terms/': typeof TermsIndexRoute
   '/auth/google/callback': typeof AuthGoogleCallbackRoute
   '/classify/feedback/$id': typeof ClassifyFeedbackIdRoute
   '/animals/$slug/': typeof AnimalsSlugIndexRoute
@@ -161,6 +188,7 @@ export interface FileRouteTypes {
     | '/academy/$slug'
     | '/auth/callback'
     | '/medical-log/$recordId'
+    | '/about/'
     | '/animals/'
     | '/cbc-analyzer/'
     | '/classify-breed/'
@@ -168,6 +196,8 @@ export interface FileRouteTypes {
     | '/lifecycle/'
     | '/medical-log/'
     | '/nearby-vets/'
+    | '/privacy/'
+    | '/terms/'
     | '/auth/google/callback'
     | '/classify/feedback/$id'
     | '/animals/$slug/'
@@ -178,6 +208,7 @@ export interface FileRouteTypes {
     | '/academy/$slug'
     | '/auth/callback'
     | '/medical-log/$recordId'
+    | '/about'
     | '/animals'
     | '/cbc-analyzer'
     | '/classify-breed'
@@ -185,6 +216,8 @@ export interface FileRouteTypes {
     | '/lifecycle'
     | '/medical-log'
     | '/nearby-vets'
+    | '/privacy'
+    | '/terms'
     | '/auth/google/callback'
     | '/classify/feedback/$id'
     | '/animals/$slug'
@@ -195,6 +228,7 @@ export interface FileRouteTypes {
     | '/academy/$slug'
     | '/auth/callback'
     | '/medical-log/$recordId'
+    | '/about/'
     | '/animals/'
     | '/cbc-analyzer/'
     | '/classify-breed/'
@@ -202,6 +236,8 @@ export interface FileRouteTypes {
     | '/lifecycle/'
     | '/medical-log/'
     | '/nearby-vets/'
+    | '/privacy/'
+    | '/terms/'
     | '/auth/google/callback'
     | '/classify/feedback/$id'
     | '/animals/$slug/'
@@ -213,6 +249,7 @@ export interface RootRouteChildren {
   AcademySlugRoute: typeof AcademySlugRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   MedicalLogRecordIdRoute: typeof MedicalLogRecordIdRoute
+  AboutIndexRoute: typeof AboutIndexRoute
   AnimalsIndexRoute: typeof AnimalsIndexRoute
   CbcAnalyzerIndexRoute: typeof CbcAnalyzerIndexRoute
   ClassifyBreedIndexRoute: typeof ClassifyBreedIndexRoute
@@ -220,6 +257,8 @@ export interface RootRouteChildren {
   LifecycleIndexRoute: typeof LifecycleIndexRoute
   MedicalLogIndexRoute: typeof MedicalLogIndexRoute
   NearbyVetsIndexRoute: typeof NearbyVetsIndexRoute
+  PrivacyIndexRoute: typeof PrivacyIndexRoute
+  TermsIndexRoute: typeof TermsIndexRoute
   AuthGoogleCallbackRoute: typeof AuthGoogleCallbackRoute
   ClassifyFeedbackIdRoute: typeof ClassifyFeedbackIdRoute
   AnimalsSlugIndexRoute: typeof AnimalsSlugIndexRoute
@@ -239,6 +278,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms/': {
+      id: '/terms/'
+      path: '/terms'
+      fullPath: '/terms/'
+      preLoaderRoute: typeof TermsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy/': {
+      id: '/privacy/'
+      path: '/privacy'
+      fullPath: '/privacy/'
+      preLoaderRoute: typeof PrivacyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nearby-vets/': {
@@ -288,6 +341,13 @@ declare module '@tanstack/react-router' {
       path: '/animals'
       fullPath: '/animals/'
       preLoaderRoute: typeof AnimalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/': {
+      id: '/about/'
+      path: '/about'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/medical-log/$recordId': {
@@ -341,6 +401,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademySlugRoute: AcademySlugRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   MedicalLogRecordIdRoute: MedicalLogRecordIdRoute,
+  AboutIndexRoute: AboutIndexRoute,
   AnimalsIndexRoute: AnimalsIndexRoute,
   CbcAnalyzerIndexRoute: CbcAnalyzerIndexRoute,
   ClassifyBreedIndexRoute: ClassifyBreedIndexRoute,
@@ -348,6 +409,8 @@ const rootRouteChildren: RootRouteChildren = {
   LifecycleIndexRoute: LifecycleIndexRoute,
   MedicalLogIndexRoute: MedicalLogIndexRoute,
   NearbyVetsIndexRoute: NearbyVetsIndexRoute,
+  PrivacyIndexRoute: PrivacyIndexRoute,
+  TermsIndexRoute: TermsIndexRoute,
   AuthGoogleCallbackRoute: AuthGoogleCallbackRoute,
   ClassifyFeedbackIdRoute: ClassifyFeedbackIdRoute,
   AnimalsSlugIndexRoute: AnimalsSlugIndexRoute,

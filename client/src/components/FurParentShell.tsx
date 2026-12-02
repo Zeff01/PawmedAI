@@ -547,6 +547,17 @@ function FurParentFooter() {
             © {new Date().getFullYear()}{' '}
             <span className="font-semibold text-emerald-50">Pawmed.ai</span>
           </p>
+          <nav aria-label="Legal" className="flex gap-5">
+            <Link to="/about" className="hover:text-lime-200">
+              About
+            </Link>
+            <Link to="/privacy" className="hover:text-lime-200">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-lime-200">
+              Terms
+            </Link>
+          </nav>
           <p className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 font-medium text-emerald-50">
             Made with
             <Heart className="size-4 fill-lime-300 text-lime-300" />

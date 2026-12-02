@@ -19,6 +19,15 @@ import {
 import type { JsonLdGraph, PageMeta } from '../src/utils/seo-core'
 import { groupAnimals, isDogBreed } from '../src/features/animals/animal-groups'
 import { CLASSIFY_LANDING } from '../src/features/classify-dss/classify-landing-copy'
+import {
+  ABOUT,
+  LAST_UPDATED,
+  PRIVACY,
+  TERMS,
+  formatDate,
+  splitLinks,
+} from '../src/features/legal/legal-content'
+import type { LegalDoc } from '../src/features/legal/legal-content'
 import type { AnimalGroup } from '../src/features/animals/animal-groups'
 
 /**
@@ -129,6 +138,9 @@ function layout(content: string): string {
 <footer class="pf-f"><nav aria-label="Footer">${[
     ...NAV.slice(1),
     { href: '/lifecycle', label: 'Release Notes' },
+    { href: '/about', label: 'About' },
+    { href: '/privacy', label: 'Privacy' },
+    { href: '/terms', label: 'Terms' },
   ]
     .map((item) => link(item.href, item.label))
     .join(
@@ -283,6 +295,34 @@ ${related.length && group ? `<h2>More ${escapeHtml(group.label.toLowerCase())}</
 ${disclaimer()}`)
 }
 
+/** `[label](href)` → <a>; everything else escaped. */
+const richText = (text: string) =>
+  splitLinks(text)
+    .map((part) =>
+      part.href ? link(part.href, part.text) : escapeHtml(part.text),
+    )
+    .join('')
+
+function legalBody(doc: LegalDoc, name: string): string {
+  const sections = doc.sections
+    .map((section) => {
+      const blocks = section.blocks
+        .map((block) =>
+          block.type === 'p'
+            ? `<p>${richText(block.text)}</p>`
+            : list(block.items.map(richText)),
+        )
+        .join('')
+      return `<h2 id="${section.id}">${escapeHtml(section.heading)}</h2>${blocks}`
+    })
+    .join('\n')
+  return layout(`${crumbs([{ href: '/', label: 'Home' }, { label: name }])}
+<h1>${escapeHtml(doc.heading)}</h1>
+${doc.dated ? `<p>Last updated <time datetime="${LAST_UPDATED}">${formatDate(LAST_UPDATED)}</time></p>` : ''}
+<p>${escapeHtml(doc.intro)}</p>
+${sections}`)
+}
+
 function notFoundBody(): string {
   return layout(`<h1>Page not found</h1>
 <p>The page you're looking for doesn't exist or has been moved.</p>
@@ -333,6 +373,21 @@ async function buildRoutes(): Promise<{ routes: Route[]; notFound: Route }> {
       meta: PAGE_META.animals,
       jsonLd: pageJsonLd(PAGE_META.animals, 'CollectionPage'),
       body: animalsHubBody(groups, animals.length),
+    },
+    {
+      meta: PAGE_META.about,
+      jsonLd: pageJsonLd(PAGE_META.about, 'AboutPage'),
+      body: legalBody(ABOUT, PAGE_META.about.name),
+    },
+    {
+      meta: PAGE_META.privacy,
+      jsonLd: pageJsonLd(PAGE_META.privacy),
+      body: legalBody(PRIVACY, PAGE_META.privacy.name),
+    },
+    {
+      meta: PAGE_META.terms,
+      jsonLd: pageJsonLd(PAGE_META.terms),
+      body: legalBody(TERMS, PAGE_META.terms.name),
     },
     ...animals.map(
       (animal): Route => ({

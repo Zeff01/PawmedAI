@@ -211,6 +211,33 @@ export const PAGE_META = {
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: 'Pawmed AI animal profiles',
   },
+  about: {
+    path: '/about',
+    name: 'About',
+    title: 'About Pawmed AI: Who Builds It and How It Works',
+    description:
+      'Who builds Pawmed AI, how its AI photo briefs work, their limits, and who the tool is for: pet owners, veterinary students and professionals.',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'About Pawmed AI',
+  },
+  privacy: {
+    path: '/privacy',
+    name: 'Privacy Policy',
+    title: 'Privacy Policy | Pawmed AI',
+    description:
+      'What personal information Pawmed AI collects, how photos are handled, who it is shared with, how long it is kept and your rights.',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'Pawmed AI Privacy Policy',
+  },
+  terms: {
+    path: '/terms',
+    name: 'Terms of Use',
+    title: 'Terms of Use | Pawmed AI',
+    description:
+      'The terms for using Pawmed AI: not veterinary advice, eligibility, acceptable use, accuracy, liability and governing law.',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'Pawmed AI Terms of Use',
+  },
 } satisfies Record<string, PageMeta>
 
 export function homeJsonLd(): JsonLdGraph {
@@ -236,7 +263,7 @@ export function homeJsonLd(): JsonLdGraph {
 /** A tool or index page: its WebPage node plus a Home › Page breadcrumb. */
 export function pageJsonLd(
   meta: PageMeta,
-  type: 'WebPage' | 'CollectionPage' = 'WebPage',
+  type: 'WebPage' | 'CollectionPage' | 'AboutPage' = 'WebPage',
 ): JsonLdGraph {
   return graph(
     webPageNode({

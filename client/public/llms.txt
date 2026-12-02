@@ -13,5 +13,10 @@ Pawmed AI is a beta release. Features may change, not all conditions, breeds or 
 ## Animal profiles
 - [All animal profiles](https://pawmedai.com/animals): 156 profiles at /animals/<slug>, grouped into dog breeds, mammals, birds, reptiles, fish and more, each with size, lifespan, diet, behavior and key facts. Examples: [Boxer Dog](https://pawmedai.com/animals/boxer-dog), [Dwarf Hamster](https://pawmedai.com/animals/dwarf-hamster).
 
+## About
+- [About Pawmed AI](https://pawmedai.com/about): Who builds Pawmed AI, how the AI works, its limits, and that no veterinarian currently reviews results.
+- [Privacy Policy](https://pawmedai.com/privacy): What data is collected, how photos are handled and who it is shared with.
+- [Terms of Use](https://pawmedai.com/terms): Not veterinary advice; eligibility, acceptable use and governing law.
+
 ## Optional
 - [Sitemap](https://pawmedai.com/sitemap.xml)
