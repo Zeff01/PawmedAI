@@ -52,20 +52,6 @@ export function Header() {
 
     const mergedClassName = active ? activeClassName : className
 
-    if (item.to === '/classify' && !me && !isClassify) {
-      return (
-        <AuthModal
-          notice="Classify Disease requires an account. Sign in to continue."
-          onAuthenticated={() => navigate({ to: '/classify' })}
-          trigger={
-            <button type="button" className={mergedClassName}>
-              {item.label}
-            </button>
-          }
-        />
-      )
-    }
-
     return (
       <Link to={item.to} className={mergedClassName}>
         {item.label}
