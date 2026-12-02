@@ -48,3 +48,6 @@ coverage.xml
 
 # Ignore Docker
 *.pid
+
+# Local test photos (third-party licensed, do not commit)
+sample-photos/
