@@ -94,7 +94,7 @@ export function RescheduleDialog({
                   {...field}
                 />
               </FormControl>
-              <FormDescription className="text-[11px] text-slate-500">
+              <FormDescription className="text-[13px] text-slate-500">
                 Confirm the new slot with {appointment.clinic} first — this
                 updates your record, not their calendar.
               </FormDescription>

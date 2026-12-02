@@ -44,7 +44,7 @@ export function PassportCard({
             className="flex items-center justify-between gap-3 p-3"
           >
             <div className="min-w-0">
-              <p className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">
                 {record.label}
               </p>
               <p

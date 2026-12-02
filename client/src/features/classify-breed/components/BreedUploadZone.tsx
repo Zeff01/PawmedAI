@@ -41,7 +41,7 @@ export function BreedUploadZone({
             alt={`Preview of ${file.name}`}
             className="h-56 w-full object-cover sm:h-72"
           />
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm">
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[13px] font-bold text-slate-700 shadow-sm">
             <PhotoIcon className="h-3.5 w-3.5 text-blue-600" />
             Photo attached
           </span>
@@ -49,10 +49,10 @@ export function BreedUploadZone({
 
         <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 px-3 py-2.5">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-semibold text-slate-700">
+            <p className="truncate text-sm font-semibold text-slate-700">
               {file.name}
             </p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
+            <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-slate-400">
               <CheckCircleIcon className="h-3.5 w-3.5 text-emerald-500" />
               {formatBytes(file.size)} · ready to identify
             </p>
@@ -61,7 +61,7 @@ export function BreedUploadZone({
           <button
             type="button"
             onClick={onRemove}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-bold text-slate-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-200 focus-visible:outline-none"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-slate-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-200 focus-visible:outline-none"
           >
             <TrashIcon className="h-3.5 w-3.5" />
             Remove
@@ -101,7 +101,7 @@ export function BreedUploadZone({
             <p className="text-[15.5px] font-extrabold text-slate-800">
               {dragActive ? 'Drop to attach' : 'Drag a photo here'}
             </p>
-            <p className="mt-1 text-[12.5px] text-slate-500">
+            <p className="mt-1 text-sm text-slate-500">
               JPG, PNG, or WEBP · up to {MAX_SIZE_MB} MB
             </p>
           </div>
@@ -112,7 +112,7 @@ export function BreedUploadZone({
             {SHOT_TIPS.map((tip) => (
               <li
                 key={tip}
-                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-slate-500"
+                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-500"
               >
                 {tip}
               </li>

@@ -42,7 +42,7 @@ function FieldLabel({
   return (
     <div className="flex items-center gap-1.5 text-slate-400">
       {icon}
-      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
         {children}
       </p>
     </div>
@@ -61,7 +61,7 @@ function ConfidenceMeter({ value }: { value: number }) {
         <span className="text-[18px] font-extrabold leading-none text-slate-900">
           {value}%
         </span>
-        <span className={`text-[11.5px] font-bold ${tone.text}`}>
+        <span className={`text-[13px] font-bold ${tone.text}`}>
           {tone.label}
         </span>
       </div>
@@ -91,7 +91,7 @@ function TagList({
       {items.map((item) => (
         <span
           key={item}
-          className={`rounded-full border px-2.5 py-1 text-[11.5px] font-semibold ${cls}`}
+          className={`rounded-full border px-2.5 py-1 text-[13px] font-semibold ${cls}`}
         >
           {item}
         </span>
@@ -108,7 +108,7 @@ function NumberedList({ items }: { items: string[] }) {
           key={item}
           className="flex gap-3 text-[13px] leading-relaxed text-slate-700"
         >
-          <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[10px] font-bold text-blue-700">
+          <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
             {i + 1}
           </span>
           {item}
@@ -136,7 +136,7 @@ function Field({
   return (
     <div className="py-5">
       <FieldLabel icon={icon}>{label}</FieldLabel>
-      {hint && <p className="mt-1 text-[12px] text-slate-400">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-slate-400">{hint}</p>}
       <div className="mt-2.5">{children}</div>
     </div>
   )
@@ -155,7 +155,7 @@ export function BreedResults({
         <div className="flex items-start gap-3 border-b border-slate-100 bg-slate-50/70 px-6 py-5">
           <ExclamationCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Unable to identify
             </p>
             <h2 className="mt-1 text-[18px] font-extrabold leading-snug text-slate-900">
@@ -207,13 +207,13 @@ export function BreedResults({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[12px] font-bold capitalize text-blue-700">
+            <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm font-bold capitalize text-blue-700">
               {result.animal_type}
             </span>
             {/* Guarded: an off-spec size from the model would otherwise render
                 an empty pill. */}
             {SIZE_LABELS[result.size] && (
-              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-bold text-slate-600">
+              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-bold text-slate-600">
                 {SIZE_LABELS[result.size]}
               </span>
             )}
@@ -253,7 +253,7 @@ export function BreedResults({
       {result.confidence < 50 && (
         <div className="flex items-start gap-2.5 border-b border-amber-200 bg-amber-50 px-6 py-3.5 sm:px-7">
           <ExclamationCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <p className="text-[12.5px] leading-relaxed text-amber-900">
+          <p className="text-sm leading-relaxed text-amber-900">
             Low confidence — treat this as a starting point. A brighter photo
             with the animal facing the camera, or a few extra details about size
             and coat, usually sharpens the result.
@@ -302,7 +302,7 @@ export function BreedResults({
             <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3.5">
               <LightBulbIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
                   Fun fact
                 </p>
                 <p className="mt-1 text-[13px] leading-relaxed text-amber-950">
@@ -314,7 +314,7 @@ export function BreedResults({
         )}
 
         {/* Disclaimer — a footnote, not a third stacked panel */}
-        <p className="py-4 text-[11.5px] leading-relaxed text-slate-400">
+        <p className="py-4 text-[13px] leading-relaxed text-slate-400">
           This is an AI-powered breed suggestion based on visual features. For a
           confirmed pedigree, consult a certified breeder or veterinarian.
         </p>

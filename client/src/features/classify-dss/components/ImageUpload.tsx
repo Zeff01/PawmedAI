@@ -40,26 +40,26 @@ export function UploadProgress({
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-[12.5px] font-semibold text-slate-800">
+              <p className="truncate text-sm font-semibold text-slate-800">
                 {fileName}
               </p>
-              <p className="text-[11px] text-slate-400">{fileSize}</p>
+              <p className="text-[13px] text-slate-400">{fileSize}</p>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
               {status === 'done' && (
-                <span className="flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[10.5px] font-semibold text-blue-600">
+                <span className="flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-600">
                   <CheckCircleIcon className="h-4 w-4" />
                   Ready
                 </span>
               )}
               {status === 'error' && (
-                <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10.5px] font-semibold text-red-600">
+                <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-600">
                   Failed
                 </span>
               )}
               {status === 'uploading' && (
-                <span className="text-[11px] font-semibold tabular-nums text-blue-600">
+                <span className="text-[13px] font-semibold tabular-nums text-blue-600">
                   {progress}%
                 </span>
               )}
@@ -85,7 +85,7 @@ export function UploadProgress({
             />
           </div>
 
-          <p className="mt-1.5 text-[10.5px] text-slate-400">
+          <p className="mt-1.5 text-xs text-slate-400">
             {status === 'uploading' && 'Uploading…'}
             {status === 'done' && 'Upload complete — ready to classify'}
             {status === 'error' && 'Upload failed. Please try again.'}
@@ -136,7 +136,7 @@ export function ImageUpload({
               className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-70"
             />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              <div className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-[12px] font-bold text-blue-700">
+              <div className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-blue-700">
                 <ArrowUpTrayIcon className="h-4 w-4" />
                 Click to upload a new photo
               </div>
@@ -155,7 +155,7 @@ export function ImageUpload({
               <p className="text-[13.5px] font-bold text-slate-800">
                 {dragActive ? 'Release to upload' : 'Drop an image here'}
               </p>
-              <p className="mt-0.5 text-[11.5px] text-slate-400">
+              <p className="mt-0.5 text-[13px] text-slate-400">
                 PNG, JPG, or WEBP · Max {maxSizeMb} MB
               </p>
             </div>

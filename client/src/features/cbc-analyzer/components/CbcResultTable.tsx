@@ -75,7 +75,7 @@ export function CbcResultTable({
 
   if (grouped.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center text-[12px] text-slate-500">
+      <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-center text-sm text-slate-500">
         {onlyFlagged
           ? 'Every submitted value is inside its reference interval.'
           : 'No blood values were submitted for this record.'}
@@ -84,7 +84,7 @@ export function CbcResultTable({
   }
 
   const headClass =
-    'h-8 px-0 pr-4 text-[9.5px] font-extrabold uppercase tracking-widest text-slate-400'
+    'h-8 px-0 pr-4 text-xs font-extrabold uppercase tracking-widest text-slate-400'
 
   return (
     <div className="overflow-x-auto">
@@ -118,7 +118,7 @@ export function CbcResultTable({
                 <TableHead
                   scope="colgroup"
                   colSpan={showUnitColumn ? 5 : 4}
-                  className="h-auto px-0 pb-2 pl-3 pt-5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500"
+                  className="h-auto px-0 pb-2 pl-3 pt-5 text-xs font-extrabold uppercase tracking-wider text-slate-500"
                 >
                   {group.label}
                   {group.flagged > 0 ? (
@@ -147,7 +147,7 @@ export function CbcResultTable({
                   >
                     <th
                       scope="row"
-                      className={`py-2.5 pl-3 pr-4 text-left align-middle text-[12.5px] ${
+                      className={`py-2.5 pl-3 pr-4 text-left align-middle text-sm ${
                         flagged
                           ? 'font-extrabold text-slate-900'
                           : 'font-semibold text-slate-700'
@@ -172,14 +172,14 @@ export function CbcResultTable({
                       </span>
                     </TableCell>
                     {showUnitColumn ? (
-                      <TableCell className="px-0 py-2.5 pr-4 text-[11.5px] text-slate-500">
+                      <TableCell className="px-0 py-2.5 pr-4 text-[13px] text-slate-500">
                         {row.unit}
                       </TableCell>
                     ) : null}
                     <TableCell className="px-0 py-2.5 pr-4">
                       <StatusPill status={row.status} />
                     </TableCell>
-                    <TableCell className="px-0 py-2.5 text-[11.5px] tabular-nums text-slate-500">
+                    <TableCell className="px-0 py-2.5 text-[13px] tabular-nums text-slate-500">
                       {row.reference_label}
                     </TableCell>
                   </TableRow>

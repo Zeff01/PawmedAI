@@ -59,12 +59,12 @@ export function AiCompanion({
             <h2 className="font-fp-display text-base font-semibold text-slate-900">
               Pawmed AI Companion
             </h2>
-            <p className="text-[11px] font-medium text-fp-brand-700">
+            <p className="text-[13px] font-medium text-fp-brand-700">
               Shared across every AI feature
             </p>
           </div>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
           <span className="size-1.5 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
           Always on
         </span>
@@ -97,7 +97,7 @@ export function AiCompanion({
             style={{ width: `${percent ?? 0}%` }}
           />
         </div>
-        <p className="mt-2 text-[11px] text-slate-500">
+        <p className="mt-2 text-[13px] text-slate-500">
           Ask anything about{' '}
           <strong className="text-slate-800">{petName}</strong>: nutrition,
           weird coughs, or safe table scraps.
@@ -107,18 +107,18 @@ export function AiCompanion({
       {lastQuery ? (
         <div className="mt-3 rounded-xl border border-slate-200/70 bg-white p-3">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[10px] font-bold text-fp-brand-700 uppercase">
+            <span className="flex items-center gap-1.5 text-xs font-bold text-fp-brand-700 uppercase">
               <History className="size-3" />
               Last question
             </span>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-xs text-slate-400">
               {lastQuery.askedLabel}
             </span>
           </div>
           <p className="text-xs font-semibold text-slate-800">
             “{lastQuery.question}”
           </p>
-          <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-slate-500">
+          <p className="mt-1.5 flex items-start gap-1.5 text-[13px] text-slate-500">
             <Check className="mt-0.5 size-3 shrink-0 text-emerald-600" />
             {lastQuery.answer}
           </p>
@@ -150,7 +150,7 @@ export function AiCompanion({
               {prompt.to ? (
                 <ChevronRight className="size-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-slate-600" />
               ) : (
-                <span className="shrink-0 rounded bg-fp-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-fp-brand-700">
+                <span className="shrink-0 rounded bg-fp-brand-50 px-1.5 py-0.5 text-xs font-bold text-fp-brand-700">
                   Soon
                 </span>
               )}

@@ -31,34 +31,32 @@ const ACTIONS = [
 
 export function QuickActionsCard() {
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <header className="border-b border-slate-100 px-5 py-4">
-        <h2 className="text-[14px] font-bold tracking-tight text-slate-900">
-          Quick actions
-        </h2>
+    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+      <header className="px-6 pt-6 pb-2">
+        <h2 className="text-lg font-semibold text-slate-900">Quick actions</h2>
       </header>
 
-      <ul className="divide-y divide-slate-100">
+      <ul className="flex flex-col gap-1 px-3 pb-3">
         {ACTIONS.map((action) => {
           const Icon = action.icon
           return (
             <li key={action.to}>
               <Link
                 to={action.to}
-                className="group flex items-center gap-3 px-5 py-3 transition-colors hover:bg-slate-50"
+                className="group flex items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-blue-50/60"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                  <Icon className="h-4 w-4" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                  <Icon className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12.5px] font-bold text-slate-800">
+                  <p className="truncate font-display text-[15px] font-medium text-slate-900">
                     {action.label}
                   </p>
-                  <p className="truncate text-[11px] text-slate-400">
+                  <p className="truncate text-[13px] text-slate-500">
                     {action.hint}
                   </p>
                 </div>
-                <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-400" />
+                <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" />
               </Link>
             </li>
           )

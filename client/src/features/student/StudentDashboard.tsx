@@ -123,7 +123,7 @@ export function StudentDashboard() {
               <h2 className="text-[18px] font-bold tracking-tight text-slate-900">
                 Case library
               </h2>
-              <p className="max-w-xl text-[12.5px] leading-relaxed text-slate-500">
+              <p className="max-w-xl text-sm leading-relaxed text-slate-500">
                 Step through differential diagnosis, lab orders, and treatment
                 staging. Every stage you clear earns points.
               </p>
@@ -140,7 +140,7 @@ export function StudentDashboard() {
                 >
                   <SelectTrigger
                     aria-label="Filter cases by difficulty"
-                    className="h-9 w-full shrink-0 rounded-lg border-slate-200 bg-white text-[12px] font-semibold text-slate-600 shadow-none sm:w-40"
+                    className="h-9 w-full shrink-0 rounded-lg border-slate-200 bg-white text-sm font-semibold text-slate-600 shadow-none sm:w-40"
                   >
                     <SelectValue>
                       {difficulty === 'all'
@@ -171,7 +171,7 @@ export function StudentDashboard() {
               {!isLoading && !isError && visible.length > 0 ? (
                 <p
                   aria-live="polite"
-                  className="text-[11.5px] text-slate-400 tabular-nums"
+                  className="text-[13px] text-slate-400 tabular-nums"
                 >
                   Showing {page.length} of {visible.length} case
                   {visible.length === 1 ? '' : 's'}
@@ -199,14 +199,14 @@ export function StudentDashboard() {
                           setSpecies('all')
                         }}
                         className={cn(
-                          'shrink-0 rounded-lg px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
+                          'shrink-0 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors',
                           active
                             ? 'bg-white text-blue-600 shadow-sm'
                             : 'text-slate-500 hover:text-slate-900',
                         )}
                       >
                         {option.label}
-                        <span className="ml-1.5 text-[10.5px] font-bold text-slate-400">
+                        <span className="ml-1.5 text-xs font-bold text-slate-400">
                           {option.count}
                         </span>
                       </button>
@@ -227,7 +227,7 @@ export function StudentDashboard() {
                 <p className="text-[13.5px] font-semibold text-rose-800">
                   The case library could not be loaded
                 </p>
-                <p className="mt-1 text-[12px] text-rose-700">
+                <p className="mt-1 text-sm text-rose-700">
                   {error.message}
                 </p>
               </div>
@@ -255,7 +255,7 @@ export function StudentDashboard() {
                 <p className="text-[13.5px] font-semibold text-slate-800">
                   No cases match these filters
                 </p>
-                <p className="mx-auto mt-1 max-w-sm text-[12px] leading-relaxed text-slate-500">
+                <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-slate-500">
                   More are added each block. Try another species or difficulty,
                   or pick up one already in progress.
                 </p>

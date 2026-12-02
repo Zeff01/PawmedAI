@@ -72,7 +72,7 @@ export function CaseCard({ summary }: { summary: CaseSummary }) {
         <div className="min-w-0 flex-1">
           {/* Classification + status */}
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-slate-500">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-slate-500">
               <span className="truncate">
                 {species.adjective} · {summary.discipline}
               </span>
@@ -89,7 +89,7 @@ export function CaseCard({ summary }: { summary: CaseSummary }) {
 
             <span
               className={cn(
-                'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold',
+                'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold',
                 progress.completed
                   ? 'bg-emerald-50 text-emerald-700'
                   : inProgress
@@ -116,11 +116,11 @@ export function CaseCard({ summary }: { summary: CaseSummary }) {
           <h3 className="mt-2 line-clamp-2 text-[15.5px] leading-snug font-bold tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
             {summary.title}
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
             {summary.presentation}
           </p>
 
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-medium text-slate-500">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-medium text-slate-500">
             <li className="inline-flex items-center gap-1.5">
               <Stethoscope className="size-3.5 text-slate-400" />
               {summary.body_system}
@@ -142,7 +142,7 @@ export function CaseCard({ summary }: { summary: CaseSummary }) {
       {/* Progress + action */}
       <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/70 px-4 py-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
         <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex items-baseline justify-between gap-3 text-[12px]">
+          <div className="flex items-baseline justify-between gap-3 text-sm">
             <p className="min-w-0 truncate font-semibold text-slate-800">
               <span className="font-medium text-slate-500">
                 {progress.completed
@@ -158,7 +158,7 @@ export function CaseCard({ summary }: { summary: CaseSummary }) {
             {progress.started && (
               <span
                 className={cn(
-                  'shrink-0 text-[11px] font-semibold tabular-nums',
+                  'shrink-0 text-[13px] font-semibold tabular-nums',
                   progress.completed ? 'text-emerald-700' : 'text-slate-500',
                 )}
               >
@@ -181,7 +181,7 @@ export function CaseCard({ summary }: { summary: CaseSummary }) {
           to="/academy/$slug"
           params={{ slug: summary.slug }}
           className={cn(
-            'inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 text-[12.5px] font-semibold transition-colors after:absolute after:inset-0 after:content-[""] focus-visible:outline-none sm:w-auto',
+            'inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-colors after:absolute after:inset-0 after:content-[""] focus-visible:outline-none sm:w-auto',
             progress.completed
               ? 'border border-slate-200 bg-white text-slate-700 group-hover:border-blue-200 group-hover:text-blue-700'
               : 'bg-blue-600 text-white shadow-sm group-hover:bg-blue-700',

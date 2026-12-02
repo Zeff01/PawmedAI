@@ -130,7 +130,7 @@ export function ProfessionalSidebar({
       <SidebarContent className="py-1">
         {navGroups.map((group) => (
           <SidebarGroup key={group.label}>
-            <SidebarGroupLabel className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+            <SidebarGroupLabel className="text-[13px] font-bold tracking-wider text-slate-400 uppercase">
               {group.label}
             </SidebarGroupLabel>
             <SidebarGroupContent>
@@ -182,7 +182,7 @@ export function ProfessionalSidebar({
             <p className="truncate font-display text-[13px] font-semibold text-slate-800">
               {displayName}
             </p>
-            <p className="truncate text-[11px] font-medium text-slate-400">
+            <p className="truncate text-[13px] font-medium text-slate-400">
               Veterinary Professional
             </p>
           </div>

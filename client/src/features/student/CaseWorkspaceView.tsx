@@ -114,7 +114,7 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
       <div className="mx-auto max-w-4xl space-y-5">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-600 transition-colors hover:text-blue-600"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
         >
           <ArrowLeft className="size-4" />
           All cases
@@ -124,13 +124,13 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
         <header className="overflow-hidden rounded-xl border bg-white">
           <div className="p-5 md:p-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-auto text-[11.5px] font-semibold text-slate-700">
+              <span className="mr-auto text-[13px] font-semibold text-slate-700">
                 {species.adjective} · {detail.discipline}
               </span>
-              <span className="rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+              <span className="rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 text-[13px] font-semibold text-slate-700">
                 {DIFFICULTY_LABEL[detail.difficulty]}
               </span>
-              <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[10.5px] font-bold text-slate-600">
+              <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">
                 {detail.total_points} points on offer
               </span>
             </div>
@@ -140,12 +140,12 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
                 <h1 className="text-[20px] leading-snug font-bold tracking-tight text-slate-900 md:text-[22px]">
                   {detail.title}
                 </h1>
-                <p className="mt-2 text-[12px] text-slate-600">
+                <p className="mt-2 text-sm text-slate-600">
                   <span className="font-semibold">Body system:</span>{' '}
                   {detail.body_system}
                 </p>
                 <div className="mt-4 border-t border-slate-200 pt-4">
-                  <h2 className="text-[12px] font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-slate-900">
                     Case overview
                   </h2>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-700">
@@ -166,14 +166,14 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
           </div>
           <div className="border-t border-slate-200 bg-slate-100 px-5 py-4 md:px-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[11.5px] font-medium text-slate-600">
+              <span className="text-[13px] font-medium text-slate-600">
                 {progress.completed
                   ? 'Case complete'
                   : progress.current_stage_title
                     ? `Up next: ${progress.current_stage_title}`
                     : 'Not started'}
               </span>
-              <span className="text-[12.5px] font-bold text-blue-700 tabular-nums">
+              <span className="text-sm font-bold text-blue-700 tabular-nums">
                 {progress.cleared_stages} of {progress.total_stages} stages ·{' '}
                 {progress.points_earned} pts
               </span>
@@ -208,7 +208,7 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
                 <p className="text-[14px] font-bold text-emerald-900">
                   Case complete — {progress.points_earned} points
                 </p>
-                <p className="text-[12px] text-emerald-800/80">
+                <p className="text-sm text-emerald-800/80">
                   Every stage is cleared. The model answers stay below for
                   revision.
                 </p>
@@ -219,7 +219,7 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
               variant="outline"
               onClick={runAgain}
               disabled={resetMutation.isPending}
-              className="rounded-lg border-emerald-300 bg-white px-4 text-[12.5px] font-bold text-emerald-800 hover:bg-emerald-100"
+              className="rounded-lg border-emerald-300 bg-white px-4 text-sm font-bold text-emerald-800 hover:bg-emerald-100"
             >
               {resetMutation.isPending ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -281,7 +281,7 @@ export function CaseWorkspaceView({ slug }: { slug: string }) {
         </div>
 
         {resetMutation.isError ? (
-          <p role="alert" className="text-center text-[12.5px] text-rose-600">
+          <p role="alert" className="text-center text-sm text-rose-600">
             {resetMutation.error.message}
           </p>
         ) : null}

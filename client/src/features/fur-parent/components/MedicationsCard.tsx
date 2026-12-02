@@ -102,13 +102,13 @@ function MedicationRow({
             <h4 className="truncate text-xs font-bold text-slate-800">
               {record.name}
             </h4>
-            <p className="truncate text-[11px] text-slate-500">
+            <p className="truncate text-[13px] text-slate-500">
               {record.detail}
             </p>
           </div>
         </div>
 
-        <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+        <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800">
           {record.cadence}
         </span>
       </div>
@@ -116,7 +116,7 @@ function MedicationRow({
       <div className="flex flex-col items-start gap-x-2 gap-y-0.5 px-3 pb-2.5">
         <p
           className={cn(
-            'flex items-center gap-1 text-[11px] font-semibold',
+            'flex items-center gap-1 text-[13px] font-semibold',
             TEXT_TONES[record.noteTone],
           )}
         >
@@ -125,7 +125,7 @@ function MedicationRow({
         </p>
 
         {givenToday && record.nextDue ? (
-          <p className="flex items-center gap-1 text-[11px] text-slate-500">
+          <p className="flex items-center gap-1 text-[13px] text-slate-500">
             <CalendarClock className="size-3 text-slate-400" />
             {record.nextDue}
           </p>
@@ -140,7 +140,7 @@ function MedicationRow({
         className={cn(
           'h-auto w-full justify-start gap-1.5 rounded-none',
           'border-x-0 border-t border-b-0 border-amber-100',
-          'px-3 py-2.5 font-fp-sans text-[11px] font-semibold text-fp-brand-700',
+          'px-3 py-2.5 font-fp-sans text-[13px] font-semibold text-fp-brand-700',
           'transition hover:bg-amber-100/60 hover:text-fp-brand-800',
           'focus-visible:ring-2 focus-visible:ring-fp-brand-500/30 focus-visible:ring-inset',
           isPending && 'cursor-progress',

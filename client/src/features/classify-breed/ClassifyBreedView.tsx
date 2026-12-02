@@ -53,7 +53,7 @@ function StepBadge({ n, active }: { n: number; active: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition-colors ${
+      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold transition-colors ${
         active ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'
       }`}
     >
@@ -74,7 +74,7 @@ function InputChip({
   removeLabel: string
 }) {
   return (
-    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-blue-200 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-blue-700">
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-blue-200 bg-white px-2.5 py-1 text-[13px] font-semibold text-blue-700">
       <Icon className="h-3.5 w-3.5 shrink-0" />
       <span className="truncate">{label}</span>
       <button
@@ -102,7 +102,7 @@ function EmptyBreedResult() {
         <p className="mt-3 text-[15px] font-bold text-slate-800">
           Your breed profile shows up here
         </p>
-        <p className="mt-1 text-[12.5px] text-slate-500">
+        <p className="mt-1 text-sm text-slate-500">
           Add a photo or a description above, then run the identifier.
         </p>
       </div>
@@ -110,7 +110,7 @@ function EmptyBreedResult() {
         {lines.map((line) => (
           <li
             key={line}
-            className="flex items-start gap-2 text-[12px] text-slate-600"
+            className="flex items-start gap-2 text-sm text-slate-600"
           >
             <CheckCircleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-500" />
             {line}
@@ -258,7 +258,7 @@ export function ClassifyBreedView() {
               Upload a clear photo or just describe your pet in your own words —
               you only need one of the two.
             </p>
-            <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] font-semibold text-slate-500">
+            <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-500">
               {[
                 { icon: BoltIcon, label: 'Answer in about 10 seconds' },
                 { icon: PencilSquareIcon, label: 'Photo or description' },
@@ -304,7 +304,7 @@ export function ClassifyBreedView() {
                       >
                         Tell us about your pet
                       </h2>
-                      <p className="text-[11.5px] text-slate-500">
+                      <p className="text-[13px] text-slate-500">
                         A photo, a description, or both
                       </p>
                     </div>
@@ -360,7 +360,7 @@ export function ClassifyBreedView() {
                           {filled ? (
                             <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-500" />
                           ) : (
-                            <span className="hidden text-[10.5px] font-semibold text-slate-400 sm:inline">
+                            <span className="hidden text-xs font-semibold text-slate-400 sm:inline">
                               · {hint}
                             </span>
                           )}
@@ -383,7 +383,7 @@ export function ClassifyBreedView() {
                         onRemove={handleRemoveImage}
                       />
                       {!imageFile && (
-                        <p className="mt-3 text-center text-[12px] text-slate-500">
+                        <p className="mt-3 text-center text-sm text-slate-500">
                           No photo handy?{' '}
                           <button
                             type="button"
@@ -417,7 +417,7 @@ export function ClassifyBreedView() {
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="mt-3 flex flex-col gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[12.5px] text-red-700"
+                      className="mt-3 flex flex-col gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                     >
                       <div className="flex items-start gap-2">
                         <ExclamationCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
@@ -430,7 +430,7 @@ export function ClassifyBreedView() {
                             <Button
                               type="button"
                               size="sm"
-                              className="w-fit rounded-md bg-blue-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-700"
+                              className="w-fit rounded-md bg-blue-600 px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700"
                             >
                               Sign in to identify
                             </Button>
@@ -455,7 +455,7 @@ export function ClassifyBreedView() {
                           type="button"
                           variant="ghost"
                           onClick={handleReset}
-                          className="h-11 rounded-xl px-4 text-[12.5px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                          className="h-11 rounded-xl px-4 text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
                         >
                           Start over
                         </Button>
@@ -484,7 +484,7 @@ export function ClassifyBreedView() {
                       </Button>
                     </div>
 
-                    <p className="text-[11.5px] leading-relaxed text-slate-400">
+                    <p className="text-[13px] leading-relaxed text-slate-400">
                       {needsAuth ? (
                         <>
                           <AuthModal
@@ -524,7 +524,7 @@ export function ClassifyBreedView() {
                     <h2 className="text-[13.5px] font-extrabold text-slate-900">
                       Breed profile
                     </h2>
-                    <p className="text-[11.5px] text-slate-500">
+                    <p className="text-[13px] text-slate-500">
                       {classifyMutation.isPending
                         ? 'Reading the details…'
                         : result
@@ -538,7 +538,7 @@ export function ClassifyBreedView() {
                     type="button"
                     variant="outline"
                     onClick={handleReset}
-                    className="h-9 rounded-lg border-slate-200 px-3 text-[12px] font-bold text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    className="h-9 rounded-lg border-slate-200 px-3 text-sm font-bold text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                   >
                     <ArrowPathIcon className="h-3.5 w-3.5" />
                     Identify another pet

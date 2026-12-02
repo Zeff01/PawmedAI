@@ -106,7 +106,7 @@ function PawMedLoader() {
         </div>
 
         <span
-          className="shimmer-text mb-2.5 text-[11px] font-semibold tracking-widest uppercase"
+          className="shimmer-text mb-2.5 text-[13px] font-semibold tracking-widest uppercase"
           style={{ fontFamily: "'Nunito', sans-serif" }}
         >
           AI Diagnosis in Progress

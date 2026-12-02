@@ -105,7 +105,7 @@ function TrendPanel({
 
       <Sparkline trend={trend} petName={petName} />
 
-      <div className="mt-1 flex justify-between text-[10px] font-medium text-slate-400">
+      <div className="mt-1 flex justify-between text-xs font-medium text-slate-400">
         {axisLabels(trend).map((label, index) => (
           <span key={`${label}-${index}`}>{label}</span>
         ))}

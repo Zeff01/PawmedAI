@@ -107,7 +107,7 @@ function GateShell({
         </p>
         <div className="mt-6 flex justify-center">{action}</div>
         {footnote ? (
-          <p className="mt-5 border-t border-slate-100 pt-4 text-[11.5px] text-slate-400">
+          <p className="mt-5 border-t border-slate-100 pt-4 text-[13px] text-slate-400">
             {footnote}
           </p>
         ) : null}

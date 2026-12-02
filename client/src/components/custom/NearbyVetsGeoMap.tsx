@@ -344,13 +344,13 @@ function RoutePanel({
     <div className="mt-3 flex w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm sm:absolute sm:top-3 sm:left-3 sm:z-10 sm:mt-0 sm:max-h-[19.5rem] sm:w-[min(20rem,calc(100%-4.5rem))] sm:shadow-lg">
       <div className="flex items-start gap-2 px-3.5 pt-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase">
+          <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
             Directions to
           </p>
           <p className="truncate text-sm font-semibold text-slate-800">
             {vet.name}
           </p>
-          <p className="truncate text-[11px] text-slate-500">{vet.address}</p>
+          <p className="truncate text-[13px] text-slate-500">{vet.address}</p>
         </div>
         <Button
           variant="ghost"
@@ -457,7 +457,7 @@ function RoutePanel({
         href={googleMapsUrl(vet, origin, mode)}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center justify-center gap-1.5 border-t border-slate-100 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-500 sm:py-2 sm:text-[11px] transition-colors hover:text-blue-600"
+        className="flex items-center justify-center gap-1.5 border-t border-slate-100 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-500 sm:py-2 sm:text-[13px] transition-colors hover:text-blue-600"
       >
         Navigate in Google Maps
         <ExternalLink className="size-3" />
@@ -557,7 +557,7 @@ function GeoErrorState({
         {retrying ? 'Locating…' : 'Try again'}
       </button>
       {failure.message && (
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[13px] text-slate-400">
           Browser reported: {failure.message} (code {failure.code})
         </p>
       )}
@@ -873,7 +873,7 @@ export default function NearbyVetsGeoMap() {
     results.forEach((vet, index) => {
       const el = document.createElement('div')
       el.className =
-        'flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-(--map-accent) shadow-md text-white text-[11px] font-bold'
+        'flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-(--map-accent) shadow-md text-white text-[13px] font-bold'
       if (index === 0) {
         el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="16" height="16" fill="#ffffff"><path d="M298.5 156.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5M164.4 262.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3s-14.3-70.1 10.2-84.1s59.7.9 78.5 33.3m-31.2 202.6C185.6 323.9 278.7 288 320 288s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2c-25.8 0-46.7-20.9-46.7-46.7v-1.6c0-10.4 1.6-20.8 5.2-30.5m352.6-118.5c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3m-111.7-93c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5"/></svg>`
       } else {
@@ -1038,7 +1038,7 @@ export default function NearbyVetsGeoMap() {
               </svg>
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-500">
+              <p className="text-[13px] font-semibold uppercase tracking-wider text-blue-500">
                 {manualLocation ? 'Searching around' : 'Your current location'}
               </p>
               <p className="truncate text-sm text-slate-700">
@@ -1205,14 +1205,14 @@ export default function NearbyVetsGeoMap() {
                         <p className="truncate text-sm font-semibold text-slate-800 leading-tight">
                           {vet.name}
                         </p>
-                        <span className="shrink-0 ml-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-500">
+                        <span className="shrink-0 ml-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-500">
                           {index + 1}
                         </span>
                       </div>
                       <p className="mt-0.5 truncate text-xs text-muted-foreground">
                         {vet.address}
                       </p>
-                      <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+                      <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[13px] font-medium text-slate-500">
                         <MapPin className="size-2.5" />
                         {vet.distance.toFixed(1)} km away
                       </span>
@@ -1276,7 +1276,7 @@ export default function NearbyVetsGeoMap() {
                       <p className="text-muted-foreground mt-0.5 truncate text-xs">
                         Phone numbers and directions included.
                       </p>
-                      <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+                      <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[13px] font-medium text-slate-500">
                         <MapPin className="size-2.5" />
                         {vets.length} found in this area
                       </span>

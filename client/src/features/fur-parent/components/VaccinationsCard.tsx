@@ -119,7 +119,7 @@ export function VaccinationsCard({
             Add a vaccine or booster
           </CardAction>
 
-          <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <p className="flex items-center gap-1.5 text-[13px] text-slate-400">
             <Info className="size-3.5 shrink-0" />
             Your clinic&rsquo;s copy is the official one.
           </p>
@@ -166,12 +166,12 @@ function VaccinationRow({ record }: { record: VaccinationRecord }) {
         </div>
 
         <div className="flex items-baseline justify-between gap-2">
-          <p className="truncate text-[11px] text-slate-500">{record.detail}</p>
+          <p className="truncate text-[13px] text-slate-500">{record.detail}</p>
 
           {record.state === 'active' ? null : (
             <p
               className={cn(
-                'shrink-0 text-[10px] font-semibold',
+                'shrink-0 text-xs font-semibold',
                 style.caption,
               )}
             >

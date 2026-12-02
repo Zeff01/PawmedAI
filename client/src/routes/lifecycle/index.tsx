@@ -66,7 +66,7 @@ function LifeCycleNotesPage() {
                 <h2 className="text-sm font-semibold text-blue-700">
                   Beta Release
                 </h2>
-                <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-blue-600">
                   Active
                 </span>
               </div>

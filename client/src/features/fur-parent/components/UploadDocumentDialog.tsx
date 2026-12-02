@@ -101,7 +101,7 @@ export function UploadDocumentDialog({
                     onClear={() => field.onChange(undefined)}
                   />
                 </FormControl>
-                <FormDescription className="text-[11px] text-slate-500">
+                <FormDescription className="text-[13px] text-slate-500">
                   PDF or image, up to 25 MB.
                 </FormDescription>
                 <FormMessage />

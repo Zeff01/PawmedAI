@@ -110,7 +110,7 @@ function StudentResults({
     <div className="animate-rise-in overflow-hidden rounded-2xl border border-slate-200/70 bg-white">
       <div className="relative flex flex-col md:flex-row space-y-5 md:space-y-0 justify-between overflow-hidden bg-blue-700 px-7 py-8">
         <div className="relative z-10">
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[13px] font-semibold tracking-wide text-white">
             <CheckCircleIcon className="h-2.5 w-2.5" />
             {typeof result.confidence === 'number'
               ? `${result.confidence}% confidence`
@@ -271,7 +271,7 @@ function ProfessionalResults({
             type="button"
             variant="outline"
             onClick={onDownload}
-            className="inline-flex items-center gap-2 rounded-md border-white/30 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-900 transition hover:bg-white/90"
+            className="inline-flex items-center gap-2 rounded-md border-white/30 bg-white px-3 py-1.5 text-[13px] font-semibold text-slate-900 transition hover:bg-white/90"
           >
             <ArrowDownTrayIcon className="h-3.5 w-3.5" />
             Export PDF
@@ -279,7 +279,7 @@ function ProfessionalResults({
         </div>
       </div>
 
-      <div className="text-[12px] text-slate-700">
+      <div className="text-sm text-slate-700">
         <KeyValueRow label="Possible causes">
           <InlineList items={result.possible_causes} />
         </KeyValueRow>
@@ -368,12 +368,12 @@ function StructuredText({ value }: { value: string }) {
     return (
       <ul className="flex flex-col gap-2">
         {numberedSplit.map((item) => (
-          <li key={item} className="text-[12px] text-slate-700">
+          <li key={item} className="text-sm text-slate-700">
             {item.trim()}
           </li>
         ))}
       </ul>
     )
   }
-  return <span className="text-[12px] text-slate-700">{cleaned}</span>
+  return <span className="text-sm text-slate-700">{cleaned}</span>
 }

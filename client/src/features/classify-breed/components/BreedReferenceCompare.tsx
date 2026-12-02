@@ -23,10 +23,10 @@ function PhotoFrame({
         />
       </div>
       <figcaption className="mt-2">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <p className="text-[13px] font-bold uppercase tracking-wider text-slate-500">
           {label}
         </p>
-        <p className="mt-0.5 text-[11.5px] text-slate-400">{caption}</p>
+        <p className="mt-0.5 text-[13px] text-slate-400">{caption}</p>
       </figcaption>
     </figure>
   )
@@ -82,7 +82,7 @@ export function BreedReferenceCompare({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <PhotoIcon className="h-4 w-4 shrink-0 text-blue-600" />
-          <h3 className="text-[11.5px] font-bold uppercase tracking-wider text-slate-600">
+          <h3 className="text-[13px] font-bold uppercase tracking-wider text-slate-600">
             {previewUrl ? 'Compare with the breed' : 'What this breed looks like'}
           </h3>
         </div>
@@ -90,7 +90,7 @@ export function BreedReferenceCompare({
           href={reference.pageUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 transition hover:text-blue-700 hover:underline"
+          className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-600 transition hover:text-blue-700 hover:underline"
         >
           Photo via Wikipedia
           <ArrowTopRightOnSquareIcon className="h-3 w-3 shrink-0" />
@@ -117,7 +117,7 @@ export function BreedReferenceCompare({
         />
       </div>
 
-      <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
+      <p className="mt-3 text-[13px] leading-relaxed text-slate-400">
         This is a reference photo of the breed, not your animal. Coat colour and
         markings vary between individuals, so treat it as a guide rather than
         confirmation.

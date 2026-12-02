@@ -71,11 +71,11 @@ export function CareTimeline({
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2 text-xs">
                   <h3 className="font-bold text-slate-800">{event.title}</h3>
-                  <span className="shrink-0 text-[10px] text-slate-400">
+                  <span className="shrink-0 text-xs text-slate-400">
                     {event.timeLabel}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[13px] text-slate-500">
                   {event.detail}
                 </p>
               </div>

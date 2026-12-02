@@ -60,12 +60,12 @@ export function FeedbackReminderCard() {
                 <span className="block truncate text-xs font-bold text-slate-800">
                   {reminder.diagnosis || 'Your pet’s result'}
                 </span>
-                <span className="block text-[11px] text-slate-500">
+                <span className="block text-[13px] text-slate-500">
                   Checked {DATE.format(new Date(reminder.classified_at))}
                   {reminder.animal_type ? ` · ${reminder.animal_type}` : ''}
                 </span>
               </span>
-              <span className="flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-blue-700">
+              <span className="flex shrink-0 items-center gap-0.5 text-[13px] font-semibold text-blue-700">
                 Tell us
                 <ChevronRight className="size-3.5" />
               </span>

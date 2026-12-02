@@ -124,7 +124,7 @@ export function FurParentResults({
                   <li key={step} className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[12px] font-bold text-blue-700"
+                      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700"
                     >
                       {index + 1}
                     </span>
@@ -192,7 +192,7 @@ export function FurParentResults({
         <p className="mt-3 max-w-3xl text-[15px] font-medium leading-relaxed text-slate-900">
           {result.reassurance_note}
         </p>
-        <p className="mt-5 flex items-start gap-2 border-t border-slate-200 pt-4 text-[12.5px] leading-relaxed text-slate-500">
+        <p className="mt-5 flex items-start gap-2 border-t border-slate-200 pt-4 text-sm leading-relaxed text-slate-500">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           PawMed AI reads one photo{notes?.trim() ? ' and your notes' : ''}. It
           can miss things a vet would find by touch, smell or tests. Use this to
@@ -340,7 +340,7 @@ function UrgencyMeter({ level }: { level: UrgencyLevel }) {
         ))}
       </div>
       <div
-        className="mt-1.5 grid grid-cols-4 gap-1.5 text-[12px]"
+        className="mt-1.5 grid grid-cols-4 gap-1.5 text-sm"
         aria-hidden="true"
       >
         {URGENCY_LEVELS.map((step) => (
@@ -435,7 +435,7 @@ function Section({
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[12px] font-semibold uppercase tracking-wider text-slate-500">
+    <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
       {children}
     </p>
   )

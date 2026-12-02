@@ -133,7 +133,7 @@ export function AddVaccinationDialog({
                   <FormControl>
                     <Input type="date" className={controlStyles} {...field} />
                   </FormControl>
-                  <FormDescription className="text-[11px] text-slate-500">
+                  <FormDescription className="text-[13px] text-slate-500">
                     The date the card counts down to. One of the two is enough.
                   </FormDescription>
                   <FormMessage />
@@ -155,7 +155,7 @@ export function AddVaccinationDialog({
                     {...field}
                   />
                 </FormControl>
-                <FormDescription className="text-[11px] text-slate-500">
+                <FormDescription className="text-[13px] text-slate-500">
                   Optional — it shows under the vaccine’s name on the card.
                 </FormDescription>
                 <FormMessage />

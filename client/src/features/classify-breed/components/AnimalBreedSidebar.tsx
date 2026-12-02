@@ -86,7 +86,7 @@ function StatusLabel({ status }: { status: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 text-[10.5px] font-semibold',
+        'inline-flex items-center gap-1 text-xs font-semibold',
         style.text,
       )}
     >
@@ -120,7 +120,7 @@ function AnimalRow({ animal }: { animal: Animal }) {
           <p className="truncate text-[13px] font-bold text-slate-800 transition group-hover:text-blue-700">
             {animal.name}
           </p>
-          <p className="truncate text-[11.5px] text-slate-500">
+          <p className="truncate text-[13px] text-slate-500">
             {animal.description}
           </p>
           {animal.status && (
@@ -246,7 +246,7 @@ export function AnimalBreedSidebar({
             <span className="block text-[13.5px] font-extrabold text-slate-900">
               Breed library
             </span>
-            <span className="block text-[11.5px] text-slate-500">
+            <span className="block text-[13px] text-slate-500">
               {loading
                 ? 'Loading profiles…'
                 : `Browse ${animals.length} animal profiles`}
@@ -291,7 +291,7 @@ export function AnimalBreedSidebar({
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2">
               <p
-                className="text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-400 uppercase"
+                className="text-[13px] font-semibold tracking-wide whitespace-nowrap text-slate-400 uppercase"
                 aria-live="polite"
               >
                 {loading
@@ -304,7 +304,7 @@ export function AnimalBreedSidebar({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-[11px] font-bold whitespace-nowrap text-blue-600 underline-offset-2 hover:underline"
+                  className="text-[13px] font-bold whitespace-nowrap text-blue-600 underline-offset-2 hover:underline"
                 >
                   Reset
                 </button>
@@ -319,7 +319,7 @@ export function AnimalBreedSidebar({
             >
               <SelectTrigger
                 aria-label="Filter by category"
-                className="h-8 w-40 rounded-lg border-slate-200 text-[12.5px] font-semibold text-slate-700"
+                className="h-8 w-40 rounded-lg border-slate-200 text-sm font-semibold text-slate-700"
               >
                 {/* Name only — the item's count stays in the menu */}
                 <SelectValue>{category ?? 'All categories'}</SelectValue>
@@ -327,7 +327,7 @@ export function AnimalBreedSidebar({
               <SelectContent align="end">
                 <SelectItem
                   value={ALL_CATEGORIES}
-                  className="text-[12.5px]"
+                  className="text-sm"
                 >
                   All categories
                   <span className="ml-1.5 text-slate-400 tabular-nums">
@@ -338,7 +338,7 @@ export function AnimalBreedSidebar({
                   <SelectItem
                     key={name}
                     value={name}
-                    className="text-[12.5px]"
+                    className="text-sm"
                   >
                     {name}
                     <span className="ml-1.5 text-slate-400 tabular-nums">
@@ -372,7 +372,7 @@ export function AnimalBreedSidebar({
             </div>
           ) : filtered.length === 0 ? (
             <div className="mx-2 mt-2 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
-              <p className="text-[12.5px] font-semibold text-slate-600">
+              <p className="text-sm font-semibold text-slate-600">
                 {query.trim()
                   ? `No match for “${query.trim()}”`
                   : 'No profiles in this category'}
@@ -380,7 +380,7 @@ export function AnimalBreedSidebar({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-1 text-[11.5px] font-bold text-blue-600 underline-offset-2 hover:underline"
+                className="mt-1 text-[13px] font-bold text-blue-600 underline-offset-2 hover:underline"
               >
                 Clear the filters
               </button>

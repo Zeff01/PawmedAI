@@ -150,7 +150,7 @@ export function CameraModal({ onCapture, onClose }: CameraModalProps) {
           {!ready && !error && !captured && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-              <p className="text-[12px] text-slate-400">Starting camera…</p>
+              <p className="text-sm text-slate-400">Starting camera…</p>
             </div>
           )}
 
@@ -158,7 +158,7 @@ export function CameraModal({ onCapture, onClose }: CameraModalProps) {
           {error && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-8 text-center">
               <CameraIcon className="h-10 w-10 text-slate-600" />
-              <p className="text-[12.5px] text-slate-400">{error}</p>
+              <p className="text-sm text-slate-400">{error}</p>
             </div>
           )}
 
@@ -200,14 +200,14 @@ export function CameraModal({ onCapture, onClose }: CameraModalProps) {
             <div className="flex items-center gap-3">
               <button
                 onClick={handleRetake}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-[12px] font-semibold text-slate-300 transition hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-700"
               >
                 <ArrowUpTrayIcon className="h-3.5 w-3.5 rotate-180" />
                 Retake
               </button>
               <button
                 onClick={handleUsePhoto}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-5 py-2 text-[12px] font-semibold text-white transition hover:bg-blue-500"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
               >
                 <CheckCircleIcon className="h-3.5 w-3.5" />
                 Use this photo

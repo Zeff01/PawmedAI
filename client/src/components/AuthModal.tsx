@@ -78,7 +78,7 @@ export function AuthModal({
           </DialogDescription>
         </DialogHeader>
         {notice && (
-          <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-800">
+          <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
             {notice}
           </p>
         )}
@@ -90,11 +90,11 @@ export function AuthModal({
             onLoginSuccess={handleLoginSuccess}
           />
         </div>
-        <p className="mt-3 text-center text-[12px] text-slate-500">
+        <p className="mt-3 text-center text-sm text-slate-500">
           Analyses need an account. Signing in gives you 5 every 5 hours, shared
           across CBC Analyzer, Classify Disease, and Classify Breed.
         </p>
-        <div className="mt-4 flex items-center gap-3 text-[11px] text-slate-400">
+        <div className="mt-4 flex items-center gap-3 text-[13px] text-slate-400">
           <span className="h-px flex-1 bg-slate-100" />
           <span>Secure OAuth sign-in</span>
           <span className="h-px flex-1 bg-slate-100" />

@@ -84,20 +84,20 @@ export function AppointmentsCard({
               <p className="truncate text-xs font-bold text-slate-800">
                 {appointment.vetName}
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[13px] text-slate-500">
                 {appointment.vetRole}
               </p>
             </div>
           </div>
 
           <div className="rounded-lg border border-slate-100 bg-white p-3">
-            <p className="text-[10px] font-bold tracking-wider text-fp-brand-700 uppercase">
+            <p className="text-xs font-bold tracking-wider text-fp-brand-700 uppercase">
               {appointment.title}
             </p>
             <p className="mt-1 text-xs font-semibold text-slate-700">
               {appointment.when}
             </p>
-            <p className="text-[11px] text-slate-500">{appointment.address}</p>
+            <p className="text-[13px] text-slate-500">{appointment.address}</p>
           </div>
         </Inset>
       ) : (

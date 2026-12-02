@@ -63,7 +63,7 @@ export function QuickActions({
       className="flex flex-col gap-3 rounded-2xl border border-fp-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <span className="flex items-center gap-1.5 pr-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+        <span className="flex items-center gap-1.5 pr-1 text-[13px] font-bold tracking-wider text-slate-400 uppercase">
           <Zap className="size-3.5 text-fp-brand-600" />
           Quick actions
         </span>

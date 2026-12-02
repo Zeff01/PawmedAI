@@ -54,29 +54,30 @@ export function DashboardView() {
   const firstName = me ? me.first_name.trim() || me.username : 'Doctor'
 
   return (
-    <section className="min-h-full px-5 pt-7 pb-16 md:px-10">
+    <section className="min-h-full px-5 pt-8 pb-20 md:px-10">
       <div className="mx-auto max-w-6xl">
-        {/* ── Greeting ─────────────────────────────────────────────────── */}
+        {/* ── Welcome ──────────────────────────────────────────────────── */}
         <FadeIn
           trigger="mount"
-          className="mb-7 flex flex-wrap items-start justify-between gap-4"
+          className="mb-8 flex flex-col gap-6 rounded-3xl border border-blue-100 bg-blue-50/60 p-6 md:flex-row md:items-center md:justify-between md:p-8"
         >
-          <div>
-            <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-slate-950">
-              {greeting(now.getHours())}, {firstName}
-            </h1>
-            <p className="mt-1.5 text-[13px] text-slate-500">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+              <CalendarDaysIcon className="h-4 w-4" />
               {now.toLocaleDateString('en-US', {
                 weekday: 'long',
                 month: 'long',
                 day: 'numeric',
               })}
-              {allTimeTotal !== undefined ? (
-                <>
-                  {' · '}
-                  {allTimeTotal} record{allTimeTotal === 1 ? '' : 's'} on file
-                </>
-              ) : null}
+            </p>
+            <h1 className="mt-2 text-3xl leading-tight font-semibold text-slate-900 md:text-[2.25rem]">
+              {greeting(now.getHours())},{' '}
+              <span className="text-blue-600">{firstName}</span>
+            </h1>
+            <p className="mt-2 text-[15px] text-slate-600">
+              {allTimeTotal !== undefined
+                ? `${allTimeTotal} record${allTimeTotal === 1 ? '' : 's'} on file. Here's your practice at a glance.`
+                : "Here's your practice at a glance."}
             </p>
           </div>
 
@@ -84,7 +85,7 @@ export function DashboardView() {
             <Button
               asChild
               variant="outline"
-              className="h-10 rounded-lg border-slate-200 px-4 text-[13px] font-bold text-slate-700 shadow-none hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+              className="h-11 rounded-full border-blue-200 bg-white px-5 font-display text-sm font-medium text-blue-700 hover:border-blue-300 hover:bg-white hover:text-blue-800"
             >
               <Link to="/classify">
                 <Stethoscope className="h-4 w-4" />
@@ -93,7 +94,7 @@ export function DashboardView() {
             </Button>
             <Button
               asChild
-              className="h-10 rounded-lg bg-blue-600 px-4 text-[13px] font-bold text-white shadow-none hover:bg-blue-700"
+              className="h-11 rounded-full bg-blue-600 px-5 font-display text-sm font-medium text-white hover:bg-blue-700"
             >
               <Link to="/cbc-analyzer">
                 <BeakerIcon className="h-4 w-4" />
@@ -107,7 +108,7 @@ export function DashboardView() {
         <FadeIn
           trigger="mount"
           delay={0.04}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           <StatCard
             label={`Last ${WINDOW_DAYS} days`}
@@ -151,7 +152,7 @@ export function DashboardView() {
         <FadeIn
           trigger="mount"
           delay={0.08}
-          className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3"
+          className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           <div className="lg:col-span-2">
             <RecentRecordsCard
@@ -162,7 +163,7 @@ export function DashboardView() {
             />
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-5">
             <ResultMixCard
               normal={summary?.normal ?? 0}
               abnormal={summary?.abnormal ?? 0}
@@ -174,7 +175,7 @@ export function DashboardView() {
         </FadeIn>
 
         {/* ── Patients ─────────────────────────────────────────────────── */}
-        <FadeIn trigger="mount" delay={0.12} className="mt-4">
+        <FadeIn trigger="mount" delay={0.12} className="mt-5">
           <PatientsCard
             pets={petsQuery.data ?? []}
             isLoading={petsQuery.isLoading}

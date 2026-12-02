@@ -158,7 +158,7 @@ export function SaveCbcDialog({
         <div className="px-6 pb-2 pt-6">
           <DialogHeader>
             <DialogTitle className="text-[15px]">Save CBC result</DialogTitle>
-            <DialogDescription className="text-[11.5px]">
+            <DialogDescription className="text-[13px]">
               {meta.caption}
             </DialogDescription>
           </DialogHeader>
@@ -184,7 +184,7 @@ export function SaveCbcDialog({
           {errorMessage ? (
             <div
               role="alert"
-              className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[11.5px] text-red-700"
+              className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700"
             >
               <ExclamationCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
               {errorMessage}
@@ -280,7 +280,7 @@ function StepConnectChoice({
         <h3 className="text-[14.5px] font-extrabold text-slate-900">
           Connect this result to a pet?
         </h3>
-        <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
+        <p className="mt-1 text-sm leading-relaxed text-slate-500">
           Linking to a profile keeps the bloodwork history in one place. You can
           also keep it standalone.
         </p>
@@ -340,7 +340,7 @@ function StepPickPet({
         <h3 className="text-[14.5px] font-extrabold text-slate-900">
           Which pet is this for?
         </h3>
-        <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
+        <p className="mt-1 text-sm leading-relaxed text-slate-500">
           Pick a profile to bind this CBC result to.
         </p>
       </div>
@@ -354,18 +354,18 @@ function StepPickPet({
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search by name or owner…"
             aria-label="Search your patients"
-            className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-[12.5px] font-medium text-slate-800 transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm font-medium text-slate-800 transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
           />
         </div>
       ) : null}
 
       {isLoading ? (
-        <p className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-6 text-[12px] font-semibold text-slate-500">
+        <p className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-6 text-sm font-semibold text-slate-500">
           <ArrowPathIcon className="h-4 w-4 animate-spin" />
           Loading your patients…
         </p>
       ) : loadError ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-[11.5px] text-red-700">
+        <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-[13px] text-red-700">
           {loadError}
         </p>
       ) : totalPets === 0 ? (
@@ -374,10 +374,10 @@ function StepPickPet({
           <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-blue-600">
             <UserPlusIcon className="h-4.5 w-4.5" />
           </div>
-          <p className="mt-2.5 text-[12.5px] font-bold text-slate-800">
+          <p className="mt-2.5 text-sm font-bold text-slate-800">
             No patient profiles yet
           </p>
-          <p className="mx-auto mt-1 max-w-64 text-[11.5px] leading-relaxed text-slate-500">
+          <p className="mx-auto mt-1 max-w-64 text-[13px] leading-relaxed text-slate-500">
             Create one now to start this patient's bloodwork history, or keep
             the result as a standalone log.
           </p>
@@ -385,7 +385,7 @@ function StepPickPet({
             <Button
               type="button"
               onClick={onAddNew}
-              className="h-10 rounded-lg bg-blue-600 text-[12.5px] font-bold text-white hover:bg-blue-700"
+              className="h-10 rounded-lg bg-blue-600 text-sm font-bold text-white hover:bg-blue-700"
             >
               <PlusIcon className="h-4 w-4" />
               Add a new patient
@@ -394,7 +394,7 @@ function StepPickPet({
               type="button"
               variant="ghost"
               onClick={onKeepStandalone}
-              className="h-9 rounded-lg text-[12px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+              className="h-9 rounded-lg text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
             >
               Keep it as a log instead
             </Button>
@@ -419,7 +419,7 @@ function StepPickPet({
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-extrabold uppercase ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold uppercase ${
                         selected
                           ? 'bg-blue-600 text-white'
                           : 'bg-slate-100 text-slate-500'
@@ -428,10 +428,10 @@ function StepPickPet({
                       {pet.species_display.slice(0, 3)}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[12.5px] font-bold text-slate-900">
+                      <span className="block truncate text-sm font-bold text-slate-900">
                         {pet.name}
                       </span>
-                      <span className="block truncate text-[11px] text-slate-500">
+                      <span className="block truncate text-[13px] text-slate-500">
                         {[
                           pet.owner_name ? `Owner: ${pet.owner_name}` : null,
                           pet.breed || null,
@@ -454,7 +454,7 @@ function StepPickPet({
               )
             })}
             {pets.length === 0 ? (
-              <li className="rounded-xl border border-dashed border-slate-200 px-3 py-5 text-center text-[11.5px] text-slate-500">
+              <li className="rounded-xl border border-dashed border-slate-200 px-3 py-5 text-center text-[13px] text-slate-500">
                 No patient matches “{search}”.
               </li>
             ) : null}
@@ -463,7 +463,7 @@ function StepPickPet({
           <button
             type="button"
             onClick={onAddNew}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-200 py-2 text-[11.5px] font-bold text-blue-600 transition hover:border-blue-300 hover:bg-blue-50"
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-200 py-2 text-[13px] font-bold text-blue-600 transition hover:border-blue-300 hover:bg-blue-50"
           >
             <PlusIcon className="h-3.5 w-3.5" />
             Add a new patient
@@ -479,7 +479,7 @@ function StepPickPet({
               type="button"
               onClick={onBind}
               disabled={selectedPetId === null || isSaving}
-              className="h-10 rounded-lg bg-blue-600 px-4 text-[12.5px] font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSaving ? (
                 <>
@@ -518,7 +518,7 @@ function StepKeepChoice({
         <h3 className="text-[14.5px] font-extrabold text-slate-900">
           Save as a medical log, or discard?
         </h3>
-        <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
+        <p className="mt-1 text-sm leading-relaxed text-slate-500">
           A medical log stays in your records without being tied to a patient
           profile — useful for walk-ins and one-offs.
         </p>
@@ -562,7 +562,7 @@ function StepDiscardConfirm({
         <h3 className="text-[14.5px] font-extrabold text-slate-900">
           Discard this CBC result?
         </h3>
-        <p className="mx-auto mt-1 max-w-72 text-[12px] leading-relaxed text-slate-500">
+        <p className="mx-auto mt-1 max-w-72 text-sm leading-relaxed text-slate-500">
           The analysed panel will be permanently removed. There's no way to
           bring it back.
         </p>
@@ -573,7 +573,7 @@ function StepDiscardConfirm({
           <Button
             type="button"
             onClick={onConfirm}
-            className="h-10 rounded-lg bg-red-600 px-4 text-[12.5px] font-bold text-white hover:bg-red-700"
+            className="h-10 rounded-lg bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700"
           >
             Yes, discard it
           </Button>
@@ -605,12 +605,12 @@ function StepSuccess({
         <h3 className="text-[14.5px] font-extrabold text-slate-900">
           {connected ? 'Saved & connected' : 'Saved as medical log'}
         </h3>
-        <p className="mx-auto mt-1 max-w-72 text-[12px] leading-relaxed text-slate-500">
+        <p className="mx-auto mt-1 max-w-72 text-sm leading-relaxed text-slate-500">
           {connected
             ? `${linkedPetName || 'This patient'}'s CBC is now part of their medical history.`
             : 'Stored in your medical logs without a linked pet.'}
         </p>
-        <p className="mt-2 inline-block rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[10.5px] font-bold text-slate-600">
+        <p className="mt-2 inline-block rounded-full bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-slate-600">
           {log.record_id}
         </p>
       </div>
@@ -619,14 +619,14 @@ function StepSuccess({
           to="/medical-log/$recordId"
           params={{ recordId: log.record_id }}
           onClick={onDone}
-          className="text-[12px] font-bold text-blue-600 underline-offset-2 hover:underline"
+          className="text-sm font-bold text-blue-600 underline-offset-2 hover:underline"
         >
           Open this record
         </Link>
         <Button
           type="button"
           onClick={onDone}
-          className="h-10 w-full rounded-lg bg-blue-600 px-5 text-[12.5px] font-bold text-white hover:bg-blue-700 sm:w-auto"
+          className="h-10 w-full rounded-lg bg-blue-600 px-5 text-sm font-bold text-white hover:bg-blue-700 sm:w-auto"
         >
           Done
         </Button>
@@ -675,13 +675,13 @@ function ChoiceRow({
       </span>
       <span className="min-w-0 flex-1">
         <span
-          className={`block text-[12.5px] font-extrabold ${
+          className={`block text-sm font-extrabold ${
             danger ? 'text-red-700' : 'text-slate-900'
           }`}
         >
           {title}
         </span>
-        <span className="block text-[11.5px] leading-relaxed text-slate-500">
+        <span className="block text-[13px] leading-relaxed text-slate-500">
           {description}
         </span>
       </span>
@@ -706,7 +706,7 @@ function StepFooter({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1 text-[12px] font-bold text-slate-500 transition hover:text-slate-800"
+        className="inline-flex items-center gap-1 text-sm font-bold text-slate-500 transition hover:text-slate-800"
       >
         <ArrowLeftIcon className="h-3.5 w-3.5" />
         Back

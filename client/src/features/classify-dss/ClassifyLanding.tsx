@@ -233,7 +233,7 @@ function ExampleBrief() {
     <figure className="rounded-3xl border border-slate-200 bg-white p-6">
       <figcaption className="flex items-center justify-between">
         <span className="text-sm font-semibold">Diagnostic brief</span>
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">
+        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[13px] font-semibold text-slate-500">
           Example
         </span>
       </figcaption>
@@ -244,7 +244,7 @@ function ExampleBrief() {
 
       <dl className="mt-5 flex flex-col gap-4 text-sm">
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <dt className="text-[13px] font-bold uppercase tracking-wider text-slate-400">
             Observed
           </dt>
           <dd className="mt-1 leading-relaxed text-slate-700">
@@ -253,7 +253,7 @@ function ExampleBrief() {
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <dt className="text-[13px] font-bold uppercase tracking-wider text-slate-400">
             Possible conditions
           </dt>
           <dd className="mt-2 flex flex-wrap gap-2">
@@ -272,7 +272,7 @@ function ExampleBrief() {
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <dt className="text-[13px] font-bold uppercase tracking-wider text-slate-400">
             Suggested next steps
           </dt>
           <dd className="mt-1 leading-relaxed text-slate-700">

@@ -16,13 +16,9 @@ export function ResultMixCard({
   const abnormalShare = total ? 100 - normalShare : 0
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white px-5 py-5">
-      <h2 className="text-[14px] font-bold tracking-tight text-slate-900">
-        Result mix
-      </h2>
-      <p className="mt-0.5 text-[11.5px] text-slate-400">
-        Last {windowDays} days
-      </p>
+    <section className="rounded-3xl border border-slate-200 bg-white p-6">
+      <h2 className="text-lg font-semibold text-slate-900">Result mix</h2>
+      <p className="mt-0.5 text-sm text-slate-500">Last {windowDays} days</p>
 
       {isLoading ? (
         <div className="mt-5 space-y-3" aria-hidden="true">
@@ -31,14 +27,14 @@ export function ResultMixCard({
           <div className="h-3 w-32 animate-pulse rounded bg-slate-100" />
         </div>
       ) : total === 0 ? (
-        <p className="mt-5 text-[12.5px] leading-relaxed text-slate-500">
+        <p className="mt-5 text-sm leading-relaxed text-slate-500">
           No results in this window yet. Once you save analyses, the split
           between normal and flagged panels appears here.
         </p>
       ) : (
         <>
           <div
-            className="mt-5 flex h-2.5 overflow-hidden rounded-full bg-slate-100"
+            className="mt-5 flex h-3 gap-0.5 overflow-hidden rounded-full bg-slate-100"
             role="img"
             aria-label={`${normalShare}% normal, ${abnormalShare}% flagged, across ${total} record${total === 1 ? '' : 's'}`}
           >
@@ -52,7 +48,7 @@ export function ResultMixCard({
             />
           </div>
 
-          <dl className="mt-4 space-y-2.5">
+          <dl className="mt-5 space-y-3">
             <MixRow
               dot="bg-emerald-500"
               label="Normal"
@@ -85,11 +81,9 @@ function MixRow({
 }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
-      <dt className="flex-1 text-[12.5px] font-medium text-slate-600">
-        {label}
-      </dt>
-      <dd className="text-[12.5px] font-bold text-slate-900 tabular-nums">
+      <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot}`} />
+      <dt className="flex-1 text-[15px] font-medium text-slate-600">{label}</dt>
+      <dd className="text-[15px] font-bold text-slate-900 tabular-nums">
         {count}
         <span className="ml-1.5 font-semibold text-slate-400">{share}%</span>
       </dd>

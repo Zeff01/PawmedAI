@@ -104,10 +104,10 @@ export function StudentHero() {
             <span className="text-[26px] leading-none font-extrabold text-slate-900 tabular-nums">
               {progress?.points ?? 0}
             </span>
-            <span className="mt-1 text-[11px] font-bold tracking-widest text-blue-600 uppercase">
+            <span className="mt-1 text-[13px] font-bold tracking-widest text-blue-600 uppercase">
               Points
             </span>
-            <span className="mt-1 text-[11px] text-slate-500">
+            <span className="mt-1 text-[13px] text-slate-500">
               {progress
                 ? `${progress.cases_completed} of ${progress.cases_available} cases`
                 : 'Case academy'}

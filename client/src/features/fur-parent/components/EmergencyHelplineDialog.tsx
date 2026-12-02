@@ -68,7 +68,7 @@ export function EmergencyHelplineDialog({
           </a>
         </div>
 
-        <p className="mt-4 text-[11px] text-slate-400">
+        <p className="mt-4 text-[13px] text-slate-400">
           Pawmed support is a product line, not a veterinary triage service. For
           medical advice, speak to a licensed veterinarian.
         </p>

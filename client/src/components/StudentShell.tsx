@@ -177,14 +177,14 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
                   <span className="font-display text-[13px] font-semibold text-slate-900">
                     {displayName}
                   </span>
-                  <span className="text-[10.5px] font-medium text-slate-400">
+                  <span className="text-xs font-medium text-slate-400">
                     Veterinary Student
                   </span>
                 </span>
                 <ChevronDown className="hidden size-4 text-slate-400 sm:block" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel className="flex items-center gap-2 text-[12.5px]">
+                <DropdownMenuLabel className="flex items-center gap-2 text-sm">
                   <AcademicCapSolidIcon className="size-4 text-blue-600" />
                   <span className="min-w-0 flex-1 truncate">{fullName}</span>
                 </DropdownMenuLabel>

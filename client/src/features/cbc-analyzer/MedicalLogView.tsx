@@ -221,7 +221,7 @@ export function MedicalLogView() {
               <SelectItem value={ALL}>All Species</SelectItem>
               {SPECIES_GROUPS.map((group) => (
                 <SelectGroup key={group.label}>
-                  <SelectLabel className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                  <SelectLabel className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
                     {group.label}
                   </SelectLabel>
                   {group.options.map((option) => (
@@ -320,7 +320,7 @@ export function MedicalLogView() {
         {actionError ? (
           <p
             role="alert"
-            className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12px] text-amber-900"
+            className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900"
           >
             {actionError}
           </p>
@@ -334,14 +334,14 @@ export function MedicalLogView() {
                 <p className="text-[13.5px] font-bold text-slate-800">
                   We could not load your records
                 </p>
-                <p className="mx-auto mt-1 max-w-sm text-[12.5px] text-slate-500">
+                <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
                   {logsQuery.error.message}
                 </p>
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => void logsQuery.refetch()}
-                  className="mt-4 h-10 rounded-lg border-slate-200 px-4 text-[12.5px] font-bold shadow-none"
+                  className="mt-4 h-10 rounded-lg border-slate-200 px-4 text-sm font-bold shadow-none"
                 >
                   <ArrowPathIcon className="h-4 w-4" />
                   Try again
@@ -373,7 +373,7 @@ export function MedicalLogView() {
                         ? 'No records match these filters'
                         : 'No records in the last 30 days'}
                     </p>
-                    <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
+                    <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-slate-500">
                       {hasFilters
                         ? 'Try widening the date range or clearing the filters.'
                         : 'Widen the range to see older records, or run a CBC analysis and save it.'}
@@ -383,13 +383,13 @@ export function MedicalLogView() {
                         type="button"
                         variant="outline"
                         onClick={() => setDays('')}
-                        className="h-10 rounded-lg border-slate-200 px-4 text-[12.5px] font-bold shadow-none"
+                        className="h-10 rounded-lg border-slate-200 px-4 text-sm font-bold shadow-none"
                       >
                         Show all time
                       </Button>
                       <Button
                         asChild
-                        className="h-10 rounded-lg bg-blue-600 px-4 text-[12.5px] font-bold text-white shadow-none hover:bg-blue-700"
+                        className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white shadow-none hover:bg-blue-700"
                       >
                         <Link to="/cbc-analyzer">
                           <BeakerIcon className="h-4 w-4" />
@@ -423,7 +423,7 @@ function StatTile({
 }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white px-6 py-7 sm:px-7">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-400">
         {label}
       </p>
       <div className="mt-3.5 flex items-baseline gap-2">

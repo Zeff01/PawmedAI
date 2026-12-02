@@ -24,19 +24,19 @@ export function RecentRecordsCard({
   onRetry,
 }: RecentRecordsCardProps) {
   return (
-    <section className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+    <section className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
+      <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
         <div>
-          <h2 className="text-[14px] font-bold tracking-tight text-slate-900">
+          <h2 className="text-lg font-semibold text-slate-900">
             Recent analyses
           </h2>
-          <p className="mt-0.5 text-[11.5px] text-slate-400">
+          <p className="mt-0.5 text-sm text-slate-500">
             Your most recently saved CBC records
           </p>
         </div>
         <Link
           to="/medical-log"
-          className="shrink-0 text-[12.5px] font-bold text-blue-600 transition hover:text-blue-700"
+          className="shrink-0 rounded-full px-3 py-1.5 font-display text-sm font-medium text-blue-700 transition hover:bg-blue-50"
         >
           View all
         </Link>
@@ -44,17 +44,17 @@ export function RecentRecordsCard({
 
       {error ? (
         <div className="px-5 py-12 text-center">
-          <p className="text-[13px] font-bold text-slate-800">
+          <p className="font-display text-base font-semibold text-slate-800">
             We could not load your records
           </p>
-          <p className="mx-auto mt-1 max-w-sm text-[12px] text-slate-500">
+          <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
             {error.message}
           </p>
           <Button
             type="button"
             variant="outline"
             onClick={onRetry}
-            className="mt-4 h-9 rounded-lg border-slate-200 px-4 text-[12.5px] font-bold shadow-none"
+            className="mt-4 h-10 rounded-full border-slate-200 px-5 text-sm font-semibold"
           >
             <ArrowPathIcon className="h-4 w-4" />
             Try again
@@ -63,8 +63,8 @@ export function RecentRecordsCard({
       ) : isLoading ? (
         <ul className="divide-y divide-slate-100" aria-hidden="true">
           {Array.from({ length: 5 }).map((_, index) => (
-            <li key={index} className="flex items-center gap-4 px-5 py-3.5">
-              <div className="h-8 w-8 shrink-0 animate-pulse rounded-lg bg-slate-100" />
+            <li key={index} className="flex items-center gap-4 px-6 py-4">
+              <div className="h-10 w-10 shrink-0 animate-pulse rounded-xl bg-slate-100" />
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="h-3 w-32 animate-pulse rounded bg-slate-100" />
                 <div className="h-2.5 w-44 animate-pulse rounded bg-slate-100" />
@@ -74,20 +74,20 @@ export function RecentRecordsCard({
           ))}
         </ul>
       ) : records.length === 0 ? (
-        <div className="px-5 py-12 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-            <ClipboardDocumentListIcon className="h-5 w-5" />
+        <div className="px-6 py-14 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+            <ClipboardDocumentListIcon className="h-6 w-6" />
           </div>
-          <p className="mt-3 text-[13px] font-bold text-slate-800">
+          <p className="mt-4 font-display text-lg font-semibold text-slate-800">
             No saved records yet
           </p>
-          <p className="mx-auto mt-1 max-w-xs text-[12px] leading-relaxed text-slate-500">
+          <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-slate-500">
             Run a CBC through the analyzer and save it — it will show up here
             and in your medical log.
           </p>
           <Button
             asChild
-            className="mt-4 h-9 rounded-lg bg-blue-600 px-4 text-[12.5px] font-bold text-white shadow-none hover:bg-blue-700"
+            className="mt-5 h-10 rounded-full bg-blue-600 px-5 font-display text-sm font-medium text-white hover:bg-blue-700"
           >
             <Link to="/cbc-analyzer">
               <BeakerIcon className="h-4 w-4" />
@@ -102,17 +102,17 @@ export function RecentRecordsCard({
               <Link
                 to="/medical-log/$recordId"
                 params={{ recordId: record.record_id }}
-                className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-slate-50"
+                className="flex items-center gap-4 px-6 py-4 transition-colors hover:bg-blue-50/40"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11px] font-extrabold text-slate-500 uppercase">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-display text-sm font-semibold text-blue-700 uppercase">
                   {(record.pet_name || '?').charAt(0)}
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-bold text-slate-900">
+                  <p className="truncate font-display text-[15px] font-medium text-slate-900">
                     {record.pet_name || 'Unnamed patient'}
                   </p>
-                  <p className="truncate text-[11.5px] text-slate-400">
+                  <p className="truncate text-[13px] text-slate-500">
                     {record.species_display}
                     {record.breed ? ` · ${record.breed}` : ''} ·{' '}
                     {formatDate(record.test_date)}
@@ -121,7 +121,7 @@ export function RecentRecordsCard({
 
                 <div className="flex shrink-0 items-center gap-2.5">
                   {record.flag_count > 0 ? (
-                    <span className="hidden text-[11.5px] font-semibold text-slate-400 tabular-nums sm:block">
+                    <span className="hidden text-[13px] font-semibold text-slate-500 tabular-nums sm:block">
                       {record.flag_count} flag
                       {record.flag_count === 1 ? '' : 's'}
                     </span>

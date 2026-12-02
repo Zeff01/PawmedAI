@@ -55,7 +55,7 @@ export function NotificationPermissionPrompt() {
           <Button
             type="button"
             size="sm"
-            className="rounded-full px-4 text-[11px] font-semibold"
+            className="rounded-full px-4 text-[13px] font-semibold"
             onClick={handleEnable}
             disabled={loading}
           >
@@ -65,7 +65,7 @@ export function NotificationPermissionPrompt() {
             type="button"
             size="sm"
             variant="ghost"
-            className="rounded-full px-3 text-[11px] font-semibold text-slate-500 hover:bg-slate-100"
+            className="rounded-full px-3 text-[13px] font-semibold text-slate-500 hover:bg-slate-100"
             onClick={handleLater}
             disabled={loading}
           >

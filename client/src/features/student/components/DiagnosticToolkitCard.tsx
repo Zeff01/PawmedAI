@@ -29,7 +29,7 @@ export function DiagnosticToolkitCard() {
         <h3 className="text-[14px] font-bold text-slate-900">
           Diagnostic toolkit
         </h3>
-        <p className="mt-0.5 text-[11.5px] text-slate-500">
+        <p className="mt-0.5 text-[13px] text-slate-500">
           Bring a case to the models you'll be examined on.
         </p>
       </div>
@@ -45,10 +45,10 @@ export function DiagnosticToolkitCard() {
                 <tool.icon className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[12.5px] font-semibold text-slate-900">
+                <span className="block text-sm font-semibold text-slate-900">
                   {tool.label}
                 </span>
-                <span className="mt-0.5 block text-[11.5px] leading-relaxed text-slate-500">
+                <span className="mt-0.5 block text-[13px] leading-relaxed text-slate-500">
                   {tool.detail}
                 </span>
               </span>

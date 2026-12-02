@@ -383,7 +383,7 @@ export function CbcAnalyzerView() {
           <Button
             asChild
             variant="outline"
-            className="h-10 rounded-lg border-slate-200 px-4 text-[12.5px] font-bold text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+            className="h-10 rounded-lg border-slate-200 px-4 text-sm font-bold text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
           >
             <Link to="/medical-log">
               <ClipboardDocumentListIcon className="h-4 w-4" />
@@ -405,7 +405,7 @@ export function CbcAnalyzerView() {
               <button
                 type="button"
                 onClick={() => goToStep(STEP_RUN)}
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-slate-500 transition hover:text-slate-800"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 transition hover:text-slate-800"
               >
                 <ArrowLeftIcon className="h-3.5 w-3.5" />
                 Back to the form
@@ -414,7 +414,7 @@ export function CbcAnalyzerView() {
                 type="button"
                 variant="ghost"
                 onClick={handleReset}
-                className="h-9 rounded-lg px-3 text-[12px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                className="h-9 rounded-lg px-3 text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
               >
                 <ArrowPathIcon className="h-3.5 w-3.5" />
                 New analysis
@@ -451,7 +451,7 @@ export function CbcAnalyzerView() {
                     >
                       New analysis
                     </h2>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[13px] text-slate-500">
                       Step {step + 1} of {STEP_COUNT} · {STEP_LABELS[step]}
                     </p>
                   </div>
@@ -463,7 +463,7 @@ export function CbcAnalyzerView() {
                       setShowResult(true)
                       scrollToTop()
                     }}
-                    className="text-[12px] font-bold text-blue-600 underline-offset-2 transition hover:underline"
+                    className="text-sm font-bold text-blue-600 underline-offset-2 transition hover:underline"
                   >
                     View last result
                   </button>
@@ -497,7 +497,7 @@ export function CbcAnalyzerView() {
                           }`}
                         />
                         <p
-                          className={`text-[11.5px] leading-relaxed ${
+                          className={`text-[13px] leading-relaxed ${
                             analyzeError.looksHuman
                               ? 'text-orange-900'
                               : 'text-amber-900'
@@ -556,7 +556,7 @@ export function CbcAnalyzerView() {
                                 .getElementById(`cbc-tab-${next.id}`)
                                 ?.focus()
                             }}
-                            className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[12.5px] font-bold transition ${
+                            className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-bold transition ${
                               selected
                                 ? 'bg-white text-blue-700'
                                 : 'text-slate-500 hover:text-slate-700'
@@ -564,7 +564,7 @@ export function CbcAnalyzerView() {
                           >
                             <Icon className="h-4 w-4 shrink-0" />
                             <span className="truncate">{label}</span>
-                            <span className="hidden text-[10px] font-semibold text-slate-400 sm:inline">
+                            <span className="hidden text-xs font-semibold text-slate-400 sm:inline">
                               · {hint}
                             </span>
                           </button>
@@ -585,13 +585,13 @@ export function CbcAnalyzerView() {
                         onRemove={handleRemoveFile}
                       />
                       {enteredCount > 0 ? (
-                        <p className="mt-2.5 rounded-lg bg-blue-50 px-3 py-2 text-[11px] leading-relaxed text-blue-800">
+                        <p className="mt-2.5 rounded-lg bg-blue-50 px-3 py-2 text-[13px] leading-relaxed text-blue-800">
                           {enteredCount} value{enteredCount === 1 ? '' : 's'}{' '}
                           you typed will be used as well — yours take priority
                           over anything read off the report.
                         </p>
                       ) : (
-                        <p className="mt-2.5 text-center text-[11.5px] text-slate-500">
+                        <p className="mt-2.5 text-center text-[13px] text-slate-500">
                           No report to hand?{' '}
                           <button
                             type="button"
@@ -624,7 +624,7 @@ export function CbcAnalyzerView() {
                     {panelError ? (
                       <p
                         role="alert"
-                        className="text-destructive text-[11.5px] font-semibold"
+                        className="text-destructive text-[13px] font-semibold"
                       >
                         {panelError}
                       </p>
@@ -691,7 +691,7 @@ export function CbcAnalyzerView() {
                           aria-hidden="true"
                           className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
                         />
-                        <p className="text-[11.5px] leading-relaxed text-amber-900">
+                        <p className="text-[13px] leading-relaxed text-amber-900">
                           The inputs have changed since the last run, so the
                           saved result is out of date. Run the analysis again to
                           update it.
@@ -705,7 +705,7 @@ export function CbcAnalyzerView() {
                 {requestError ? (
                   <div
                     role="alert"
-                    className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12px] text-red-700"
+                    className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
                   >
                     <ExclamationCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{requestError}</span>
@@ -721,7 +721,7 @@ export function CbcAnalyzerView() {
                         variant="outline"
                         onClick={() => goToStep(step - 1)}
                         disabled={analyzeMutation.isPending}
-                        className="h-11 rounded-xl border-slate-200 px-4 text-[12.5px] font-bold text-slate-600 hover:bg-slate-50"
+                        className="h-11 rounded-xl border-slate-200 px-4 text-sm font-bold text-slate-600 hover:bg-slate-50"
                       >
                         <ArrowLeftIcon className="h-4 w-4" />
                         Back
@@ -755,14 +755,14 @@ export function CbcAnalyzerView() {
                         variant="ghost"
                         onClick={handleReset}
                         disabled={analyzeMutation.isPending}
-                        className="h-11 rounded-xl px-3 text-[12px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                        className="h-11 rounded-xl px-3 text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
                       >
                         Start over
                       </Button>
                     ) : null}
                   </div>
 
-                  <p className="text-center text-[10.5px] leading-relaxed text-slate-400">
+                  <p className="text-center text-xs leading-relaxed text-slate-400">
                     Nothing is stored until you choose to save it. Flags come
                     from species-specific reference intervals, not from the AI.
                   </p>
@@ -806,17 +806,17 @@ function StepHeading({
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-[15px] font-extrabold text-slate-900">{title}</h3>
         {optional ? (
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-slate-500">
             Optional
           </span>
         ) : null}
         {required ? (
-          <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-700">
+          <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-blue-700">
             All required
           </span>
         ) : null}
       </div>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">
+      <p className="mt-1 text-sm leading-relaxed text-slate-500">
         {description}
       </p>
     </div>
@@ -836,11 +836,11 @@ function ReviewRow({
 }) {
   return (
     <div className="flex items-start gap-3 px-3.5 py-2.5">
-      <dt className="w-16 shrink-0 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+      <dt className="w-16 shrink-0 text-xs font-extrabold uppercase tracking-widest text-slate-400">
         {label}
       </dt>
       <dd
-        className={`min-w-0 flex-1 text-[12px] leading-relaxed ${
+        className={`min-w-0 flex-1 text-sm leading-relaxed ${
           muted ? 'text-slate-400' : 'font-semibold text-slate-700'
         }`}
       >
@@ -849,7 +849,7 @@ function ReviewRow({
       <button
         type="button"
         onClick={onEdit}
-        className="shrink-0 text-[11.5px] font-bold text-blue-600 underline-offset-2 transition hover:underline"
+        className="shrink-0 text-[13px] font-bold text-blue-600 underline-offset-2 transition hover:underline"
       >
         Edit
       </button>

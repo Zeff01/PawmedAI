@@ -40,7 +40,7 @@ export function PatientStepFields({
 
   const reportHint = (name: keyof PatientFormValues) =>
     fromReport.has(name) ? (
-      <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-blue-600">
+      <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
         <SparklesIcon className="h-3 w-3" />
         from report
       </span>
@@ -57,19 +57,19 @@ export function PatientStepFields({
           return (
             <FormItem className="gap-2 rounded-xl py-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-600">
                   Species
                   <span aria-hidden="true" className="text-blue-600">
                     *
                   </span>
                 </FormLabel>
                 {chosen ? (
-                  <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-emerald-600">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
                     <CheckCircleIcon className="h-3.5 w-3.5" />
                     Reference intervals set
                   </span>
                 ) : (
-                  <span className="text-[10.5px] font-semibold text-slate-400">
+                  <span className="text-xs font-semibold text-slate-400">
                     Decides what counts as normal
                   </span>
                 )}
@@ -88,7 +88,7 @@ export function PatientStepFields({
                 <SelectContent>
                   {SPECIES_GROUPS.map((group) => (
                     <SelectGroup key={group.label}>
-                      <SelectLabel className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                      <SelectLabel className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
                         {group.label}
                       </SelectLabel>
                       {group.options.map((option) => (
@@ -100,7 +100,7 @@ export function PatientStepFields({
                   ))}
                 </SelectContent>
               </Select>
-              <FormMessage className="text-[11px] font-semibold" />
+              <FormMessage className="text-[13px] font-semibold" />
             </FormItem>
           )
         }}
@@ -113,7 +113,7 @@ export function PatientStepFields({
           name="speciesLabel"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-600">
                 Which species
                 <span aria-hidden="true" className="text-blue-600">
                   *
@@ -128,12 +128,12 @@ export function PatientStepFields({
                   className="h-10 rounded-lg text-[13px]"
                 />
               </FormControl>
-              <FormDescription className="text-[10.5px] text-amber-600">
+              <FormDescription className="text-xs text-amber-600">
                 No validated interval exists for this species here, so values
                 are flagged only when they fall outside every common
                 small-animal range.
               </FormDescription>
-              <FormMessage className="text-[11px] font-semibold" />
+              <FormMessage className="text-[13px] font-semibold" />
             </FormItem>
           )}
         />
@@ -146,7 +146,7 @@ export function PatientStepFields({
           name="petName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-500">
                 Patient name
                 <span aria-hidden="true" className="text-blue-600">
                   *
@@ -162,7 +162,7 @@ export function PatientStepFields({
                   className={`h-10 rounded-lg text-[13px] ${tint('petName')}`}
                 />
               </FormControl>
-              <FormMessage className="text-[11px] font-semibold" />
+              <FormMessage className="text-[13px] font-semibold" />
             </FormItem>
           )}
         />
@@ -172,7 +172,7 @@ export function PatientStepFields({
           name="ownerName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-500">
                 Owner
                 <span aria-hidden="true" className="text-blue-600">
                   *
@@ -188,7 +188,7 @@ export function PatientStepFields({
                   className={`h-10 rounded-lg text-[13px] ${tint('ownerName')}`}
                 />
               </FormControl>
-              <FormMessage className="text-[11px] font-semibold" />
+              <FormMessage className="text-[13px] font-semibold" />
             </FormItem>
           )}
         />
@@ -198,7 +198,7 @@ export function PatientStepFields({
           name="breed"
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-500">
                 Breed
                 <span aria-hidden="true" className="text-blue-600">
                   *
@@ -215,9 +215,9 @@ export function PatientStepFields({
                 />
               </FormControl>
               {fieldState.error ? (
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               ) : (
-                <FormDescription className="text-[10.5px] text-slate-400">
+                <FormDescription className="text-xs text-slate-400">
                   “Mixed” is fine if it is not a pedigree.
                 </FormDescription>
               )}
@@ -230,13 +230,13 @@ export function PatientStepFields({
           name="ageYears"
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-500">
                 Age
                 <span aria-hidden="true" className="text-blue-600">
                   *
                 </span>
                 {reportHint('ageYears') ?? (
-                  <span className="ml-auto text-[10px] font-semibold normal-case text-slate-400">
+                  <span className="ml-auto text-xs font-semibold normal-case text-slate-400">
                     years
                   </span>
                 )}
@@ -255,9 +255,9 @@ export function PatientStepFields({
                 />
               </FormControl>
               {fieldState.error ? (
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               ) : (
-                <FormDescription className="text-[10.5px] text-slate-400">
+                <FormDescription className="text-xs text-slate-400">
                   An estimate is fine — 0.5 for six months.
                 </FormDescription>
               )}
@@ -270,7 +270,7 @@ export function PatientStepFields({
           name="sex"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-500">
                 Sex
                 <span aria-hidden="true" className="text-blue-600">
                   *
@@ -297,7 +297,7 @@ export function PatientStepFields({
                   ))}
                 </SelectContent>
               </Select>
-              <FormMessage className="text-[11px] font-semibold" />
+              <FormMessage className="text-[13px] font-semibold" />
             </FormItem>
           )}
         />
@@ -307,7 +307,7 @@ export function PatientStepFields({
           name="neuterStatus"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <FormLabel className="text-[13px] font-bold uppercase tracking-wide text-slate-500">
                 Neuter status
                 <span aria-hidden="true" className="text-blue-600">
                   *
@@ -334,13 +334,13 @@ export function PatientStepFields({
                   ))}
                 </SelectContent>
               </Select>
-              <FormMessage className="text-[11px] font-semibold" />
+              <FormMessage className="text-[13px] font-semibold" />
             </FormItem>
           )}
         />
 
         {fromReport.size > 0 ? (
-          <p className="flex items-start gap-2 rounded-lg bg-blue-50 px-3 py-2 text-[11px] leading-relaxed text-blue-900 sm:col-span-2">
+          <p className="flex items-start gap-2 rounded-lg bg-blue-50 px-3 py-2 text-[13px] leading-relaxed text-blue-900 sm:col-span-2">
             <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" />
             The highlighted fields were read off the uploaded report. Check them
             against the paper before saving.

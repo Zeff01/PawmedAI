@@ -121,8 +121,8 @@ export function EmptyHousehold({ onAddPet }: { onAddPet: () => void }) {
                 <span
                   className={
                     item.cost === 'Free'
-                      ? 'rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-semibold text-lime-800'
-                      : 'rounded-full bg-fp-subtle px-2.5 py-1 text-[11px] font-semibold text-slate-600'
+                      ? 'rounded-full bg-lime-100 px-2.5 py-1 text-[13px] font-semibold text-lime-800'
+                      : 'rounded-full bg-fp-subtle px-2.5 py-1 text-[13px] font-semibold text-slate-600'
                   }
                 >
                   {item.cost}

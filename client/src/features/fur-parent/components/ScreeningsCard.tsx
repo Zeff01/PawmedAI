@@ -42,16 +42,16 @@ export function ScreeningsCard({
       {screening ? (
         <Inset className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-bold tracking-wider text-fp-brand-700 uppercase">
+            <span className="text-xs font-bold tracking-wider text-fp-brand-700 uppercase">
               {screening.title}
             </span>
-            <span className="text-[10px] text-slate-400">{screening.date}</span>
+            <span className="text-xs text-slate-400">{screening.date}</span>
           </div>
           <div className="rounded-lg border border-slate-100 bg-white p-3">
             <p className="text-xs text-slate-700 italic">
               “{screening.summary}”
             </p>
-            <p className="mt-2 flex items-center gap-2 text-[11px] font-medium text-slate-500">
+            <p className="mt-2 flex items-center gap-2 text-[13px] font-medium text-slate-500">
               <span className="size-1.5 shrink-0 rounded-full bg-emerald-500" />
               {screening.recommendation}
             </p>

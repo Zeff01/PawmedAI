@@ -92,7 +92,7 @@ export function StageCard({
             <p className="text-[13px] font-semibold text-slate-600">
               {index}. {stage.title}
             </p>
-            <p className="text-[11.5px] text-slate-600">
+            <p className="text-[13px] text-slate-600">
               Clear the stage above to release these findings.
             </p>
           </div>
@@ -112,7 +112,7 @@ export function StageCard({
         <div className="flex items-center gap-2.5">
           <span
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold',
+              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[13px] font-bold',
               student.is_correct
                 ? 'bg-emerald-100 text-emerald-700'
                 : student.revealed
@@ -126,12 +126,12 @@ export function StageCard({
             <p className="text-[16px] leading-snug font-bold text-slate-900">
               {stage.title}
             </p>
-            <p className="text-[11px] font-medium text-slate-600">
+            <p className="text-[13px] font-medium text-slate-600">
               {KIND_LABEL[stage.kind]} · stage {index} of {total}
             </p>
           </div>
         </div>
-        <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+        <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[13px] font-bold text-slate-600">
           {student.cleared || student.points_earned > 0
             ? `${student.points_earned} / ${stage.points} pts`
             : `${stage.points} pts`}
@@ -140,7 +140,7 @@ export function StageCard({
 
       {stage.briefing ? (
         <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-          <p className="mb-2 text-[12px] font-semibold text-slate-900">
+          <p className="mb-2 text-sm font-semibold text-slate-900">
             Clinical findings
           </p>
           <p className="text-[13px] leading-relaxed whitespace-pre-line text-slate-700">
@@ -150,13 +150,13 @@ export function StageCard({
       ) : null}
 
       <div className="mt-5">
-        <p className="mb-1 text-[11px] font-semibold text-blue-700">
+        <p className="mb-1 text-[13px] font-semibold text-blue-700">
           Your assessment
         </p>
         <h3 className="text-[14px] font-semibold text-slate-900">
           {stage.prompt}
         </h3>
-        <p className="mt-0.5 text-[11.5px] text-slate-600">
+        <p className="mt-0.5 text-[13px] text-slate-600">
           {multi
             ? 'Select every option that applies — each right one earns marks, each wrong one cancels a right one out.'
             : 'Select one option.'}
@@ -217,7 +217,7 @@ export function StageCard({
                   {/* The rationale is a hint, so it only appears once the
                       stage is settled and can no longer give the answer away. */}
                   {graded && option.detail ? (
-                    <span className="mt-0.5 block text-[11.5px] leading-relaxed text-slate-600">
+                    <span className="mt-0.5 block text-[13px] leading-relaxed text-slate-600">
                       {option.detail}
                     </span>
                   ) : null}
@@ -240,7 +240,7 @@ export function StageCard({
         >
           <p
             className={cn(
-              'flex items-center gap-1.5 text-[12.5px] font-bold',
+              'flex items-center gap-1.5 text-sm font-bold',
               student.is_correct ? 'text-emerald-800' : 'text-amber-800',
             )}
           >
@@ -260,7 +260,7 @@ export function StageCard({
           {student.explanation ? (
             <p
               className={cn(
-                'mt-2 text-[12.5px] leading-relaxed',
+                'mt-2 text-sm leading-relaxed',
                 student.is_correct
                   ? 'text-emerald-900/80'
                   : 'text-amber-900/80',
@@ -270,7 +270,7 @@ export function StageCard({
             </p>
           ) : null}
           {lastResult?.completion_bonus ? (
-            <p className="mt-2 text-[12.5px] font-bold text-emerald-800">
+            <p className="mt-2 text-sm font-bold text-emerald-800">
               Case complete — {lastResult.completion_bonus} bonus points for a
               clean run.
             </p>
@@ -281,7 +281,7 @@ export function StageCard({
           {student.answered ? (
             <p
               className={cn(
-                'mt-4 flex items-start gap-1.5 rounded-lg border px-3.5 py-2.5 text-[12.5px]',
+                'mt-4 flex items-start gap-1.5 rounded-lg border px-3.5 py-2.5 text-sm',
                 partlyRight
                   ? 'border-amber-200 bg-amber-50 text-amber-800'
                   : 'border-rose-200 bg-rose-50 text-rose-800',
@@ -305,14 +305,14 @@ export function StageCard({
           {error ? (
             <p
               role="alert"
-              className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[12.5px] text-rose-700"
+              className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
             >
               {error}
             </p>
           ) : null}
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-            <p className="text-[11.5px] text-slate-600">
+            <p className="text-[13px] text-slate-600">
               {selected.length > 0
                 ? `${selected.length} selected`
                 : 'Nothing selected yet'}

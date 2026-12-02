@@ -130,10 +130,10 @@ function ProfessionalFooter() {
                 <Icon className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[12.5px] font-bold text-slate-800">
+                <p className="truncate text-sm font-bold text-slate-800">
                   {action.label}
                 </p>
-                <p className="truncate text-[11px] text-slate-400">
+                <p className="truncate text-[13px] text-slate-400">
                   {action.hint}
                 </p>
               </div>

@@ -125,7 +125,7 @@ export function ShareRecordsDialog({
                     <span className="text-xs font-bold text-slate-800">
                       {pet.name}
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[13px] text-slate-500">
                       {pet.breed}
                     </span>
                   </div>

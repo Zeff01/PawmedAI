@@ -134,7 +134,7 @@ export function AddMedicationDialog({
                     {...field}
                   />
                 </FormControl>
-                <FormDescription className="text-[11px] text-slate-500">
+                <FormDescription className="text-[13px] text-slate-500">
                   Optional — what the card shows under the name.
                 </FormDescription>
                 <FormMessage />
@@ -203,7 +203,7 @@ export function AddMedicationDialog({
                 <FormControl>
                   <Input type="date" className={controlStyles} {...field} />
                 </FormControl>
-                <FormDescription className="text-[11px] text-slate-500">
+                <FormDescription className="text-[13px] text-slate-500">
                   Optional. Set it and the card counts down; each logged dose
                   moves it on by one interval.
                 </FormDescription>

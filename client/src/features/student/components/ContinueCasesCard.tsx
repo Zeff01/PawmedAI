@@ -62,15 +62,15 @@ function ResumeRow({ summary }: { summary: CaseSummary }) {
 
         <span className="min-w-0 flex-1 space-y-1.5">
           <span className="flex items-baseline justify-between gap-2">
-            <span className="truncate text-[12.5px] font-semibold text-slate-900">
+            <span className="truncate text-sm font-semibold text-slate-900">
               {summary.title}
             </span>
-            <span className="shrink-0 text-[11px] font-bold text-blue-600 tabular-nums">
+            <span className="shrink-0 text-[13px] font-bold text-blue-600 tabular-nums">
               {progress.percent}%
             </span>
           </span>
 
-          <span className="block truncate text-[11.5px] text-slate-500">
+          <span className="block truncate text-[13px] text-slate-500">
             Next: {progress.current_stage_title ?? 'Ready to start'}
           </span>
 
@@ -79,7 +79,7 @@ function ResumeRow({ summary }: { summary: CaseSummary }) {
             label={`${summary.title} progress`}
           />
 
-          <span className="flex items-center gap-1 text-[10.5px] text-slate-400">
+          <span className="flex items-center gap-1 text-xs text-slate-400">
             <Clock className="size-3" />
             {lastActive
               ? `Last active ${lastActive}`
@@ -106,10 +106,10 @@ function StartRow({ summary }: { summary: CaseSummary }) {
         <PlayCircle className="size-4.5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[12.5px] font-semibold text-slate-900">
+        <span className="block truncate text-sm font-semibold text-slate-900">
           {summary.title}
         </span>
-        <span className="block truncate text-[11.5px] text-slate-500">
+        <span className="block truncate text-[13px] text-slate-500">
           {species.adjective} · {summary.discipline} · {summary.total_points}{' '}
           pts
         </span>
@@ -139,12 +139,12 @@ export function ContinueCasesCard() {
           <h3 className="text-[14px] font-bold text-slate-900">
             Pick up where you left off
           </h3>
-          <p className="mt-0.5 text-[11.5px] text-slate-500">
+          <p className="mt-0.5 text-[13px] text-slate-500">
             Cases you've opened but not yet closed.
           </p>
         </div>
         {unfinished.length > 0 ? (
-          <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700 tabular-nums">
+          <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-[13px] font-bold text-blue-700 tabular-nums">
             {unfinished.length}
           </span>
         ) : null}
@@ -164,7 +164,7 @@ export function ContinueCasesCard() {
           ))}
         </ul>
       ) : isError ? (
-        <p className="rounded-xl bg-slate-50 px-3 py-4 text-[11.5px] text-slate-500">
+        <p className="rounded-xl bg-slate-50 px-3 py-4 text-[13px] text-slate-500">
           Your case progress couldn't be loaded just now. Reload the page to try
           again.
         </p>
@@ -176,14 +176,14 @@ export function ContinueCasesCard() {
             ))}
           </ul>
           {hidden > 0 ? (
-            <p className="px-2.5 text-[11px] text-slate-400">
+            <p className="px-2.5 text-[13px] text-slate-400">
               +{hidden} more case{hidden === 1 ? '' : 's'} in progress below.
             </p>
           ) : null}
         </>
       ) : nextUp ? (
         <div className="space-y-2">
-          <p className="text-[11.5px] text-slate-500">
+          <p className="text-[13px] text-slate-500">
             Nothing half-finished — start a fresh one:
           </p>
           <StartRow summary={nextUp} />
@@ -191,7 +191,7 @@ export function ContinueCasesCard() {
       ) : (
         <div className="flex items-center gap-2.5 rounded-xl bg-emerald-50 px-3 py-3">
           <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
-          <p className="text-[11.5px] font-semibold text-emerald-800">
+          <p className="text-[13px] font-semibold text-emerald-800">
             {available
               ? 'Every case in the library is cleared. New ones land each block.'
               : 'No cases published yet — check back soon.'}

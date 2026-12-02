@@ -221,7 +221,7 @@ export function ClassificationFeedback({
       <h2 id="feedback-title" className="text-[15px] font-bold text-slate-900">
         {copy.title}
       </h2>
-      <p className="mt-0.5 text-[12.5px] text-slate-500">
+      <p className="mt-0.5 text-sm text-slate-500">
         Your answer helps us measure how accurate PawMed AI really is.
       </p>
 
@@ -250,7 +250,7 @@ export function ClassificationFeedback({
       </div>
 
       {verdict === 'unsure' && !canRemind && (
-        <p className="mt-3 text-[12.5px] text-slate-500">
+        <p className="mt-3 text-sm text-slate-500">
           That's fine — an unconfirmed answer still tells us something.
         </p>
       )}
@@ -265,7 +265,7 @@ export function ClassificationFeedback({
           />
           <Label
             htmlFor="remind-me"
-            className="block text-[12.5px] leading-relaxed font-normal text-slate-600"
+            className="block text-sm leading-relaxed font-normal text-slate-600"
           >
             <span className="font-semibold text-slate-800">
               Remind me in 3 days
@@ -282,7 +282,7 @@ export function ClassificationFeedback({
             <div className="space-y-2">
               <Label
                 htmlFor="actual-diagnosis"
-                className="text-[12.5px] font-semibold text-slate-700"
+                className="text-sm font-semibold text-slate-700"
               >
                 {copy.actual}{' '}
                 <span className="font-normal text-slate-400">(optional)</span>
@@ -304,7 +304,7 @@ export function ClassificationFeedback({
                       variant="outline"
                       size="xs"
                       onClick={() => setActualDiagnosis(name)}
-                      className="rounded-full text-[11.5px] font-medium text-slate-600"
+                      className="rounded-full text-[13px] font-medium text-slate-600"
                     >
                       {name}
                     </Button>
@@ -316,7 +316,7 @@ export function ClassificationFeedback({
 
           {settled && (
             <div className="space-y-2">
-              <Label className="text-[12.5px] font-semibold text-slate-700">
+              <Label className="text-sm font-semibold text-slate-700">
                 How do you know?{' '}
                 <span className="font-normal text-slate-400">(optional)</span>
               </Label>
@@ -353,7 +353,7 @@ export function ClassificationFeedback({
               />
               <Label
                 htmlFor="share-inputs"
-                className="block text-[12.5px] leading-relaxed font-normal text-slate-600"
+                className="block text-sm leading-relaxed font-normal text-slate-600"
               >
                 <span className="font-semibold text-slate-800">
                   Share{' '}
@@ -371,7 +371,7 @@ export function ClassificationFeedback({
           )}
 
           {mutation.isError && (
-            <p role="alert" className="text-[12.5px] text-red-600">
+            <p role="alert" className="text-sm text-red-600">
               {mutation.error.message}
             </p>
           )}

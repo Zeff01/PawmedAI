@@ -25,7 +25,7 @@ function MetricCard({
   return (
     <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-sm">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-slate-400 uppercase">
+        <p className="text-[13px] font-semibold tracking-[0.12em] text-slate-400 uppercase">
           {label}
         </p>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
@@ -81,7 +81,7 @@ function Chip({
   } as const
   return (
     <span
-      className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${tones[tone]}`}
+      className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-bold ${tones[tone]}`}
     >
       {children}
     </span>
@@ -131,7 +131,7 @@ export function StudentMetrics() {
           loading={loading}
         />
         {!loading && data ? (
-          <span className="mt-2 flex items-center gap-1.5 text-[11.5px] text-slate-500">
+          <span className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-500">
             <Flag className="size-3 text-slate-400" />
             {milestone ? (
               <>

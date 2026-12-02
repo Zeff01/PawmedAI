@@ -280,7 +280,7 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
                       <span className="block text-xs font-bold text-slate-900">
                         Hello, {firstName}
                       </span>
-                      <span className="block truncate text-[11px] text-slate-500">
+                      <span className="block truncate text-[13px] text-slate-500">
                         {me?.email ?? firstName} · Fur Parent
                       </span>
                     </DropdownMenuLabel>
@@ -389,7 +389,7 @@ export function FurParentShell({ children }: { children: React.ReactNode }) {
               to={item.to}
               aria-current={isActive(item.to) ? 'page' : undefined}
               className={cn(
-                "relative flex min-w-0 flex-1 flex-col items-center gap-1 pt-2.5 pb-2 font-fp-display text-[11px] font-medium transition-colors before:absolute before:inset-x-5 before:-top-px before:h-0.5 before:rounded-full before:transition-colors before:content-['']",
+                "relative flex min-w-0 flex-1 flex-col items-center gap-1 pt-2.5 pb-2 font-fp-display text-[13px] font-medium transition-colors before:absolute before:inset-x-5 before:-top-px before:h-0.5 before:rounded-full before:transition-colors before:content-['']",
                 isActive(item.to)
                   ? 'text-fp-brand-700 before:bg-fp-brand-600'
                   : 'text-slate-500 before:bg-transparent hover:text-fp-brand-700',
@@ -619,7 +619,7 @@ function QuotaMenuRow() {
     <>
       <DropdownMenuSeparator />
       <div className="px-2 py-2">
-        <div className="flex items-center justify-between text-[11px]">
+        <div className="flex items-center justify-between text-[13px]">
           <span className="font-semibold text-slate-700">AI analyses</span>
           <span className="text-slate-500">
             {quota.remaining} of {quota.limit} left
@@ -634,7 +634,7 @@ function QuotaMenuRow() {
             style={{ width: `${Math.round(share * 100)}%` }}
           />
         </div>
-        <p className="mt-1.5 text-[10px] text-slate-400">
+        <p className="mt-1.5 text-xs text-slate-400">
           Shared across every AI feature
         </p>
       </div>

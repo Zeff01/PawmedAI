@@ -22,7 +22,7 @@ export function Pill({
     <Badge
       className={cn(
         'shrink-0 gap-1 rounded-full border-transparent px-2.5 py-0.5 ring-1 ring-inset',
-        'font-fp-sans text-[11px] font-semibold tracking-normal normal-case',
+        'font-fp-sans text-[13px] font-semibold tracking-normal normal-case',
         PILL_TONES[tone],
         className,
       )}
@@ -137,7 +137,7 @@ export function EmptyState({
     <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/50 p-4 text-center">
       <p className="text-xs font-semibold text-slate-700">{title}</p>
       {children ? (
-        <p className="mx-auto mt-1 max-w-xs text-[11px] text-slate-500">
+        <p className="mx-auto mt-1 max-w-xs text-[13px] text-slate-500">
           {children}
         </p>
       ) : null}
@@ -202,7 +202,7 @@ export function TextAction({
   className?: string
 }) {
   const styles = cn(
-    'h-auto justify-start gap-1 rounded-md p-0 font-fp-sans text-[11px] font-semibold no-underline',
+    'h-auto justify-start gap-1 rounded-md p-0 font-fp-sans text-[13px] font-semibold no-underline',
     'text-fp-brand-700 hover:bg-transparent hover:text-fp-brand-800 hover:underline',
     'focus-visible:ring-2 focus-visible:ring-fp-brand-500/30',
     disabled && 'cursor-progress opacity-70',

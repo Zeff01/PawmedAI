@@ -46,7 +46,7 @@ export function SpeciesFilter({
           role="combobox"
           aria-expanded={open}
           aria-label="Filter cases by species"
-          className="h-9 w-full justify-between rounded-lg border-slate-200 bg-white px-3.5 text-[12px] font-semibold text-slate-600 shadow-none hover:bg-white hover:text-slate-900 sm:w-44"
+          className="h-9 w-full justify-between rounded-lg border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-600 shadow-none hover:bg-white hover:text-slate-900 sm:w-44"
         >
           {value === 'all' ? 'Any species' : speciesMeta(value).adjective}
           <ChevronDown className="size-4 text-slate-400" />
@@ -57,7 +57,7 @@ export function SpeciesFilter({
         <Command>
           <CommandInput placeholder="Search species…" />
           <CommandList className="max-h-72">
-            <CommandEmpty className="px-4 py-6 text-center text-[12px] text-slate-500">
+            <CommandEmpty className="px-4 py-6 text-center text-sm text-slate-500">
               No species matches that.
             </CommandEmpty>
 
@@ -67,7 +67,7 @@ export function SpeciesFilter({
                 keywords={['all', 'clear']}
                 onSelect={() => pick('all')}
               >
-                <span className="flex-1 truncate text-[12.5px]">
+                <span className="flex-1 truncate text-sm">
                   Any species
                   <span className="ml-1.5 text-slate-400">({total})</span>
                 </span>
@@ -94,7 +94,7 @@ export function SpeciesFilter({
                       keywords={[meta.plain, SPECIES_GROUP_LABEL[groupId]]}
                       onSelect={() => pick(choice.id)}
                     >
-                      <span className="flex-1 truncate text-[12.5px]">
+                      <span className="flex-1 truncate text-sm">
                         {choice.label}
                         <span className="ml-1.5 text-slate-400">
                           ({choice.count})

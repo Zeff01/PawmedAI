@@ -67,7 +67,7 @@ export function BreedDescriptionInput({
         >
           Describe your pet
         </label>
-        <p className="mt-0.5 text-[12px] text-slate-500">
+        <p className="mt-0.5 text-sm text-slate-500">
           Size, coat, colour, ears, and temperament are the details that narrow
           a breed down.
         </p>
@@ -105,18 +105,18 @@ export function BreedDescriptionInput({
             ))}
           </div>
           <span
-            className={`text-[11.5px] font-bold ${TONE_TEXT[strength.tone]}`}
+            className={`text-[13px] font-bold ${TONE_TEXT[strength.tone]}`}
           >
             {strength.label}
           </span>
         </div>
-        <span className="text-[11px] text-slate-400">
+        <span className="text-[13px] text-slate-400">
           {value.length}/{MAX_DESCRIPTION_LENGTH}
         </span>
       </div>
 
       <div>
-        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+        <p className="mb-1.5 text-[13px] font-bold uppercase tracking-wider text-slate-400">
           Quick add
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -128,7 +128,7 @@ export function BreedDescriptionInput({
                 type="button"
                 onClick={() => appendHint(hint)}
                 disabled={used}
-                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition ${
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[13px] font-semibold transition ${
                   used
                     ? 'cursor-default border-slate-100 bg-slate-50 text-slate-300'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700'

@@ -87,13 +87,13 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
           <h1 className="mt-4 text-[17px] font-extrabold text-slate-900">
             Record not found
           </h1>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">
+          <p className="mt-2 text-sm leading-relaxed text-slate-500">
             {logQuery.error?.message ??
               'This record may have been deleted, or it belongs to another account.'}
           </p>
           <Button
             asChild
-            className="mt-5 h-10 rounded-lg bg-blue-600 px-4 text-[12.5px] font-bold text-white hover:bg-blue-700"
+            className="mt-5 h-10 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700"
           >
             <Link to="/medical-log">Back to Medical Log</Link>
           </Button>
@@ -110,7 +110,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
         {/* ── Breadcrumb ──────────────────────────────────────────────── */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-3 flex flex-wrap items-center gap-1.5 text-[12px] text-slate-400 print:hidden"
+          className="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-slate-400 print:hidden"
         >
           <Link to="/cbc-analyzer" className="transition hover:text-blue-600">
             CBC Analyzer
@@ -132,7 +132,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
             <h1 className="text-[24px] font-extrabold leading-tight text-slate-950 sm:text-[26px]">
               Record Analysis Detail
             </h1>
-            <p className="mt-1 text-[12px] text-slate-400">
+            <p className="mt-1 text-sm text-slate-400">
               ID: #{log.record_id}
             </p>
           </div>
@@ -141,7 +141,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
               type="button"
               variant="outline"
               onClick={() => window.print()}
-              className="h-9 rounded-lg border-slate-200 px-3.5 text-[12.5px] font-bold text-slate-600 shadow-none hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+              className="h-9 rounded-lg border-slate-200 px-3.5 text-sm font-bold text-slate-600 shadow-none hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
               <PrinterIcon className="h-4 w-4" />
               Print
@@ -149,7 +149,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
             <Button
               type="button"
               onClick={() => void downloadCbcPdf(logToPdfInput(log))}
-              className="h-9 rounded-lg bg-blue-600 px-3.5 text-[12.5px] font-bold text-white shadow-none hover:bg-blue-700"
+              className="h-9 rounded-lg bg-blue-600 px-3.5 text-sm font-bold text-white shadow-none hover:bg-blue-700"
             >
               <ArrowDownTrayIcon className="h-4 w-4" />
               Download PDF
@@ -201,7 +201,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
                   value={formatDate(log.test_date)}
                 />
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  <dt className="text-xs font-bold uppercase tracking-widest text-slate-400">
                     Overall status
                   </dt>
                   <dd>
@@ -227,12 +227,12 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
             <FadeIn trigger="mount" delay={0.06}>
               <Card title="Diagnostic Brief">
                 {log.key_findings ? (
-                  <p className="mb-2 inline-block rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">
+                  <p className="mb-2 inline-block rounded-full bg-blue-50 px-2.5 py-1 text-[13px] font-bold text-blue-700">
                     {log.key_findings}
                   </p>
                 ) : null}
                 {log.diagnostic_brief ? (
-                  <p className="text-[12.5px] leading-relaxed text-slate-700">
+                  <p className="text-sm leading-relaxed text-slate-700">
                     {log.diagnostic_brief}
                   </p>
                 ) : null}
@@ -260,7 +260,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
                     <span
                       key={option.value}
                       title={option.hint}
-                      className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[11.5px] font-bold ${
+                      className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-bold ${
                         selected
                           ? 'bg-slate-900 text-white'
                           : 'border border-slate-200 bg-white text-slate-500'
@@ -275,7 +275,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
               <div className="mt-5 space-y-2">
                 <label
                   htmlFor="record-smear"
-                  className="block text-[12.5px] font-bold text-slate-800"
+                  className="block text-sm font-bold text-slate-800"
                 >
                   Blood Smear / Morphology
                 </label>
@@ -286,7 +286,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
                   maxLength={MAX_SMEAR_LENGTH}
                   onChange={(event) => setSmear(event.target.value)}
                   placeholder="Add morphology notes (e.g., platelet clumping, schistocytes, band neutrophils)…"
-                  className="min-h-24 resize-y rounded-lg border-slate-200 bg-slate-50 text-[12px] leading-relaxed shadow-none"
+                  className="min-h-24 resize-y rounded-lg border-slate-200 bg-slate-50 text-sm leading-relaxed shadow-none"
                 />
               </div>
             </Card>
@@ -301,13 +301,13 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
                 value={notes}
                 onChange={(event) => setNotes(event.target.value)}
                 placeholder="Interpretation, differentials considered, and the follow-up plan…"
-                className="min-h-32 resize-y rounded-lg border-slate-200 bg-slate-50 text-[12px] leading-relaxed shadow-none"
+                className="min-h-32 resize-y rounded-lg border-slate-200 bg-slate-50 text-sm leading-relaxed shadow-none"
               />
 
               {amendMutation.isError ? (
                 <p
                   role="alert"
-                  className="mt-3 text-[11.5px] font-semibold text-red-600"
+                  className="mt-3 text-[13px] font-semibold text-red-600"
                 >
                   {amendMutation.error.message}
                 </p>
@@ -325,7 +325,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
                         type="button"
                         onClick={() => void handleAmend()}
                         disabled={amendMutation.isPending}
-                        className="h-9 rounded-lg bg-blue-600 px-4 text-[12.5px] font-bold text-white shadow-none hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="h-9 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white shadow-none hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {amendMutation.isPending ? (
                           <>
@@ -342,13 +342,13 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
                           setSmear(log.smear_morphology)
                           setNotes(log.clinical_notes)
                         }}
-                        className="text-[12px] font-bold text-slate-500 transition hover:text-slate-800"
+                        className="text-sm font-bold text-slate-500 transition hover:text-slate-800"
                       >
                         Revert
                       </button>
                     </>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-emerald-600">
+                    <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-emerald-600">
                       <CheckCircleIcon className="h-4 w-4" />
                       Saved
                     </span>
@@ -358,7 +358,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
             </Card>
           </FadeIn>
 
-          <p className="px-1 pt-1 text-[10.5px] leading-relaxed text-slate-400">
+          <p className="px-1 pt-1 text-xs leading-relaxed text-slate-400">
             AI-assisted decision support. Reference intervals are
             species-specific defaults and may differ from your analyser's
             validated ranges.
@@ -368,21 +368,21 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
           <div className="flex items-center gap-3 pt-1 print:hidden">
             {confirmingDelete ? (
               <>
-                <span className="text-[11.5px] font-bold text-red-700">
+                <span className="text-[13px] font-bold text-red-700">
                   Delete this record permanently?
                 </span>
                 <Button
                   type="button"
                   onClick={() => void handleDelete()}
                   disabled={deleteMutation.isPending}
-                  className="h-8 rounded-lg bg-red-600 px-3 text-[11.5px] font-bold text-white shadow-none hover:bg-red-700"
+                  className="h-8 rounded-lg bg-red-600 px-3 text-[13px] font-bold text-white shadow-none hover:bg-red-700"
                 >
                   {deleteMutation.isPending ? 'Deleting…' : 'Yes, delete'}
                 </Button>
                 <button
                   type="button"
                   onClick={() => setConfirmingDelete(false)}
-                  className="text-[11.5px] font-bold text-slate-500 transition hover:text-slate-800"
+                  className="text-[13px] font-bold text-slate-500 transition hover:text-slate-800"
                 >
                   Cancel
                 </button>
@@ -391,7 +391,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
               <button
                 type="button"
                 onClick={() => setConfirmingDelete(true)}
-                className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-slate-400 transition hover:text-red-600"
+                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-slate-400 transition hover:text-red-600"
               >
                 <TrashIcon className="h-3.5 w-3.5" />
                 Delete record
@@ -402,7 +402,7 @@ export function RecordDetailView({ recordId }: RecordDetailViewProps) {
           {deleteMutation.isError ? (
             <p
               role="alert"
-              className="text-[11.5px] font-semibold text-red-600"
+              className="text-[13px] font-semibold text-red-600"
             >
               {deleteMutation.error.message}
             </p>
@@ -448,11 +448,11 @@ function Card({
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+      <dt className="shrink-0 text-xs font-bold uppercase tracking-widest text-slate-400">
         {label}
       </dt>
       <dd
-        className="min-w-0 truncate text-right text-[12.5px] font-bold text-slate-800"
+        className="min-w-0 truncate text-right text-sm font-bold text-slate-800"
         title={value}
       >
         {value}

@@ -227,7 +227,7 @@ export function UserTypeDialog({
                       {option.title}
                     </p>
                     {option.badge ? (
-                      <span className="rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                      <span className="rounded-full border border-blue-200 bg-white px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-blue-600">
                         {option.badge}
                       </span>
                     ) : null}

@@ -87,7 +87,7 @@ export function QuotaBadge({
     <span
       title={title}
       aria-live="polite"
-      className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${tone} ${className}`}
+      className={`rounded-full px-2.5 py-1 text-[13px] font-bold ${tone} ${className}`}
     >
       {label}
     </span>

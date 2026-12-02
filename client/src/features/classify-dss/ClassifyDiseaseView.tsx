@@ -33,7 +33,7 @@ function StepBadge({ n, filled }: { n: number; filled: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition-colors ${
+      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold transition-colors ${
         filled ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'
       }`}
     >
@@ -74,14 +74,14 @@ function InputStep({
               {title}
             </h3>
             <span
-              className={`text-[10.5px] font-bold uppercase tracking-wider ${
+              className={`text-xs font-bold uppercase tracking-wider ${
                 filled ? 'text-blue-600' : 'text-slate-400'
               }`}
             >
               {status}
             </span>
           </div>
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">
+          <p className="mt-0.5 text-[13px] leading-relaxed text-slate-500">
             {hint}
           </p>
         </div>
@@ -234,7 +234,7 @@ export function ClassifyDiseaseView() {
                   >
                     {isFurParent ? 'Check your pet' : 'New analysis'}
                   </h2>
-                  <p className="text-[11.5px] text-slate-500">
+                  <p className="text-[13px] text-slate-500">
                     {isProfessional
                       ? 'Attach an image, dictate the presenting signs, or both'
                       : isFurParent
@@ -246,7 +246,7 @@ export function ClassifyDiseaseView() {
                   {/* The professional shell already shows the workspace and the
                       signed-in role, so the badge is chrome repeated. */}
                   {!isProfessional && (
-                    <span className="rounded-full border border-blue-200 bg-white px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                    <span className="rounded-full border border-blue-200 bg-white px-2 py-1 text-xs font-semibold uppercase tracking-wide text-blue-600">
                       {userType
                         ? userType === 'professional'
                           ? 'Veterinary professional'
@@ -261,7 +261,7 @@ export function ClassifyDiseaseView() {
                       type="button"
                       variant="outline"
                       onClick={openDialog}
-                      className="h-8 rounded-full border-blue-200 px-3 text-[11px] font-semibold text-blue-600 hover:bg-blue-50"
+                      className="h-8 rounded-full border-blue-200 px-3 text-[13px] font-semibold text-blue-600 hover:bg-blue-50"
                     >
                       Switch
                     </Button>
@@ -380,7 +380,7 @@ export function ClassifyDiseaseView() {
                             ? 'Example: my 4-year-old dog keeps scratching his ears. Started 3 days ago, still eating normally…'
                             : 'Example: itchy, hair loss around ears, red patches on belly, 3 days duration…'
                       }
-                      className={`w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[12.5px] leading-relaxed text-slate-700 outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-100 ${
+                      className={`w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-700 outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-100 ${
                         isProfessional ? 'h-full min-h-52' : ''
                       }`}
                     />
@@ -390,15 +390,15 @@ export function ClassifyDiseaseView() {
                 {/* Sign-in requirement surfaced before the user commits */}
                 {needsAuth && !errorMessage ? (
                   <div
-                    className={`flex flex-wrap items-center gap-3 border-t border-slate-200 bg-slate-50 text-[12.5px] ${
+                    className={`flex flex-wrap items-center gap-3 border-t border-slate-200 bg-slate-50 text-sm ${
                       isProfessional ? 'px-4 py-3' : 'px-5 py-3 sm:px-6'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-[12.5px] font-bold text-slate-900">
+                      <p className="text-sm font-bold text-slate-900">
                         Classifying needs an account
                       </p>
-                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600">
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600">
                         Every classification comes out of your allowance — 5
                         analyses every 5 hours, shared across every AI feature.
                         Sign in and your photo and notes are still here.
@@ -410,7 +410,7 @@ export function ClassifyDiseaseView() {
                         <Button
                           type="button"
                           size="sm"
-                          className="h-8 rounded-lg bg-blue-600 px-3 text-[11.5px] font-bold text-white hover:bg-blue-700"
+                          className="h-8 rounded-lg bg-blue-600 px-3 text-[13px] font-bold text-white hover:bg-blue-700"
                         >
                           Sign in
                         </Button>
@@ -429,7 +429,7 @@ export function ClassifyDiseaseView() {
                 {errorMessage ? (
                   <div
                     role="alert"
-                    className={`flex flex-col gap-2 text-[12.5px] text-red-700 ${
+                    className={`flex flex-col gap-2 text-sm text-red-700 ${
                       isProfessional ? 'py-4' : 'bg-red-50 px-5 py-4 sm:px-6'
                     }`}
                   >
@@ -449,7 +449,7 @@ export function ClassifyDiseaseView() {
                               <Button
                                 type="button"
                                 size="sm"
-                                className="w-fit rounded-md bg-blue-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-700"
+                                className="w-fit rounded-md bg-blue-600 px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700"
                               >
                                 Sign in to classify
                               </Button>
@@ -480,7 +480,7 @@ export function ClassifyDiseaseView() {
                           type="button"
                           variant="ghost"
                           onClick={handleReset}
-                          className="h-11 rounded-lg px-4 text-[12.5px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                          className="h-11 rounded-lg px-4 text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-700"
                         >
                           Start over
                         </Button>
@@ -515,7 +515,7 @@ export function ClassifyDiseaseView() {
                       </Button>
                     </div>
 
-                    <p className="text-[11.5px] leading-relaxed text-slate-500">
+                    <p className="text-[13px] leading-relaxed text-slate-500">
                       {canSubmit ? (
                         <span className="inline-flex items-center gap-1.5 font-bold text-blue-600">
                           <CheckCircleIcon className="h-3.5 w-3.5" />
@@ -532,7 +532,7 @@ export function ClassifyDiseaseView() {
                   {/* The professional shell carries the quota badge, so the
                       footnote drops it and states the clinical caveat instead —
                       the one thing a clinician needs on the record. */}
-                  <p className="mt-3 flex items-start gap-1.5 border-t border-slate-200/70 pt-3 text-[11px] text-slate-400">
+                  <p className="mt-3 flex items-start gap-1.5 border-t border-slate-200/70 pt-3 text-[13px] text-slate-400">
                     <ShieldCheckIcon className="mt-px h-3.5 w-3.5 shrink-0" />
                     {isProfessional
                       ? 'Decision support only — verify against your exam findings. Images are analyzed securely and never stored.'
@@ -557,7 +557,7 @@ export function ClassifyDiseaseView() {
                 >
                   <header className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3">
                     <QuestionMarkCircleIcon className="h-4 w-4 shrink-0 text-blue-500" />
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       What to expect
                     </p>
                   </header>
@@ -590,7 +590,7 @@ export function ClassifyDiseaseView() {
                           {/* The icon is the marker — it does not need a tinted
                             chip around it as well. */}
                           <CheckCircleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-500" />
-                          <span className="text-[12.5px] leading-relaxed text-slate-600">
+                          <span className="text-sm leading-relaxed text-slate-600">
                             {item}
                           </span>
                         </li>
@@ -602,20 +602,20 @@ export function ClassifyDiseaseView() {
                   <div className="flex items-start gap-2.5 border-y border-slate-200 bg-slate-50 px-5 py-4">
                     <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                         What this means
                       </p>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-slate-700">
+                      <p className="mt-1 text-sm leading-relaxed text-slate-700">
                         This is an AI suggestion, not a final diagnosis.
                       </p>
                     </div>
                   </div>
 
                   <div className="px-5 py-4">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       When to see a vet
                     </p>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-slate-600">
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
                       {isFurParent
                         ? 'Do not wait for a result if your pet is struggling to breathe, bleeding heavily, collapsed, or in severe pain. Go straight to a vet.'
                         : 'If your pet is in pain, not eating, or the skin worsens.'}
@@ -660,7 +660,7 @@ export function ClassifyDiseaseView() {
                     ? 'Your results will show up here'
                     : 'Your diagnostic brief shows up here'}
               </p>
-              <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-slate-500">
+              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-slate-500">
                 {isProfessional
                   ? 'Differentials, pathophysiology, treatment protocol, and escalation criteria.'
                   : isFurParent

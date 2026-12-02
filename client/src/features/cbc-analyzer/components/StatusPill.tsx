@@ -10,7 +10,7 @@ export function StatusPill({ status, className = '' }: StatusPillProps) {
   const style = STATUS_STYLES[status]
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ring-inset ${style.pill} ${className}`}
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wide ring-1 ring-inset ${style.pill} ${className}`}
     >
       {style.label}
     </span>

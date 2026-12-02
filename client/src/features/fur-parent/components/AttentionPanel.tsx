@@ -180,7 +180,7 @@ function SummaryRow({
             {top ? top.title : 'Up to date'}
           </span>
         </span>
-        <span className="block text-[11px] text-slate-500">
+        <span className="block text-[13px] text-slate-500">
           {top ? top.detail : 'Nothing outstanding'}
           {summary.extra > 0 ? ` · ${summary.extra} more` : ''}
         </span>
@@ -188,7 +188,7 @@ function SummaryRow({
 
       <span
         className={cn(
-          'hidden shrink-0 items-center gap-1 text-[11px] font-semibold sm:flex',
+          'hidden shrink-0 items-center gap-1 text-[13px] font-semibold sm:flex',
           TEXT_TONES[panelTone(top?.tone)],
         )}
       >

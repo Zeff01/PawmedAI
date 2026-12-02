@@ -221,7 +221,7 @@ export function AddPetDialog({
                   <FormControl>
                     <Input type="date" className={controlStyles} {...field} />
                   </FormControl>
-                  <FormDescription className="text-[11px] text-slate-500">
+                  <FormDescription className="text-[13px] text-slate-500">
                     Sets the age on their card.
                   </FormDescription>
                   <FormMessage />
@@ -248,7 +248,7 @@ export function AddPetDialog({
                       {...field}
                     />
                   </FormControl>
-                  <FormDescription className="text-[11px] text-slate-500">
+                  <FormDescription className="text-[13px] text-slate-500">
                     Your vet’s ideal, if you know it.
                   </FormDescription>
                   <FormMessage />

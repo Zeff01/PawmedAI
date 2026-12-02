@@ -100,7 +100,7 @@ export function PetCard({
             </div>
 
             <div className="min-w-0">
-              <span className="inline-block rounded bg-fp-brand-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-fp-brand-700 uppercase">
+              <span className="inline-block rounded bg-fp-brand-50 px-2 py-0.5 text-xs font-bold tracking-wider text-fp-brand-700 uppercase">
                 {SPECIES_LABELS[pet.species]} • {pet.breed}
               </span>
               <h3 className="mt-0.5 truncate font-fp-display text-lg font-semibold text-slate-900">
@@ -163,7 +163,7 @@ export function PetCard({
 function InfoChip({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border border-slate-100 bg-slate-50 p-2">
-      <dt className="block text-[10px] tracking-wide text-slate-400 uppercase">
+      <dt className="block text-xs tracking-wide text-slate-400 uppercase">
         {label}
       </dt>
       <dd className="truncate font-semibold text-slate-700">{value}</dd>

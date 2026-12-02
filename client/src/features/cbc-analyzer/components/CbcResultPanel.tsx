@@ -38,7 +38,7 @@ const SPECIES_SOURCE_LABELS: Record<SpeciesSource, string> = {
 /** Section heading inside the panel — the hairlines do the framing. */
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">
+    <p className="text-xs font-extrabold uppercase tracking-widest text-slate-500">
       {children}
     </p>
   )
@@ -84,7 +84,7 @@ function OutcomeStrip({
               aria-hidden="true"
               className={`h-1.5 w-1.5 shrink-0 rounded-full ${cell.dot}`}
             />
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               {cell.label}
             </p>
           </div>
@@ -117,7 +117,7 @@ function SpeciesBar({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-        <p className="min-w-0 text-[11.5px] leading-relaxed text-slate-600">
+        <p className="min-w-0 text-[13px] leading-relaxed text-slate-600">
           Flagged against{' '}
           <span className="font-extrabold text-slate-900">
             {speciesDisplay}
@@ -132,7 +132,7 @@ function SpeciesBar({
           type="button"
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
-          className="shrink-0 text-[11.5px] font-bold text-blue-600 underline-offset-2 transition hover:underline"
+          className="shrink-0 text-[13px] font-bold text-blue-600 underline-offset-2 transition hover:underline"
         >
           {open ? 'Never mind' : 'Not right?'}
         </button>
@@ -140,7 +140,7 @@ function SpeciesBar({
 
       {open ? (
         <div className="mt-2.5 max-w-xs space-y-1.5">
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[13px] text-slate-500">
             Re-flag this panel against:
           </p>
           <Select
@@ -152,14 +152,14 @@ function SpeciesBar({
           >
             <SelectTrigger
               aria-label="Re-flag against a different species"
-              className="h-9 w-full rounded-lg bg-white text-[12.5px]"
+              className="h-9 w-full rounded-lg bg-white text-sm"
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               {SPECIES_GROUPS.map((group) => (
                 <SelectGroup key={group.label}>
-                  <SelectLabel className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                  <SelectLabel className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
                     {group.label}
                   </SelectLabel>
                   {group.options.map((option) => (
@@ -175,7 +175,7 @@ function SpeciesBar({
       ) : null}
 
       {caveat ? (
-        <p className="mt-2 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
+        <p className="mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-slate-500">
           <InformationCircleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
           <span>
             {caveat}
@@ -254,7 +254,7 @@ export function CbcResultPanel({
             </h2>
             {/* Identity in one line under the name, rather than a recap block
                 stranded below the actions. */}
-            <p className="text-[11.5px] leading-relaxed text-slate-500">
+            <p className="text-[13px] leading-relaxed text-slate-500">
               {subtitleParts.join(' · ')}
             </p>
           </div>
@@ -262,7 +262,7 @@ export function CbcResultPanel({
 
         <div className="shrink-0 text-right">
           <p
-            className={`text-[10px] font-extrabold uppercase tracking-widest ${
+            className={`text-xs font-extrabold uppercase tracking-widest ${
               hasFlags ? 'text-amber-600' : 'text-emerald-600'
             }`}
           >
@@ -299,7 +299,7 @@ export function CbcResultPanel({
         {analysis.notice ? (
           <div className="flex items-start gap-2 border-y border-amber-200 bg-amber-50 px-4 py-3">
             <InformationCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <p className="text-[11.5px] leading-relaxed text-amber-900">
+            <p className="text-[13px] leading-relaxed text-amber-900">
               {analysis.notice}
             </p>
           </div>
@@ -322,7 +322,7 @@ export function CbcResultPanel({
             <SectionLabel>Panel results</SectionLabel>
             {/* Finding 12 flags among 15 rows should not need a scan. */}
             {hasFlags ? (
-              <label className="inline-flex cursor-pointer items-center gap-2 text-[11.5px] font-bold text-slate-600">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-bold text-slate-600">
                 <input
                   type="checkbox"
                   checked={onlyFlagged}
@@ -344,7 +344,7 @@ export function CbcResultPanel({
           <div className="space-y-2 py-5">
             <SectionLabel>Sample and smear</SectionLabel>
             {analysis.sample_quality.length > 0 ? (
-              <p className="text-[12px] text-slate-600">
+              <p className="text-sm text-slate-600">
                 <span className="font-bold text-slate-400">Quality · </span>
                 <span className="font-bold text-amber-700">
                   {qualityLabels}
@@ -352,7 +352,7 @@ export function CbcResultPanel({
               </p>
             ) : null}
             {analysis.smear_morphology ? (
-              <p className="max-w-prose text-[12px] leading-relaxed text-slate-600">
+              <p className="max-w-prose text-sm leading-relaxed text-slate-600">
                 <span className="font-bold text-slate-400">Smear · </span>
                 {analysis.smear_morphology}
               </p>
@@ -365,10 +365,10 @@ export function CbcResultPanel({
           <details open className="group py-5">
             <summary className="flex cursor-pointer list-none items-center gap-2">
               <SectionLabel>Interpretation &amp; next steps</SectionLabel>
-              <span className="text-[11px] font-bold text-blue-600 group-open:hidden">
+              <span className="text-[13px] font-bold text-blue-600 group-open:hidden">
                 show
               </span>
-              <span className="hidden text-[11px] font-bold text-slate-400 group-open:inline">
+              <span className="hidden text-[13px] font-bold text-slate-400 group-open:inline">
                 hide
               </span>
             </summary>
@@ -393,7 +393,7 @@ export function CbcResultPanel({
               type="button"
               variant="outline"
               onClick={onDownload}
-              className="h-11 rounded-lg border-slate-200 px-4 text-[12.5px] font-bold text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+              className="h-11 rounded-lg border-slate-200 px-4 text-sm font-bold text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
               <ArrowDownTrayIcon className="h-4 w-4" />
               Download PDF
@@ -401,12 +401,12 @@ export function CbcResultPanel({
           </div>
 
           {saved && savedRecordId ? (
-            <p className="mt-3 flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-700">
+            <p className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-emerald-700">
               <CheckCircleIcon className="h-4 w-4" />
               Saved to your medical log as {savedRecordId}.
             </p>
           ) : (
-            <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-400">
               Decision support only — correlate with the patient in front of you
               before acting on this brief.
             </p>

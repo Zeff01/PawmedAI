@@ -46,15 +46,15 @@ export function CbcReportUpload({
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-[12px] font-semibold text-slate-700">
+              <p className="truncate text-sm font-semibold text-slate-700">
                 {file.name}
               </p>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
                 <CheckCircleIcon className="h-3.5 w-3.5" />
                 Ready
               </span>
             </div>
-            <p className="mt-1 text-[10.5px] text-slate-400">
+            <p className="mt-1 text-xs text-slate-400">
               {formatBytes(file.size)} · ready to be read
             </p>
           </div>
@@ -63,7 +63,7 @@ export function CbcReportUpload({
             type="button"
             onClick={onRemove}
             aria-label="Remove the report image"
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-bold text-slate-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-200 focus-visible:outline-none"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-slate-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-200 focus-visible:outline-none"
           >
             <TrashIcon className="h-3.5 w-3.5" />
             Remove
@@ -103,14 +103,14 @@ export function CbcReportUpload({
             <p className="text-[14px] font-extrabold text-slate-800">
               {dragActive ? 'Drop to attach' : 'Upload CBC report'}
             </p>
-            <p className="mt-0.5 text-[12px] text-slate-500">
+            <p className="mt-0.5 text-sm text-slate-500">
               PNG, JPG, or WEBP · up to {MAX_REPORT_MB} MB
             </p>
           </div>
 
           {uploader}
 
-          <p className="max-w-xs text-[11px] leading-relaxed text-slate-400">
+          <p className="max-w-xs text-[13px] leading-relaxed text-slate-400">
             We read the printed values off the report. Check them against the
             paper before you rely on the brief.
           </p>

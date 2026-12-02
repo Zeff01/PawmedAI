@@ -19,7 +19,7 @@ export function FeedbackFollowUpView({ id }: { id: string }) {
     <section className="mx-auto max-w-2xl px-5 pt-6 pb-16">
       <Link
         to="/"
-        className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-600 transition-colors hover:text-blue-600"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
       >
         <ArrowLeft className="size-4" />
         Back to dashboard
@@ -48,7 +48,7 @@ export function FeedbackFollowUpView({ id }: { id: string }) {
       ) : (
         <div className="mt-5 space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white px-5 py-5 sm:px-6">
-            <p className="text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
+            <p className="text-[13px] font-semibold tracking-wider text-blue-600 uppercase">
               Your result from {DATE.format(new Date(reminder.classified_at))}
             </p>
             <p className="mt-1.5 text-[18px] font-bold text-slate-900">

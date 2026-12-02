@@ -33,7 +33,7 @@ type NewPetFormProps = {
 }
 
 const LABEL_CLASS =
-  'text-[11px] font-bold uppercase tracking-wide text-slate-500'
+  'text-[13px] font-bold uppercase tracking-wide text-slate-500'
 const CONTROL_CLASS = 'h-10 rounded-lg text-[13px]'
 
 export function NewPetForm({
@@ -68,7 +68,7 @@ export function NewPetForm({
         <h3 className="text-[14.5px] font-extrabold text-slate-900">
           Add a new patient
         </h3>
-        <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
+        <p className="mt-1 text-sm leading-relaxed text-slate-500">
           {hasPrefill
             ? 'Prefilled from the uploaded report — check it before saving. The result binds to the new profile straight away.'
             : 'The result binds to the new profile straight away.'}
@@ -97,7 +97,7 @@ export function NewPetForm({
                     className={CONTROL_CLASS}
                   />
                 </FormControl>
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               </FormItem>
             )}
           />
@@ -133,7 +133,7 @@ export function NewPetForm({
                     ))}
                   </SelectContent>
                 </Select>
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               </FormItem>
             )}
           />
@@ -153,7 +153,7 @@ export function NewPetForm({
                     className={CONTROL_CLASS}
                   />
                 </FormControl>
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               </FormItem>
             )}
           />
@@ -179,7 +179,7 @@ export function NewPetForm({
                       className={CONTROL_CLASS}
                     />
                   </FormControl>
-                  <FormMessage className="text-[11px] font-semibold" />
+                  <FormMessage className="text-[13px] font-semibold" />
                 </FormItem>
               )}
             />
@@ -200,7 +200,7 @@ export function NewPetForm({
                     className={CONTROL_CLASS}
                   />
                 </FormControl>
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               </FormItem>
             )}
           />
@@ -212,7 +212,7 @@ export function NewPetForm({
               <FormItem>
                 <FormLabel className={LABEL_CLASS}>
                   Age
-                  <span className="ml-auto text-[10px] font-semibold normal-case text-slate-400">
+                  <span className="ml-auto text-xs font-semibold normal-case text-slate-400">
                     years
                   </span>
                 </FormLabel>
@@ -230,9 +230,9 @@ export function NewPetForm({
                   />
                 </FormControl>
                 {fieldState.error ? (
-                  <FormMessage className="text-[11px] font-semibold" />
+                  <FormMessage className="text-[13px] font-semibold" />
                 ) : (
-                  <FormDescription className="text-[10px] text-slate-400">
+                  <FormDescription className="text-xs text-slate-400">
                     Optional
                   </FormDescription>
                 )}
@@ -266,7 +266,7 @@ export function NewPetForm({
                     ))}
                   </SelectContent>
                 </Select>
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               </FormItem>
             )}
           />
@@ -297,7 +297,7 @@ export function NewPetForm({
                     ))}
                   </SelectContent>
                 </Select>
-                <FormMessage className="text-[11px] font-semibold" />
+                <FormMessage className="text-[13px] font-semibold" />
               </FormItem>
             )}
           />
@@ -322,7 +322,7 @@ export function NewPetSubmitButton({
       type="button"
       onClick={onClick}
       disabled={isSaving}
-      className="h-10 rounded-lg bg-blue-600 px-4 text-[12.5px] font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+      className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {isSaving ? (
         <>

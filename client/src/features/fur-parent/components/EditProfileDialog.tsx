@@ -101,7 +101,7 @@ export function EditProfileDialog({
                     {...field}
                   />
                 </FormControl>
-                <FormDescription className="text-[11px] text-slate-500">
+                <FormDescription className="text-[13px] text-slate-500">
                   Optional — only the first name appears in the greeting.
                 </FormDescription>
                 <FormMessage />

@@ -31,18 +31,18 @@ export function CbcValuesForm({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] leading-relaxed text-slate-500">
+        <p className="text-[13px] leading-relaxed text-slate-500">
           Enter whatever your analyser reported — every field is optional and
           blanks are simply left out of the panel.
         </p>
-        <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-bold text-slate-600">
+        <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
           {filledCount} entered
         </span>
       </div>
 
       {SERIES_GROUPS.map((group) => (
         <fieldset key={group.key} className="space-y-2.5">
-          <legend className="text-[10.5px] font-extrabold uppercase tracking-widest text-blue-700">
+          <legend className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
             {group.label}
           </legend>
           <div className="grid grid-cols-2 gap-x-3 gap-y-3">
@@ -56,11 +56,11 @@ export function CbcValuesForm({
                 >
                   <Label
                     htmlFor={inputId}
-                    className="gap-1 text-[11px] font-semibold text-slate-600"
+                    className="gap-1 text-[13px] font-semibold text-slate-600"
                   >
                     <span className="truncate">{field.label}</span>
                     {field.optional ? (
-                      <span className="shrink-0 text-[9.5px] font-bold uppercase tracking-wide text-slate-400">
+                      <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-slate-400">
                         opt
                       </span>
                     ) : null}
@@ -92,7 +92,7 @@ export function CbcValuesForm({
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-2 top-1/2 max-w-13 -translate-y-1/2 truncate text-right text-[9.5px] font-bold text-slate-400"
+                      className="pointer-events-none absolute right-2 top-1/2 max-w-13 -translate-y-1/2 truncate text-right text-xs font-bold text-slate-400"
                     >
                       {field.unit}
                     </span>

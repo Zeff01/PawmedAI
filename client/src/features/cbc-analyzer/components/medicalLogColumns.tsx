@@ -41,7 +41,7 @@ export function buildMedicalLogColumns({
             {row.original.pet_name || 'Unlinked record'}
           </Link>
           {row.original.pet_id === null ? (
-            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-slate-500">
               No profile
             </span>
           ) : null}

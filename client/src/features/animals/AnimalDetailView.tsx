@@ -140,7 +140,7 @@ function Card({
 /** Sub-heading inside a card, for cards that hold more than one group. */
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
       {children}
     </p>
   )
@@ -149,7 +149,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
         {label}
       </p>
       <p className="mt-1 text-[14px] font-extrabold leading-snug text-slate-800">
@@ -210,7 +210,7 @@ function HeroStats({ stats }: { stats: Record<string, string> }) {
         >
           <div className="flex items-center gap-1.5 text-slate-400">
             {/* <Icon className="h-3.5 w-3.5" /> */}
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               {key}
             </p>
           </div>
@@ -338,14 +338,14 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                 <div>
                   <div className="mb-4 flex flex-wrap items-center gap-2">
                     {animal.category && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[12px] font-bold text-blue-700">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm font-bold text-blue-700">
                         <span>{CATEGORY_EMOJI[animal.category] ?? '🐾'}</span>
                         {animal.category}
                       </span>
                     )}
                     {animal.status && (
                       <span
-                        className={`inline-flex items-center rounded-full border px-3 py-1 text-[12px] font-bold ${STATUS_COLORS[animal.status] ?? 'bg-slate-50 text-slate-500 border-slate-200'}`}
+                        className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-bold ${STATUS_COLORS[animal.status] ?? 'bg-slate-50 text-slate-500 border-slate-200'}`}
                       >
                         {animal.status}
                       </span>
@@ -375,7 +375,7 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                       href={animal.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-slate-500 transition hover:text-blue-700"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 transition hover:text-blue-700"
                     >
                       View the full source profile
                       <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" />
@@ -444,7 +444,7 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                             key={stage}
                             className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-center"
                           >
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-blue-500">
+                            <p className="text-xs font-bold uppercase tracking-wider text-blue-500">
                               {stage}
                             </p>
                             <p className="mt-0.5 text-[13px] font-bold text-blue-800">
@@ -465,10 +465,10 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                             key={i}
                             className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0"
                           >
-                            <span className="text-[12.5px] text-slate-500">
+                            <span className="text-sm text-slate-500">
                               {ls.label}
                             </span>
-                            <span className="text-[12.5px] font-bold text-slate-800">
+                            <span className="text-sm font-bold text-slate-800">
                               {ls.value}
                             </span>
                           </div>
@@ -538,14 +538,14 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                   <div className="flex flex-wrap items-center gap-2">
                     {animal.status && (
                       <span
-                        className={`inline-flex w-fit items-center rounded-full border px-3 py-1 text-[12px] font-bold ${STATUS_COLORS[animal.status] ?? 'bg-slate-50 text-slate-500 border-slate-200'}`}
+                        className={`inline-flex w-fit items-center rounded-full border px-3 py-1 text-sm font-bold ${STATUS_COLORS[animal.status] ?? 'bg-slate-50 text-slate-500 border-slate-200'}`}
                       >
                         {animal.status}
                       </span>
                     )}
                     {animal.conservation.trend && (
                       <span
-                        className={`text-[12px] font-bold ${trendKey ? TREND_COLOR[trendKey] : 'text-slate-600'}`}
+                        className={`text-sm font-bold ${trendKey ? TREND_COLOR[trendKey] : 'text-slate-600'}`}
                       >
                         {trendKey === 'Increasing'
                           ? 'Increasing'
@@ -568,7 +568,7 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                         {animal.conservation.protected_under!.map((p, i) => (
                           <span
                             key={i}
-                            className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600"
+                            className="rounded-full bg-slate-100 px-2.5 py-1 text-[13px] font-semibold text-slate-600"
                           >
                             {p}
                           </span>
@@ -589,7 +589,7 @@ export function AnimalDetailView({ slug }: { slug: string }) {
                       key={label}
                       className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 py-2.5"
                     >
-                      <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
                         {label}
                       </dt>
                       <dd className="text-[13px] font-semibold italic text-slate-700">

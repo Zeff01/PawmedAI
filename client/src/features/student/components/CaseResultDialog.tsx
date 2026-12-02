@@ -69,7 +69,7 @@ export function CaseResultDialog({
           <div className="px-6 pt-5 pb-6 text-center">
             <p
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase',
+                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-bold tracking-wide uppercase',
                 passed
                   ? 'bg-emerald-100 text-emerald-800'
                   : 'bg-slate-100 text-slate-600',
@@ -82,7 +82,7 @@ export function CaseResultDialog({
             <DialogTitle className="mt-3 text-[20px] font-bold tracking-tight text-slate-900">
               {passed ? 'Well reasoned!' : 'Not quite a pass this time'}
             </DialogTitle>
-            <DialogDescription className="mt-1 line-clamp-2 text-[12.5px]">
+            <DialogDescription className="mt-1 line-clamp-2 text-sm">
               {caseTitle}
             </DialogDescription>
 
@@ -118,13 +118,13 @@ export function CaseResultDialog({
                   style={{ left: `${PASS_MARK * 100}%` }}
                 />
               </div>
-              <div className="mt-1.5 flex justify-between text-[11px] font-medium text-slate-500 tabular-nums">
+              <div className="mt-1.5 flex justify-between text-[13px] font-medium text-slate-500 tabular-nums">
                 <span>{percent}%</span>
                 <span>Pass mark {PASS_MARK * 100}%</span>
               </div>
             </div>
 
-            <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-relaxed text-slate-600">
+            <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
               {passed
                 ? 'The model answers stay on the page — worth a skim for anything you got on a second try.'
                 : `You need ${Math.ceil(PASS_MARK * (result?.total ?? 0))} points to pass. Read the model answers, then run the case again.`}
